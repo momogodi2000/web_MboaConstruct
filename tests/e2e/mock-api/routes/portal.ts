@@ -12,12 +12,12 @@ const GUESTS = new Set(["CLI", "FOU", "STR"]);
 const prm = (c: Ctx, k: string): string => c.params[k] ?? "";
 const s = (c: Ctx, k: string) => (typeof c.body[k] === "string" ? (c.body[k] as string) : "");
 
-function rows(w: World, key: string, init: () => Row[]): Row[] {
+export function rows(w: World, key: string, init: () => Row[]): Row[] {
   w.rows[key] ??= init();
   return w.rows[key]!;
 }
 
-const roleIn = (sess: Session, org: string) => me(sess).memberships.find((m) => m.org === org)?.role ?? null;
+export const roleIn = (sess: Session, org: string) => me(sess).memberships.find((m) => m.org === org)?.role ?? null;
 
 /** null when the feature allows the call in the record's organization, else the backend denial. */
 export function feature(sess: Session, org: string, featureId: string, write: boolean): Reply | null {
@@ -34,7 +34,7 @@ const mine = (sess: Session, list: Row[]) => list.filter((r) => me(sess).members
 
 // ----- seed -----
 
-const documents = (w: World) =>
+export const documents = (w: World) =>
   rows(w, "documents", () =>
     (
       [
@@ -147,14 +147,14 @@ function visibleInvoice(sess: Session, r: Row): boolean {
   return true;
 }
 
-function ifMatchCheck(c: Ctx, row: Row): Reply | null {
+export function ifMatchCheck(c: Ctx, row: Row): Reply | null {
   const raw = String(c.headers["if-match"] ?? "").replace(/^W\//, "").replace(/"/g, "");
   if (!raw) return err(428, "PRECONDITION_REQUIRED", "Send the record version in an If-Match header to change this record.");
   if (Number(raw) !== row.version) return versionConflict(row.version as number);
   return null;
 }
 
-const bump = (row: Row, patch: Record<string, unknown>) => Object.assign(row, patch, { version: (row.version as number) + 1, updated_at: nowIso() });
+export const bump = (row: Row, patch: Record<string, unknown>) => Object.assign(row, patch, { version: (row.version as number) + 1, updated_at: nowIso() });
 
 export const portalRoutes: Route[] = [
   // ----- documents (M5) -----
