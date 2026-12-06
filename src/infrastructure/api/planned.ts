@@ -3,7 +3,7 @@ import { type ApiClient, call } from "./client";
 /**
  * Endpoints the web consumes before they exist in docs/api/openapi.yml on backend `develop`.
  * Each one follows the backend sprint plan (Sprint 19: `apps/support`, endpoint families of
- * support_services.md §26) and is served by the e2e mock API in the same shape. A unit test
+ * support_services.md §26; Sprints 20–21: workflow engine inbox, global search, My Workspace) and is served by the e2e mock API in the same shape. A unit test
  * (tests/unit/infrastructure/planned.test.ts) fails as soon as one of them appears in the
  * synced contract, so it is moved to the typed client instead of staying hand-written.
  */
@@ -58,6 +58,12 @@ export const PLANNED_ENDPOINTS = [
   "PATCH /api/v1/support/incidents/{id}/",
   "GET /api/v1/support/customer-success/accounts/",
   "GET /api/v1/support/analytics/overview/",
+  // Sprint 20 — workflow engine approval inbox, global search, My Workspace calendar
+  "GET /api/v1/workflows/inbox/",
+  "GET /api/v1/workflows/inbox/{id}/",
+  "POST /api/v1/workflows/inbox/{id}/decision/",
+  "GET /api/v1/search/",
+  "GET /api/v1/my-workspace/calendar/",
 ] as const;
 
 export type PlannedEndpoint = (typeof PLANNED_ENDPOINTS)[number];

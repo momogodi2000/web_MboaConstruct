@@ -5,6 +5,7 @@ import { displayName } from "@/domain/identity/types";
 import { moduleNavigation } from "@/domain/workspace/modules";
 import { useContainer } from "@/presentation/hooks/use-container";
 import { useRouter } from "@/presentation/i18n/navigation";
+import { WorkspaceSearchBox } from "@/presentation/work/search";
 import { useWorkspace } from "@/presentation/workspace/workspace-context";
 import { AppFrame, type NavItem } from "./app-frame";
 import { NotificationBell } from "./notification-bell";
@@ -93,6 +94,13 @@ const OPERATIONS_PAGES = [
   { slug: "circuits", features: ["M5-05", "M5-06"] },
 ] as const;
 
+/** Shared services across modules (Wave 3): inbox, calendar, search. `null` = every member. */
+const WORK_PAGES = [
+  { slug: "approvals", features: ["M5-05", "M6-01", "M6-02", "M6-03"] },
+  { slug: "calendar", features: ["M3-03"] },
+  { slug: "search", features: null },
+] as const;
+
 const INSIGHTS_PAGES = [
   { slug: "executive", features: ["M14-01", "M14-03"] },
   { slug: "ai", features: ["M9-01", "M9-03"] },
@@ -124,8 +132,11 @@ export function WorkspaceShell({ children }: { children: ReactNode }) {
   const operations: NavItem[] = OPERATIONS_PAGES.filter((pg) => pg.features.some((f) => w.can(f))).map((pg) => ({ href: `${base}/operations/${pg.slug}`, label: to(pg.slug) }));
   const ti = useTranslations("insights.nav");
   const insights: NavItem[] = INSIGHTS_PAGES.filter((pg) => pg.features.some((f) => w.can(f))).map((pg) => ({ href: `${base}/insights/${pg.slug}`, label: ti(pg.slug) }));
+  const tw = useTranslations("work.nav");
+  const work: NavItem[] = WORK_PAGES.filter((pg) => !pg.features || pg.features.some((f) => w.can(f))).map((pg) => ({ href: `${base}/${pg.slug}`, label: tw(pg.slug) }));
   const sections = [
     { title: w.ctx.activeOrganization?.name, items },
+    { title: tw("title"), items: work },
     ...(operations.length ? [{ title: to("title"), items: operations }] : []),
     ...(insights.length ? [{ title: ti("title"), items: insights }] : []),
     ...(portal.length ? [{ title: tp("title"), items: portal }] : []),
@@ -145,6 +156,7 @@ export function WorkspaceShell({ children }: { children: ReactNode }) {
       }
       topRight={
         <>
+          <WorkspaceSearchBox />
           <NotificationBell href={`${base}/notifications`} />
           <UserMenu name={displayName(user)} email={user.email} showAdmin={w.isAdmin} orgId={w.orgId} showSuperAdmin={user.isPlatformAdmin} />
         </>
