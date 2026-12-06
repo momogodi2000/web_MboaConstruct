@@ -9,7 +9,16 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return publicMetadata(locale, "/support", "supportPage");
 }
 
-/** Support entry point. The help center, tickets and chat arrive with the support service (Sprint 19). */
+const CARDS = [
+  { key: "help", href: "/help" },
+  { key: "center", href: "/account/support" },
+  { key: "contact", href: "/help/contact" },
+  { key: "status", href: "/status" },
+  { key: "security", href: "/security" },
+  { key: "docs", href: "/documentation" },
+] as const;
+
+/** Support entry point (Sprint 19): where to look, where to ask, how to follow a request. */
 export default async function SupportPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
@@ -20,27 +29,21 @@ export default async function SupportPage({ params }: { params: Promise<{ locale
       <h1>{t("title")}</h1>
       <p className="ce-muted">{t("intro")}</p>
       <div className="ce-grid">
-        <section className="ce-card" aria-labelledby="support-contact">
-          <h2 id="support-contact">{t("contactTitle")}</h2>
-          {legal ? (
-            <p>
-              {t("contactBody")} <a href={`mailto:${legal.supportEmail}`}>{legal.supportEmail}</a>
-            </p>
-          ) : (
-            <p className="ce-muted">{t("contactUnavailable")}</p>
-          )}
-        </section>
-        <section className="ce-card" aria-labelledby="support-docs">
-          <h2 id="support-docs">{t("docsTitle")}</h2>
-          <p>{t("docsBody")}</p>
-          <Link href="/documentation">{t("docsLink")}</Link>
-        </section>
-        <section className="ce-card" aria-labelledby="support-status">
-          <h2 id="support-status">{t("statusTitle")}</h2>
-          <p>{t("statusBody")}</p>
-          <Link href="/status">{t("statusLink")}</Link>
-        </section>
+        {CARDS.map((c) => (
+          <section key={c.key} className="ce-card" aria-labelledby={`support-${c.key}`}>
+            <h2 id={`support-${c.key}`}>{t(`cards.${c.key}.title`)}</h2>
+            <p>{t(`cards.${c.key}.body`)}</p>
+            <Link href={c.href}>{t(`cards.${c.key}.link`)}</Link>
+          </section>
+        ))}
       </div>
+      {legal ? (
+        <p>
+          {t("contactBody")} <a href={`mailto:${legal.supportEmail}`}>{legal.supportEmail}</a>
+        </p>
+      ) : (
+        <p className="ce-muted">{t("contactUnavailable")}</p>
+      )}
       <Alert tone="info">{t("secretsNotice")}</Alert>
     </div>
   );

@@ -934,6 +934,38 @@ svg {
   background: transparent;
 }
 
+/* Sprint 19 — "Help & Support" widget on authenticated screens */
+.ce-support-widget {
+  position: fixed;
+  z-index: 50;
+  right: 16px;
+  bottom: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+.ce-support-widget__panel {
+  width: min(340px, calc(100vw - 32px));
+  max-height: min(70vh, 560px);
+  overflow: auto;
+  box-shadow: 0 8px 24px rgb(5 38 81 / 0.18);
+}
+.ce-support-widget__links {
+  list-style: none;
+  padding: 0;
+  margin: 8px 0;
+  display: grid;
+  gap: 6px;
+}
+.ce-support-widget__toggle {
+  box-shadow: 0 4px 12px rgb(5 38 81 / 0.25);
+}
+@media print {
+  .ce-support-widget {
+    display: none;
+  }
+}
 /* Pricing: every (zone, cycle) price is server-rendered; the controls choose which one shows. */
 .ce-price-variant {
   display: none;

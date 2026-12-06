@@ -21,6 +21,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
     { href: `${base}/billing`, label: t("billing") },
     { href: `${base}/audit`, label: t("audit") },
     { href: `${base}/profile`, label: t("profile") },
+    { href: `${base}/support`, label: t("support") },
   ];
   const user = w.ctx.user;
   return (

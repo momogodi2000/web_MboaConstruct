@@ -15,6 +15,7 @@ export function AccountShell({ name, email, isPlatformAdmin, children }: { name:
     { href: "/account/notifications", label: t("notifications") },
     { href: "/account/privacy", label: t("privacy") },
     { href: "/account/payments", label: t("payments") },
+    { href: "/account/support", label: t("support") },
   ];
   return (
     <AppFrame

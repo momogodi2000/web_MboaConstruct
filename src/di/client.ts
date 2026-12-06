@@ -20,3 +20,5 @@ export function clientContainer(locale: string): Container {
   containers.set(locale, c);
   return c;
 }
+
+export { recentFailures } from "@/infrastructure/api/failures";

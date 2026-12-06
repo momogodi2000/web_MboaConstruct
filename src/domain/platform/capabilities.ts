@@ -19,7 +19,8 @@ export type PlatformSection =
   | "deletions"
   | "backups"
   | "audit"
-  | "health";
+  | "health"
+  | "support";
 
 export const PLATFORM_SECTIONS: readonly PlatformSection[] = [
   "dashboard",
@@ -37,6 +38,7 @@ export const PLATFORM_SECTIONS: readonly PlatformSection[] = [
   "backups",
   "audit",
   "health",
+  "support",
 ];
 
 const BY_ROLE: Record<PlatformSubRole, readonly PlatformSection[] | "*"> = {
@@ -44,9 +46,9 @@ const BY_ROLE: Record<PlatformSubRole, readonly PlatformSection[] | "*"> = {
   // plans.propose, payments.manage, refunds.process, proforma.validate, reconciliation, coupons
   finance_manager: ["dashboard", "organizations", "transactions", "refunds", "proformas", "coupons", "paymentSwitches", "health"],
   // support.tickets, licenses.inspect, devices.revoke
-  support_agent: ["dashboard", "organizations", "devices", "health"],
+  support_agent: ["dashboard", "organizations", "devices", "health", "support"],
   // pricing / templates / legal content moderation (no dedicated console endpoint yet)
-  content_moderator: ["dashboard", "health"],
+  content_moderator: ["dashboard", "health", "support"],
   // releases.publish, manifests.manage, releases.revoke
   release_manager: ["dashboard", "releases", "health"],
   // analytics.deidentified.read

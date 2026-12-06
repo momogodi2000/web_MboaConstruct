@@ -1,5 +1,6 @@
 import type { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
+import pkg from "./package.json" with { type: "json" };
 
 const withNextIntl = createNextIntlPlugin("./src/presentation/i18n/request.ts");
 
@@ -7,6 +8,8 @@ const withNextIntl = createNextIntlPlugin("./src/presentation/i18n/request.ts");
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  // Release version shown in support diagnostics (never a secret).
+  env: { NEXT_PUBLIC_APP_VERSION: pkg.version },
   // Django paths end with "/": the BFF forwards /api/bff/<path>/ as is, without a 308 hop.
   skipTrailingSlashRedirect: true,
   async headers() {

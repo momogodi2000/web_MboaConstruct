@@ -26,6 +26,7 @@ export function analyticsId(env: Record<string, string | undefined> = process.en
 }
 
 export const publicConfig = {
+  appVersion: process.env.NEXT_PUBLIC_APP_VERSION || "",
   desktopDownloadUrl: process.env.NEXT_PUBLIC_DESKTOP_DOWNLOAD_URL || null,
   desktopUrlScheme: process.env.NEXT_PUBLIC_DESKTOP_URL_SCHEME || null,
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000",
