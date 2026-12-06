@@ -47,7 +47,8 @@ export const ok = (data: unknown, status = 200): Reply => ({ status, body: { dat
 export const noContent = (): Reply => ({ status: 204 });
 
 export function page<T>(items: readonly T[], query: URLSearchParams): Reply {
-  const size = Number(query.get("page_size") ?? 20) || 20;
+  // DRF pagination as in apps/core/api/pagination.py: default 20, max_page_size 100.
+  const size = Math.min(Number(query.get("page_size") ?? 20) || 20, 100);
   const n = Number(query.get("page") ?? 1) || 1;
   const slice = items.slice((n - 1) * size, n * size);
   const next = n * size < items.length ? `?page=${n + 1}` : null;
