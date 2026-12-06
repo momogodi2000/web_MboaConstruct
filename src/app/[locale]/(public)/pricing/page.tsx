@@ -1,4 +1,5 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { Suspense } from "react";
 import { publicConfig } from "@/di/config";
 import { publicContainer } from "@/di/server";
 import { type Plan } from "@/domain/catalog/types";
@@ -52,7 +53,8 @@ export default async function PricingPage({ params }: { params: Promise<{ locale
       />
       <h1>{t("title")}</h1>
       <p className="ce-muted">{t("intro")}</p>
-      {plans ? <PricingTable plans={plans} /> : <Alert tone="warning" title={t("unavailableTitle")}>{t("unavailable")}</Alert>}
+      {/* Separate hydration unit (see PublicShell): the cards do not block the rest of the page. */}
+      <Suspense>{plans ? <PricingTable plans={plans} /> : <Alert tone="warning" title={t("unavailableTitle")}>{t("unavailable")}</Alert>}</Suspense>
       <p className="ce-small ce-muted">{t("paymentNote")}</p>
       <section className="ce-stack" aria-labelledby="pricing-faq">
         <h2 id="pricing-faq">{t("faqTitle")}</h2>

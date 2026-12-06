@@ -58,7 +58,7 @@ test.describe("Sprint 12 — cross-module journeys (web)", () => {
     await page.reload();
     await table.getByRole("button", { name: "En cours : Pose garde-corps R+4" }).click();
     await expect(table.getByRole("row").filter({ hasText: "Pose garde-corps R+4" })).toContainText("En cours");
-    expect((await world(page)).rows.tasks!.find((t) => t.id === "tk-desk")!.status).toBe("in_progress");
+    await expect.poll(async () => (await world(page)).rows.tasks!.find((t) => t.id === "tk-desk")!.status).toBe("in_progress");
   });
 
   test("site diary: a desktop approval shows on the web; a web incident is shared data", async ({ page }) => {

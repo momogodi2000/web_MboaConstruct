@@ -11,7 +11,8 @@ module.exports = {
   ci: {
     collect: {
       url: pages.map((p) => `http://localhost:${port}${p}`),
-      numberOfRuns: Number(process.env.LHCI_RUNS ?? 1),
+      // Three runs per page, asserted on the median: one run is too noisy on a shared machine.
+      numberOfRuns: Number(process.env.LHCI_RUNS ?? 3),
       settings: {
         chromeFlags: "--headless=new --no-sandbox --disable-gpu",
         // Default Lighthouse mobile profile (simulated slow 4G, 4x CPU slowdown).

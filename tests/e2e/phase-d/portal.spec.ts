@@ -92,8 +92,12 @@ test.describe("Phase D — external portals (client, supplier, subcontractor)", 
       page.waitForResponse((r) => r.url().includes("/api/v1/invoices/") && r.request().method() === "GET"),
       conflict.getByRole("button", { name: "Recharger la dernière version" }).click(),
     ]);
-    await table.getByRole("button", { name: "Modifier la facture FOU-778" }).click();
-    await expect(dialog.getByLabel("Notes")).toHaveValue("Saisi sur le bureau");
+    // The response can arrive before the table re-renders: reopen until the form shows it.
+    await expect(async () => {
+      if (await dialog.isVisible()) await page.keyboard.press("Escape");
+      await table.getByRole("button", { name: "Modifier la facture FOU-778" }).click();
+      await expect(dialog.getByLabel("Notes")).toHaveValue("Saisi sur le bureau", { timeout: 1500 });
+    }).toPass({ timeout: 15000 });
   });
 
   test("finance records a payment; payment history serves the PDF receipt", async ({ page }) => {
