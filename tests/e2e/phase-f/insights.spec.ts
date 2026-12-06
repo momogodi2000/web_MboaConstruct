@@ -101,15 +101,16 @@ test.describe("Phase F — advanced capabilities", () => {
     await expectAccessible(page, "compliance");
   });
 
-  test("Web Push service worker only shows notifications and caches nothing", async ({ page }) => {
+  test("Web Push service worker shows notifications and never handles the API (caching rules: Sprint 18 spec)", async ({ page }) => {
     const res = await page.request.get("/sw.js");
     expect(res.status()).toBe(200);
     expect(res.headers()["content-type"]).toMatch(/javascript/);
     const body = await res.text();
     expect(body).toContain('addEventListener("push"');
     expect(body).toContain('addEventListener("notificationclick"');
-    expect(body).not.toContain('addEventListener("fetch"');
-    expect(body).not.toMatch(/caches\./);
+    // Since Sprint 18 the worker also serves the offline page and static assets; it must still
+    // leave /api/* (BFF, session) to the network. Cache contents: tests/e2e/sprint-18.
+    expect(body).toContain('url.pathname.startsWith("/api/")) return;');
   });
 
   test("English locale", async ({ page }) => {

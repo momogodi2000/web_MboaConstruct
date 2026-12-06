@@ -2,6 +2,14 @@
 export const ACCESS_COOKIE = "ce_at";
 export const REFRESH_COOKIE = "ce_rt";
 
+/**
+ * Secure cookies carry the `__Host-` prefix: the browser then refuses them without Secure,
+ * with a Domain attribute or with a Path other than "/", so a sibling sub-domain cannot plant
+ * or shadow a session (Sprint 18). Plain names are kept only for local HTTP development.
+ */
+export const cookieNames = (secure: boolean) =>
+  secure ? { access: `__Host-${ACCESS_COOKIE}`, refresh: `__Host-${REFRESH_COOKIE}` } : { access: ACCESS_COOKIE, refresh: REFRESH_COOKIE };
+
 /** Custom header required on unsafe BFF calls: a cross-site form or image cannot send it. */
 export const CSRF_HEADER = "x-ce-csrf";
 export const CSRF_VALUE = "1";
@@ -40,11 +48,11 @@ export function parseCookies(header: string | null | undefined): Record<string, 
 }
 
 export const sessionCookies = (tokens: { access: string; refresh: string }, secure: boolean): string[] => [
-  serializeCookie({ name: ACCESS_COOKIE, value: tokens.access, secure }),
-  serializeCookie({ name: REFRESH_COOKIE, value: tokens.refresh, secure }),
+  serializeCookie({ name: cookieNames(secure).access, value: tokens.access, secure }),
+  serializeCookie({ name: cookieNames(secure).refresh, value: tokens.refresh, secure }),
 ];
 
 export const clearSessionCookies = (secure: boolean): string[] => [
-  serializeCookie({ name: ACCESS_COOKIE, value: "", secure, maxAge: 0 }),
-  serializeCookie({ name: REFRESH_COOKIE, value: "", secure, maxAge: 0 }),
+  serializeCookie({ name: cookieNames(secure).access, value: "", secure, maxAge: 0 }),
+  serializeCookie({ name: cookieNames(secure).refresh, value: "", secure, maxAge: 0 }),
 ];

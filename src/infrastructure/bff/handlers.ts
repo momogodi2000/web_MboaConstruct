@@ -1,7 +1,7 @@
 import { type SessionUseCases } from "@/application/session/use-cases";
 import { type TokenLoginResult } from "@/application/session/tokens";
 import { DomainError, isDomainError } from "@/domain/shared/errors";
-import { ACCESS_COOKIE, clearSessionCookies, CSRF_HEADER, CSRF_VALUE, parseCookies, REFRESH_COOKIE, sessionCookies } from "../session/cookies";
+import { clearSessionCookies, cookieNames, CSRF_HEADER, CSRF_VALUE, parseCookies, sessionCookies } from "../session/cookies";
 
 export interface BffConfig {
   /** Django origin, e.g. http://localhost:8000 (server-only). */
@@ -51,6 +51,7 @@ function errorResponse(e: unknown): Response {
 export function createBffHandlers(cfg: BffConfig) {
   const fetchImpl = cfg.fetchImpl ?? ((...a: Parameters<typeof fetch>) => globalThis.fetch(...a));
   const now = cfg.now ?? (() => Math.floor(Date.now() / 1000));
+  const { access: ACCESS_COOKIE, refresh: REFRESH_COOKIE } = cookieNames(cfg.secureCookies);
 
   function outcome(result: TokenLoginResult): Response {
     if (result.kind === "mfa_required") {

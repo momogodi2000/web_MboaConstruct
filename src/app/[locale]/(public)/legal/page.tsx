@@ -1,13 +1,19 @@
+import { publicMetadata } from "@/presentation/seo/metadata";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { serverContainer } from "@/di/server";
+import { publicContainer } from "@/di/server";
 import { Alert, DefinitionList } from "@/presentation/design-system/components";
 import { formatDate } from "@/presentation/format";
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  return publicMetadata(locale, "/legal", "legal");
+}
 
 export default async function LegalPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations("legal");
-  const c = await serverContainer(locale);
+  const c = publicContainer(locale);
   const [legal, eula] = await Promise.all([c.catalog.legalIdentity().catch(() => null), c.catalog.currentEula().catch(() => null)]);
   return (
     <div className="ce-container ce-section ce-stack">

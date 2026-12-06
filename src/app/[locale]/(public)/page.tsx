@@ -1,5 +1,15 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { publicConfig } from "@/di/config";
+import { publicContainer } from "@/di/server";
+import { organizationLd, softwareApplicationLd } from "@/domain/site/structured-data";
 import { Link } from "@/presentation/i18n/navigation";
+import { JsonLd } from "@/presentation/seo/json-ld";
+import { publicMetadata } from "@/presentation/seo/metadata";
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  return publicMetadata(locale, "", "home");
+}
 
 const AREAS = ["site", "account", "workspace", "admin", "superAdmin"] as const;
 const ROLES = ["CP", "ING", "FIN", "DOC", "TEC", "CLI", "FOU", "STR"] as const;
@@ -9,8 +19,18 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   setRequestLocale(locale);
   const t = await getTranslations("home");
   const tr = await getTranslations("shell.roles");
+  const tm = await getTranslations("meta");
+  const c = publicContainer(locale);
+  const [legal, plans] = await Promise.all([c.catalog.legalIdentity().catch(() => null), c.catalog.plans().catch(() => null)]);
+  const site = publicConfig.siteUrl;
   return (
     <>
+      <JsonLd
+        data={[
+          ...(legal ? [organizationLd(legal, site)] : []),
+          softwareApplicationLd({ siteUrl: site, locale, description: tm("description"), plans, version: legal?.productVersion ?? null }),
+        ]}
+      />
       <section className="ce-hero">
         <div className="ce-container">
           <h1>{t("title")}</h1>
@@ -18,6 +38,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           <div className="ce-row" style={{ marginTop: 24 }}>
             <Link className="ce-button ce-button--accent" href="/register">{t("ctaRegister")}</Link>
             <Link className="ce-button ce-button--secondary" href="/downloads">{t("ctaDownload")}</Link>
+            <Link className="ce-button ce-button--ghost ce-hero__link" href="/solutions">{t("ctaTour")}</Link>
           </div>
         </div>
       </section>

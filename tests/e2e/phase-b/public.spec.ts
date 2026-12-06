@@ -49,7 +49,7 @@ test.describe("Phase B — public website", () => {
     await expect(page.getByText("Texte en attente de validation juridique.")).toBeVisible();
     await expectAccessible(page, "legal");
     await page.goto("/fr/status");
-    await expect(page.getByText("Opérationnel")).toBeVisible();
+    await expect(page.getByText("Tous les services sont opérationnels")).toBeVisible();
     await expectAccessible(page, "status");
   });
 

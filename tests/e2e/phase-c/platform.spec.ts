@@ -78,6 +78,8 @@ test.describe("Phase C — Super Admin console (web-only, least privilege)", () 
   });
 
   test("operations pages are accessible", async ({ page }) => {
+    // Ten pages, each with a full axe scan: more than the default per-test budget on a loaded runner.
+    test.setTimeout(120_000);
     await signIn(page, "sa@demo.cm");
     for (const path of ["organizations", "transactions", "proformas", "payment-switches", "overrides", "devices", "deletions", "backups", "health", "audit"]) {
       await page.goto(`/fr/super-admin/${path}`);

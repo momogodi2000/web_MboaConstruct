@@ -1,32 +1,38 @@
-"use client";
 import { useLocale, useTranslations } from "next-intl";
-import { useState } from "react";
+import { type BillingCycle, type CurrencyZone, planPriceFor, PRICING_COUNTRIES } from "@/domain/catalog/pricing";
 import { type Plan } from "@/domain/catalog/types";
 import { formatMoney } from "@/domain/shared/money";
 import { Badge } from "@/presentation/design-system/components";
 import { Link } from "@/presentation/i18n/navigation";
+import { PricingControls } from "./pricing-controls";
 
-/** Prices come from the plans endpoint only; nothing is typed in the client. */
+const ZONES: readonly CurrencyZone[] = ["XAF", "XOF"];
+const CYCLES: readonly BillingCycle[] = ["MONTHLY", "YEARLY"];
+
+function countryNames(locale: string) {
+  let names: Intl.DisplayNames | null = null;
+  try {
+    names = new Intl.DisplayNames([locale], { type: "region" });
+  } catch {
+    names = null;
+  }
+  return PRICING_COUNTRIES.map((c) => ({ ...c, label: names?.of(c.code) ?? c.code }));
+}
+
+/**
+ * Prices come from the plans endpoint only; nothing is typed in the client. The cards are
+ * rendered on the server with every (zone, cycle) price; the small client control only switches
+ * which variant is displayed (CSS on two data attributes), so the page hydrates almost nothing.
+ */
 export function PricingTable({ plans }: { plans: readonly Plan[] }) {
   const t = useTranslations("pricing");
   const locale = useLocale();
-  const [cycle, setCycle] = useState<"MONTHLY" | "YEARLY">("MONTHLY");
   const limit = (v: number | null) => (v === null || v < 0 ? t("unlimited") : String(v));
   return (
-    <div className="ce-stack">
-      <fieldset className="ce-row" style={{ border: 0, padding: 0 }}>
-        <legend className="ce-small">{t("cycle")}</legend>
-        {(["MONTHLY", "YEARLY"] as const).map((c) => (
-          <label key={c} className="ce-row" style={{ gap: 6 }}>
-            <input type="radio" name="cycle" value={c} checked={cycle === c} onChange={() => setCycle(c)} />
-            {t(`cycles.${c}`)}
-          </label>
-        ))}
-      </fieldset>
+    <PricingControls countries={countryNames(locale)}>
       <ul className="ce-grid" style={{ listStyle: "none", padding: 0 }} aria-label={t("title")}>
         {plans.map((p) => {
-          const price = cycle === "MONTHLY" ? p.priceMonthly : p.priceYearly;
-          const quoted = Number(price) <= 0 && p.tierRank > 0;
+          const quoted = planPriceFor(p, "XAF", "MONTHLY").kind === "quoted";
           return (
             <li key={p.code} className="ce-card" data-plan={p.code}>
               <div className="ce-row ce-row--between">
@@ -35,8 +41,17 @@ export function PricingTable({ plans }: { plans: readonly Plan[] }) {
               </div>
               <p className="ce-muted ce-small">{p.description}</p>
               <p className="ce-price">
-                {quoted ? t("onQuote") : formatMoney({ amount: price, currency: p.currency }, locale)}
-                {!quoted && <span className="ce-small ce-muted"> / {t(`per.${cycle}`)}</span>}
+                {ZONES.flatMap((zone) =>
+                  CYCLES.map((cycle) => {
+                    const price = planPriceFor(p, zone, cycle);
+                    return (
+                      <span key={`${zone}-${cycle}`} className="ce-price-variant" data-zone={zone} data-cycle={cycle}>
+                        {price.kind === "quoted" ? t("onQuote") : price.kind === "unpublished" ? t("unpublished") : formatMoney({ amount: price.amount, currency: price.currency }, locale)}
+                        {price.kind === "price" && <span className="ce-small ce-muted"> / {t(`per.${cycle}`)}</span>}
+                      </span>
+                    );
+                  }),
+                )}
               </p>
               {p.trialDays ? <p className="ce-small">{t("trial", { days: p.trialDays })}</p> : null}
               <ul className="ce-small">
@@ -54,6 +69,6 @@ export function PricingTable({ plans }: { plans: readonly Plan[] }) {
           );
         })}
       </ul>
-    </div>
+    </PricingControls>
   );
 }

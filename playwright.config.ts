@@ -21,6 +21,8 @@ export default defineConfig({
     locale: "fr-FR",
     timezoneId: "Africa/Douala",
     trace: "retain-on-failure",
+    // page.route() cannot see requests a service worker handles; only the PWA spec allows one.
+    serviceWorkers: "block",
   },
   projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"] } }],
   webServer: [
@@ -39,6 +41,8 @@ export default defineConfig({
         API_BASE_URL: `http://127.0.0.1:${MOCK_PORT}`,
         NEXT_PUBLIC_SITE_URL: `http://localhost:${WEB_PORT}`,
         SESSION_COOKIE_SECURE: "false",
+        // Analytics enabled with a test ID: the consent specs check nothing loads before consent.
+        NEXT_PUBLIC_GA_MEASUREMENT_ID: "G-TEST123456",
       },
       reuseExistingServer: !process.env.CI,
       timeout: 120_000,

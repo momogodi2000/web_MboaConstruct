@@ -166,7 +166,9 @@ describe("PricingTable", () => {
     renderUI(<PricingTable plans={plans} />);
     expect(screen.getAllByText("Sur devis").length).toBeGreaterThan(0);
     expect(document.body.textContent).toContain("75 000 XAF");
+    expect(document.querySelector(".ce-pricing")).toHaveAttribute("data-cycle", "MONTHLY");
     await userEvent.click(screen.getByLabelText("Annuel"));
+    expect(document.querySelector(".ce-pricing")).toHaveAttribute("data-cycle", "YEARLY");
     expect(document.body.textContent).toContain("750 000 XAF");
     expect(screen.getAllByText(/Illimité/).length).toBeGreaterThan(0);
   });

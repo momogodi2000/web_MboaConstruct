@@ -1,6 +1,6 @@
 {
   "name": "constructease-web",
-  "version": "0.14.0",
+  "version": "0.18.0",
   "private": true,
   "description": "ConstructEase Pro web platform (Next.js, Clean Architecture)",
   "engines": {
@@ -20,14 +20,14 @@
     "theme:generate": "node scripts/generate-theme.mjs",
     "theme:check": "node scripts/generate-theme.mjs --check",
     "mock-api": "node tests/e2e/mock-api/server.ts",
-    "gate": "npm run theme:check && npm run api:check && npm run lint && npm run typecheck && npm run test:coverage && npm run build && npm run perf:bundle && npm run e2e",
+    "gate": "npm run theme:check && npm run api:check && npm run lint && npm run typecheck && npm run test:coverage && npm run build && npm run perf:bundle && npm run e2e && npm run lighthouse",
     "contracts:sync": "node scripts/sync-contracts.mjs",
     "i18n:check": "node scripts/check-i18n.mjs",
-    "perf:bundle": "node scripts/bundle-report.mjs"
+    "perf:bundle": "node scripts/bundle-report.mjs",
+    "lighthouse": "node scripts/lighthouse.mjs",
+    "icons:generate": "node scripts/generate-icons.mjs"
   },
   "dependencies": {
-    "@fontsource-variable/inter": "5.3.0",
-    "@fontsource-variable/montserrat": "5.3.0",
     "@hookform/resolvers": "7.0.12",
     "@tanstack/react-query": "5.108.5",
     "next": "16.5.0",
@@ -42,6 +42,7 @@
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",
+    "@lhci/cli": "0.16.1",
     "@playwright/test": "1.65.2",
     "@testing-library/dom": "10.4.1",
     "@testing-library/jest-dom": "6.9.1",

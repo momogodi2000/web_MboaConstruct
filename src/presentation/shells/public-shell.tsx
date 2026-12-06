@@ -2,6 +2,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 import Image from "next/image";
 import { type ReactNode, Suspense } from "react";
 import { type LegalIdentity } from "@/domain/catalog/types";
+import { ConsentManager, ConsentSettingsButton } from "@/presentation/analytics/consent-manager";
 import { Link } from "@/presentation/i18n/navigation";
 import { LanguageSwitcher } from "./language-switcher";
 
@@ -9,7 +10,7 @@ import { LanguageSwitcher } from "./language-switcher";
  * Public site frame (website, sign-in pages). The footer always carries the builder credit;
  * the full legal credit comes from the backend legal identity (never retyped here).
  */
-export async function PublicShell({ children, legal, signedIn = false }: { children: ReactNode; legal: LegalIdentity | null; signedIn?: boolean }) {
+export async function PublicShell({ children, legal, signedIn = false, measurementId = null }: { children: ReactNode; legal: LegalIdentity | null; signedIn?: boolean; measurementId?: string | null }) {
   const t = await getTranslations("public");
   const locale = await getLocale();
   const credit = legal ? (locale === "en" ? legal.builtByCreditEn : legal.builtByCreditFr) : null;
@@ -26,11 +27,11 @@ export async function PublicShell({ children, legal, signedIn = false }: { child
           </Link>
           <nav aria-label={t("mainNav")}>
             <ul className="ce-nav-list">
-              <li><Link href="/features">{t("nav.features")}</Link></li>
+              <li><Link href="/solutions">{t("nav.solutions")}</Link></li>
               <li><Link href="/pricing">{t("nav.pricing")}</Link></li>
               <li><Link href="/downloads">{t("nav.downloads")}</Link></li>
-              <li><Link href="/legal">{t("nav.legal")}</Link></li>
-              <li><Link href="/status">{t("nav.status")}</Link></li>
+              <li><Link href="/documentation">{t("nav.documentation")}</Link></li>
+              <li><Link href="/support">{t("nav.support")}</Link></li>
             </ul>
           </nav>
           <div className="ce-row">
@@ -52,6 +53,10 @@ export async function PublicShell({ children, legal, signedIn = false }: { child
           </div>
         </div>
       </header>
+      {/* The page body stays outside any Suspense boundary so notFound() still answers 404
+          (inside a boundary the 200 status is already streamed). The client parts of the
+          header, footer and consent banner get their own boundaries instead: React hydrates
+          them as separate units and yields between them. */}
       <main id="main" tabIndex={-1}>
         {children}
       </main>
@@ -65,11 +70,28 @@ export async function PublicShell({ children, legal, signedIn = false }: { child
               <a href={`mailto:${legal.supportEmail}`}>{legal.supportEmail}</a>
             </p>
           )}
-          <p>
-            <Link href="/legal">{t("nav.legal")}</Link> · <Link href="/status">{t("nav.status")}</Link>
-          </p>
+          <nav aria-label={t("footerNav")}>
+            <ul className="ce-footer__links">
+              <li><Link href="/features">{t("nav.features")}</Link></li>
+              <li><Link href="/compare">{t("nav.compare")}</Link></li>
+              <li><Link href="/changelog">{t("nav.changelog")}</Link></li>
+              <li><Link href="/trust">{t("nav.trust")}</Link></li>
+              <li><Link href="/status">{t("nav.status")}</Link></li>
+              <li><Link href="/legal">{t("nav.legal")}</Link></li>
+              {measurementId && (
+                <li>
+                  <Suspense>
+                    <ConsentSettingsButton label={t("cookieSettings")} />
+                  </Suspense>
+                </li>
+              )}
+            </ul>
+          </nav>
         </div>
       </footer>
+      <Suspense>
+        <ConsentManager measurementId={measurementId} />
+      </Suspense>
     </>
   );
 }
