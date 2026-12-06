@@ -5,14 +5,17 @@ import { catalogUseCases } from "@/application/catalog/use-cases";
 import { collaborationUseCases } from "@/application/collaboration/use-cases";
 import { projectFinanceUseCases } from "@/application/finance/use-cases";
 import { notificationUseCases } from "@/application/notifications/use-cases";
+import { insightsUseCases } from "@/application/insights/use-cases";
 import { operationsUseCases } from "@/application/operations/use-cases";
 import { platformUseCases } from "@/application/platform/use-cases";
 import { workspaceUseCases } from "@/application/workspace/use-cases";
+import { publicConfig } from "./config";
 import { type ApiClient } from "@/infrastructure/api/client";
 import { HttpAccountRepository } from "@/infrastructure/repositories/account-repository";
 import { HttpBillingRepository } from "@/infrastructure/repositories/billing-repository";
 import { HttpCatalogRepository } from "@/infrastructure/repositories/catalog-repository";
 import { HttpCollaborationRepository } from "@/infrastructure/repositories/collaboration-repository";
+import { HttpInsightsRepository } from "@/infrastructure/repositories/insights-repository";
 import { HttpNotificationRepository } from "@/infrastructure/repositories/notification-repository";
 import { HttpOperationsRepository } from "@/infrastructure/repositories/operations-repository";
 import { HttpOrgAdminRepository } from "@/infrastructure/repositories/org-admin-repository";
@@ -30,12 +33,13 @@ export function buildContainer(api: ApiClient) {
     workspace: workspaceUseCases(new HttpWorkspaceRepository(api)),
     catalog: catalogUseCases(new HttpCatalogRepository(api)),
     billing: billingUseCases(new HttpBillingRepository(api)),
-    notifications: notificationUseCases(new HttpNotificationRepository(api)),
+    notifications: notificationUseCases(new HttpNotificationRepository(api, publicConfig.vapidPublicKey)),
     orgAdmin: orgAdminUseCases(new HttpOrgAdminRepository(api)),
     platform: platformUseCases(new HttpPlatformRepository(api)),
     collaboration: collaborationUseCases(new HttpCollaborationRepository(api)),
     finance: projectFinanceUseCases(new HttpProjectFinanceRepository(api)),
     operations: operationsUseCases(new HttpOperationsRepository(api)),
+    insights: insightsUseCases(new HttpInsightsRepository(api)),
   };
 }
 

@@ -93,6 +93,14 @@ const OPERATIONS_PAGES = [
   { slug: "circuits", features: ["M5-05", "M5-06"] },
 ] as const;
 
+const INSIGHTS_PAGES = [
+  { slug: "executive", features: ["M14-01", "M14-03"] },
+  { slug: "ai", features: ["M9-01", "M9-03"] },
+  { slug: "bim", features: ["M10-01"] },
+  { slug: "hr", features: ["M12-05", "M12-06"] },
+  { slug: "compliance", features: ["M13-02", "M13-06"] },
+] as const;
+
 export function WorkspaceShell({ children }: { children: ReactNode }) {
   const t = useTranslations("shell");
   const tm = useTranslations("modules");
@@ -114,9 +122,12 @@ export function WorkspaceShell({ children }: { children: ReactNode }) {
   const portal: NavItem[] = PORTAL_PAGES.filter((pg) => pg.features.some((f) => w.can(f))).map((pg) => ({ href: `${base}/portal/${pg.slug}`, label: tp(pg.slug) }));
   const to = useTranslations("operations.nav");
   const operations: NavItem[] = OPERATIONS_PAGES.filter((pg) => pg.features.some((f) => w.can(f))).map((pg) => ({ href: `${base}/operations/${pg.slug}`, label: to(pg.slug) }));
+  const ti = useTranslations("insights.nav");
+  const insights: NavItem[] = INSIGHTS_PAGES.filter((pg) => pg.features.some((f) => w.can(f))).map((pg) => ({ href: `${base}/insights/${pg.slug}`, label: ti(pg.slug) }));
   const sections = [
     { title: w.ctx.activeOrganization?.name, items },
     ...(operations.length ? [{ title: to("title"), items: operations }] : []),
+    ...(insights.length ? [{ title: ti("title"), items: insights }] : []),
     ...(portal.length ? [{ title: tp("title"), items: portal }] : []),
   ];
   const user = w.ctx.user;

@@ -28,6 +28,7 @@ npm run dev                  # http://localhost:3000 (expects the Django API at 
 | `NEXT_PUBLIC_DESKTOP_DOWNLOAD_URL` | Where "download the desktop app" points (default `/fr/downloads`). |
 | `NEXT_PUBLIC_DESKTOP_URL_SCHEME` | Optional custom URL scheme to open the desktop app (blank = hidden). |
 | `SESSION_COOKIE_SECURE` | `true` in production (HTTPS-only cookies). |
+| `NEXT_PUBLIC_VAPID_PUBLIC_KEY` | Optional Web Push fallback key; the API's own key (`GET /notifications/web-push/`) wins. |
 
 ## Architecture
 
@@ -72,6 +73,7 @@ the conflict with a reload, never last-write-wins.
 | `/workspace/[orgId]/*` | organization members and guests | role dashboard, modules from the feature map, projects, notifications |
 | `/workspace/[orgId]/portal/*` | members and guests, per feature (M5-01, M5-07, M6-01…M6-03, M6-09, M7-02) | shared documents and review stamps, discussions, approvals (stamps, work statements, purchase orders), invoices (draft/submit/approve/pay, If-Match notes edit) and work statements, payment history with PDF receipts; guests see only what is shared with them |
 | `/workspace/[orgId]/operations/*` | project team, per feature (M3-03, M3-01, M4-01, M4-13, M4-17, M5-05/06, M6-04, M6-10, M6-12) | tasks (status moves by CP/ING/TEC, creation by CP, paged schedule with `?project=`), site diary (daily reports submit/approve/reject) and HSE incidents, non-conformities with corrective actions, financial follow-up (budget, 80/90/100 % alerts, invoicing, retention, read-only expense journal), document approval circuits with If-Match step decisions |
+| `/workspace/[orgId]/insights/*` | per feature (M14-01…M14-05, M9-01, M9-03, M10-01/02, M12-05, M12-06, M13-02, M13-05, M13-06) | executive dashboards (portfolio KPIs, project dashboard, SVG S-curve with its data table, risk-matrix plan denial), AI budget anomalies (read-only) and delay prediction, light BIM viewer (three.js, code-split, storey isolation, element and storey tables as the accessible equivalent), workforce qualifications with expiry alerts and leave decisions, compliance checklists per phase and the bank guarantee register |
 | `/admin/[orgId]/*` | AO only (web-only) | members and seats (If-Match role changes), invitations, roles, security policy, devices, subscription and invoices (hosted checkout), audit log, organization profile |
 | `/super-admin/*` | platform staff (web-only) | sections follow the sub-role (`domain/platform/capabilities.ts`, mirrors `apps/core/rbac.py`): organizations, transactions, refunds (four eyes), pro formas, coupons, payment kill switches, desktop releases, feature availability, overrides, device revocation, deletion requests, backups, health, audit |
 
@@ -82,6 +84,10 @@ the conflict with a reload, never last-write-wins.
 | `npm run contracts:sync` | Copies `backend/docs/api/openapi.yml` and `documentation/docs/design/tokens.json` into `contracts/` (the web repo is standalone). |
 | `npm run api:generate` / `api:check` | Typed client types from `contracts/openapi.yml`; the check fails when stale or when the vendored copy drifts from the backend. |
 | `npm run theme:generate` / `theme:check` | CSS variables and TS tokens from `contracts/tokens.json` (single source with the desktop). |
+
+**Web Push.** `public/sw.js` only shows notifications (`push`) and opens same-origin links on
+click; it has no `fetch` handler and caches nothing. The account notifications page registers it
+when the API publishes a VAPID public key.
 
 Fonts (Montserrat, Inter) are self-hosted through `@fontsource-variable/*`; no runtime call
 to Google.

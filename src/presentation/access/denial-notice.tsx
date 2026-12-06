@@ -1,5 +1,6 @@
 "use client";
 import { useTranslations } from "next-intl";
+import { useId } from "react";
 import { type DenialReason } from "@/domain/shared/denial";
 import { showsUpgrade } from "@/domain/shared/denial";
 import { Link } from "@/presentation/i18n/navigation";
@@ -39,12 +40,13 @@ export function DenialNotice({
   const Icon = ICONS[reason];
   const download = desktopDownloadUrl || publicConfig.desktopDownloadUrl;
   const scheme = publicConfig.desktopUrlScheme;
+  const headingId = `denial-${reason}-${useId().replace(/:/g, "")}`;
   return (
-    <section className="ce-card" aria-labelledby={`denial-${reason}`} data-denial={reason} style={{ maxWidth: 720 }}>
+    <section className="ce-card" aria-labelledby={headingId} data-denial={reason} style={{ maxWidth: 720 }}>
       <div className="ce-row" style={{ alignItems: "flex-start", flexWrap: "nowrap", gap: 16 }}>
         <Icon width={32} height={32} style={{ flexShrink: 0, color: "var(--ce-primary)" }} />
         <div>
-          <h2 id={`denial-${reason}`}>{t(`${reason}.title`)}</h2>
+          <h2 id={headingId}>{t(`${reason}.title`)}</h2>
           <p>{isExternalGuest && reason === "plan" ? t("plan.guest") : t(`${reason}.body`)}</p>
           {featureId && (
             <p className="ce-muted ce-small">
