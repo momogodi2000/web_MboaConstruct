@@ -965,7 +965,6 @@ svg {
   .ce-support-widget {
     display: none;
   }
-  }
 }
 /* Pricing: every (zone, cycle) price is server-rendered; the controls choose which one shows. */
 .ce-price-variant {
