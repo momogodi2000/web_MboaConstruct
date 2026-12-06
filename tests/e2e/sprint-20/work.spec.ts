@@ -6,7 +6,7 @@ test.describe("Sprint 20 — approval inbox", () => {
   test("a finance manager approves step 1 of 2; the requester cannot approve their own order", async ({ page }) => {
     await signIn(page, "fin@demo.cm");
     await page.goto(base);
-    await page.getByRole("navigation").getByRole("link", { name: "Boîte de validation" }).click();
+    await page.getByRole("navigation", { name: "Navigation de l'espace de travail" }).getByRole("link", { name: "Boîte de validation" }).click();
     await expect(page).toHaveURL(new RegExp(`${base}/approvals$`));
     const table = page.getByRole("table", { name: "Demandes en attente de votre décision" });
     const row = table.getByRole("row", { name: /FAC-2026-014/ });
