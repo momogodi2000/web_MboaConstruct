@@ -75,6 +75,15 @@ function ProjectSelector() {
   );
 }
 
+/** Collaboration pages shared by internal roles and external guests (Phase D). */
+const PORTAL_PAGES = [
+  { slug: "documents", features: ["M5-01"] },
+  { slug: "discussions", features: ["M7-02"] },
+  { slug: "approvals", features: ["M5-07", "M6-03", "M6-02"] },
+  { slug: "invoices", features: ["M6-01", "M6-02", "M6-03"] },
+  { slug: "payments", features: ["M6-09"] },
+] as const;
+
 export function WorkspaceShell({ children }: { children: ReactNode }) {
   const t = useTranslations("shell");
   const tm = useTranslations("modules");
@@ -92,11 +101,13 @@ export function WorkspaceShell({ children }: { children: ReactNode }) {
     })),
     { href: `${base}/notifications`, label: t("notifications") },
   ];
+  const tp = useTranslations("portal.nav");
+  const portal: NavItem[] = PORTAL_PAGES.filter((pg) => pg.features.some((f) => w.can(f))).map((pg) => ({ href: `${base}/portal/${pg.slug}`, label: tp(pg.slug) }));
   const user = w.ctx.user;
   return (
     <AppFrame
       areaLabel={t("workspaceNav")}
-      sections={[{ title: w.ctx.activeOrganization?.name, items }]}
+      sections={portal.length ? [{ title: w.ctx.activeOrganization?.name, items }, { title: tp("title"), items: portal }] : [{ title: w.ctx.activeOrganization?.name, items }]}
       topLeft={
         <>
           <OrganizationSwitcher />

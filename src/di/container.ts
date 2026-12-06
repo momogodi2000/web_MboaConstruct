@@ -2,6 +2,8 @@ import { accountUseCases, authUseCases } from "@/application/identity/use-cases"
 import { orgAdminUseCases } from "@/application/admin/use-cases";
 import { billingUseCases } from "@/application/billing/use-cases";
 import { catalogUseCases } from "@/application/catalog/use-cases";
+import { collaborationUseCases } from "@/application/collaboration/use-cases";
+import { projectFinanceUseCases } from "@/application/finance/use-cases";
 import { notificationUseCases } from "@/application/notifications/use-cases";
 import { platformUseCases } from "@/application/platform/use-cases";
 import { workspaceUseCases } from "@/application/workspace/use-cases";
@@ -9,9 +11,11 @@ import { type ApiClient } from "@/infrastructure/api/client";
 import { HttpAccountRepository } from "@/infrastructure/repositories/account-repository";
 import { HttpBillingRepository } from "@/infrastructure/repositories/billing-repository";
 import { HttpCatalogRepository } from "@/infrastructure/repositories/catalog-repository";
+import { HttpCollaborationRepository } from "@/infrastructure/repositories/collaboration-repository";
 import { HttpNotificationRepository } from "@/infrastructure/repositories/notification-repository";
 import { HttpOrgAdminRepository } from "@/infrastructure/repositories/org-admin-repository";
 import { HttpPlatformRepository } from "@/infrastructure/repositories/platform-repository";
+import { HttpProjectFinanceRepository } from "@/infrastructure/repositories/project-finance-repository";
 import { HttpRegistrationGateway } from "@/infrastructure/session/registration-gateway";
 import { HttpWorkspaceRepository } from "@/infrastructure/repositories/workspace-repository";
 import { BffSessionGateway } from "@/infrastructure/session/bff-session-gateway";
@@ -27,6 +31,8 @@ export function buildContainer(api: ApiClient) {
     notifications: notificationUseCases(new HttpNotificationRepository(api)),
     orgAdmin: orgAdminUseCases(new HttpOrgAdminRepository(api)),
     platform: platformUseCases(new HttpPlatformRepository(api)),
+    collaboration: collaborationUseCases(new HttpCollaborationRepository(api)),
+    finance: projectFinanceUseCases(new HttpProjectFinanceRepository(api)),
   };
 }
 

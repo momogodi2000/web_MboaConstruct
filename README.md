@@ -70,6 +70,7 @@ the conflict with a reload, never last-write-wins.
 | `/[locale]` (public) | everyone | site, offers, downloads, legal, sign-in, registration |
 | `/account/*` | any signed-in user | profile, security (MFA, sessions), invitations, notifications, privacy, payments |
 | `/workspace/[orgId]/*` | organization members and guests | role dashboard, modules from the feature map, projects, notifications |
+| `/workspace/[orgId]/portal/*` | members and guests, per feature (M5-01, M5-07, M6-01…M6-03, M6-09, M7-02) | shared documents and review stamps, discussions, approvals (stamps, work statements, purchase orders), invoices (draft/submit/approve/pay, If-Match notes edit) and work statements, payment history with PDF receipts; guests see only what is shared with them |
 | `/admin/[orgId]/*` | AO only (web-only) | members and seats (If-Match role changes), invitations, roles, security policy, devices, subscription and invoices (hosted checkout), audit log, organization profile |
 | `/super-admin/*` | platform staff (web-only) | sections follow the sub-role (`domain/platform/capabilities.ts`, mirrors `apps/core/rbac.py`): organizations, transactions, refunds (four eyes), pro formas, coupons, payment kill switches, desktop releases, feature availability, overrides, device revocation, deletion requests, backups, health, audit |
 

@@ -247,12 +247,6 @@ export const coreRoutes: Route[] = [
     Object.assign(s.world.prefs, c.body);
     return ok(s.world.prefs);
   }),
-  route("GET", "/api/v1/payments/", (c) =>
-    page(
-      [{ id: "pay-1", amount: "75000.00", currency: "XAF", status: "COMPLETED", payment_method: "MOBILE_MONEY", provider: "CAMPAY", invoice_reference: "INV-2026-0042", initiated_at: "2026-11-01T09:00:00Z", completed_at: "2026-11-01T09:02:00Z" }],
-      c.query,
-    ),
-  ),
   // ----- workspace -----
   route("GET", "/api/v1/workspace/context/", (c) => context(need(c.session), c.query.get("organization"))),
   route("POST", "/api/v1/workspace/switch/", (c) => {
