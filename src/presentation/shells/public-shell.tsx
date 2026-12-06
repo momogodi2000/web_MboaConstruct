@@ -53,10 +53,12 @@ export async function PublicShell({ children, legal, signedIn = false, measureme
           </div>
         </div>
       </header>
+      {/* The page body stays outside any Suspense boundary so notFound() still answers 404
+          (inside a boundary the 200 status is already streamed). The client parts of the
+          header, footer and consent banner get their own boundaries instead: React hydrates
+          them as separate units and yields between them. */}
       <main id="main" tabIndex={-1}>
-        {/* Own Suspense boundary: React hydrates the page body as a separate unit and yields
-            between header, body and footer instead of one long blocking task. */}
-        <Suspense>{children}</Suspense>
+        {children}
       </main>
       <footer className="ce-footer">
         <div className="ce-container ce-stack" style={{ gap: 8 }}>
@@ -78,14 +80,18 @@ export async function PublicShell({ children, legal, signedIn = false, measureme
               <li><Link href="/legal">{t("nav.legal")}</Link></li>
               {measurementId && (
                 <li>
-                  <ConsentSettingsButton label={t("cookieSettings")} />
+                  <Suspense>
+                    <ConsentSettingsButton label={t("cookieSettings")} />
+                  </Suspense>
                 </li>
               )}
             </ul>
           </nav>
         </div>
       </footer>
-      <ConsentManager measurementId={measurementId} />
+      <Suspense>
+        <ConsentManager measurementId={measurementId} />
+      </Suspense>
     </>
   );
 }
