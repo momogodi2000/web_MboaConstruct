@@ -15,6 +15,8 @@ import { reportUseCases } from "@/application/reports/use-cases";
 import { searchUseCases } from "@/application/search/use-cases";
 import { helpCenterUseCases, supportConsoleUseCases, supportUseCases } from "@/application/support/use-cases";
 import { workspaceUseCases } from "@/application/workspace/use-cases";
+import { contractUseCases } from "@/application/contracts/use-cases";
+import { equipmentUseCases } from "@/application/equipment/use-cases";
 import { publicConfig } from "./config";
 import { type ApiClient } from "@/infrastructure/api/client";
 import { HttpAccountRepository } from "@/infrastructure/repositories/account-repository";
@@ -30,6 +32,7 @@ import { HttpProjectFinanceRepository } from "@/infrastructure/repositories/proj
 import { HttpHelpCenterRepository, HttpSupportConsoleRepository, HttpSupportRepository } from "@/infrastructure/repositories/support-repository";
 import { HttpApprovalRepository, HttpCalendarRepository, HttpSearchRepository } from "@/infrastructure/repositories/work-repositories";
 import { HttpImportRepository, HttpReportRepository } from "@/infrastructure/repositories/import-report-repositories";
+import { HttpContractRepository, HttpEquipmentRepository } from "@/infrastructure/repositories/equipment-contract-repositories";
 import { HttpRegistrationGateway } from "@/infrastructure/session/registration-gateway";
 import { HttpWorkspaceRepository } from "@/infrastructure/repositories/workspace-repository";
 import { BffSessionGateway } from "@/infrastructure/session/bff-session-gateway";
@@ -57,6 +60,8 @@ export function buildContainer(api: ApiClient) {
     calendar: calendarUseCases(new HttpCalendarRepository(api)),
     imports: importUseCases(new HttpImportRepository(api)),
     reports: reportUseCases(new HttpReportRepository(api)),
+    equipment: equipmentUseCases(new HttpEquipmentRepository(api)),
+    contracts: contractUseCases(new HttpContractRepository(api)),
   };
 }
 
