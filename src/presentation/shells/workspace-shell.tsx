@@ -83,6 +83,8 @@ const PORTAL_PAGES = [
   { slug: "approvals", features: ["M5-07", "M6-03", "M6-02"] },
   { slug: "invoices", features: ["M6-01", "M6-02", "M6-03"] },
   { slug: "payments", features: ["M6-09"] },
+  { slug: "defects", features: ["M13-02"] },
+  { slug: "supplier", features: ["M11-02"] },
 ] as const;
 
 /** Internal operational pages for the project team (Phase E). */

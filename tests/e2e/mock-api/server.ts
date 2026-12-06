@@ -175,4 +175,8 @@ const server = createServer(async (req, res) => {
   }
 });
 
+// The Next server reuses idle keep-alive sockets (undici closes them after 4 s). With Node's 5 s
+// default a busy host can close a socket the client is reusing ("fetch failed"): keep them longer here.
+server.keepAliveTimeout = 65_000;
+server.headersTimeout = 66_000;
 server.listen(PORT, "127.0.0.1", () => console.log(`mock API listening on http://127.0.0.1:${PORT}`));

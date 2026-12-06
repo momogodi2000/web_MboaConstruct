@@ -79,6 +79,11 @@ export const PLANNED_ENDPOINTS = [
   "GET /api/v1/contracts/{id}/claims/",
   "POST /api/v1/contracts/claims/{id}/decision/",
   "GET /api/v1/contracts/{id}/obligations/",
+  // Sprint 23 — handover and warranty, client defect portal
+  "GET /api/v1/handover/warranties/",
+  "GET /api/v1/handover/defects/",
+  "POST /api/v1/handover/defects/",
+  "POST /api/v1/handover/defects/{id}/transition/",
 ] as const;
 
 export type PlannedEndpoint = (typeof PLANNED_ENDPOINTS)[number];
