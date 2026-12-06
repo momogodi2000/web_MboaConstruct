@@ -24,7 +24,12 @@ export default defineConfig({
     // page.route() cannot see requests a service worker handles; only the PWA spec allows one.
     serviceWorkers: "block",
   },
-  projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"] } }],
+  projects: [
+    { name: "chromium", use: { ...devices["Desktop Chrome"] }, testIgnore: "**/sprint-13/performance.spec.ts" },
+    // Timing budgets run alone, after the rest of the suite: with other workers busy they
+    // measure the machine, not the app.
+    { name: "performance", use: { ...devices["Desktop Chrome"] }, testMatch: "**/sprint-13/performance.spec.ts", fullyParallel: false, dependencies: ["chromium"] },
+  ],
   webServer: [
     {
       command: "node tests/e2e/mock-api/server.ts",
