@@ -1,0 +1,537 @@
+{
+  "meta": {
+    "title": "ConstructEase Pro",
+    "description": "Construction project management platform for Cameroon and French-speaking Africa: desktop application, web portal and shared API."
+  },
+  "common": {
+    "loading": "Loading…",
+    "none": "Nothing to show.",
+    "previous": "Previous",
+    "next": "Next",
+    "page": "Page",
+    "cancel": "Cancel",
+    "close": "Close",
+    "save": "Save",
+    "switchLanguage": "Language",
+    "yes": "Yes",
+    "no": "No"
+  },
+  "public": {
+    "skip": "Skip to main content",
+    "mainNav": "Main navigation",
+    "nav": {
+      "features": "Features",
+      "pricing": "Pricing",
+      "downloads": "Downloads",
+      "legal": "Legal",
+      "status": "Service status",
+      "workspace": "My workspace",
+      "login": "Sign in",
+      "register": "Create an account"
+    }
+  },
+  "home": {
+    "title": "Run your construction projects, from estimate to handover",
+    "subtitle": "ConstructEase Pro combines the desktop application for operational work with the web portal for administration, collaboration and follow-up.",
+    "ctaRegister": "Create an account",
+    "ctaDownload": "Download the desktop application",
+    "ecosystemTitle": "One ecosystem",
+    "desktopTitle": "Desktop application",
+    "desktopBody": "Windows and Linux, offline: full estimating, planning, site work, BIM and analytics.",
+    "webTitle": "Web portal",
+    "webBody": "Administration, subscription, collaboration, approvals and consultation from any browser.",
+    "backendTitle": "One source of truth",
+    "backendBody": "The same accounts, permissions and shared data, enforced by the server.",
+    "areasTitle": "Portal areas",
+    "areas": {
+      "site": { "title": "Public website", "body": "Product, pricing, downloads and legal information." },
+      "account": { "title": "My account", "body": "Profile, security, invitations, notifications and privacy." },
+      "workspace": { "title": "Workspace", "body": "The modules your role and subscription allow." },
+      "admin": { "title": "Administration", "body": "Members, roles, devices, subscription and audit of the organization." },
+      "superAdmin": { "title": "Super administration", "body": "Operation of the ConstructEase Pro platform." }
+    },
+    "rolesTitle": "For every project role"
+  },
+  "features": {
+    "title": "Features",
+    "intro": "How modules are split between the desktop application and the web portal. Feature-level access depends on your role and subscription.",
+    "caption": "Module availability by surface",
+    "module": "Module",
+    "desktop": "Desktop application",
+    "web": "Web portal",
+    "levels": {
+      "full": "Full",
+      "limited": "Limited",
+      "extensive": "Extensive",
+      "light": "Lightweight viewer",
+      "none": "None"
+    },
+    "note": "An available module never means unrestricted access: every operation stays subject to role, resource and subscription rules."
+  },
+  "pricing": {
+    "title": "Pricing",
+    "intro": "Prices shown come straight from the plan catalog.",
+    "unavailableTitle": "Pricing unavailable",
+    "unavailable": "The plan catalog is not responding right now. Please try again later.",
+    "paymentNote": "Pay with Mobile Money (MTN, Orange) or bank card on the provider's secure page. No card data goes through ConstructEase.",
+    "cycle": "Billing period",
+    "cycles": { "MONTHLY": "Monthly", "YEARLY": "Yearly" },
+    "recommended": "Recommended",
+    "onQuote": "On quotation",
+    "per": { "MONTHLY": "month", "YEARLY": "year" },
+    "trial": "{days}-day free trial",
+    "limits": {
+      "projects": "Projects",
+      "fullSeats": "Full seats",
+      "lightSeats": "Light seats",
+      "guests": "External guests",
+      "storage": "Storage",
+      "offline": "Offline mode: {days} days"
+    },
+    "unlimited": "Unlimited",
+    "contact": "Contact us",
+    "choose": "Choose this plan"
+  },
+  "downloads": {
+    "title": "Download the desktop application",
+    "intro": "Signed releases published by ConstructEase. Check the SHA-256 fingerprint after downloading.",
+    "platforms": { "windows": "Windows", "linux": "Linux" },
+    "version": "Version {version}",
+    "sha256": "SHA-256:",
+    "download": "Download",
+    "none": "No release published for this platform yet.",
+    "requirements": {
+      "windows": "Windows 10 or 11, 64-bit.",
+      "linux": "Recent 64-bit Linux distribution (.deb package or AppImage)."
+    },
+    "licenseNote": "The desktop application is activated with your ConstructEase account and a device licence from your organization."
+  },
+  "legal": {
+    "title": "Legal information",
+    "identity": "Identity",
+    "product": "Product",
+    "licensor": "Licensor",
+    "copyright": "Copyright holder",
+    "builder": "Built by",
+    "supervisor": "Supervision",
+    "support": "Support",
+    "legalContact": "Legal contact",
+    "privacy": "Personal data",
+    "versions": "Current versions",
+    "terms": "Terms",
+    "privacyPolicy": "Privacy",
+    "unavailable": "Legal information is not available right now.",
+    "eulaVersion": "Version {version} of {date}",
+    "draft": "Text awaiting legal review."
+  },
+  "status": {
+    "title": "Service status",
+    "api": "ConstructEase API",
+    "operational": "Operational",
+    "degraded": "Degraded",
+    "unreachable": "Unreachable",
+    "checks": { "database": "Database", "cache": "Cache", "other": "{name}" },
+    "up": "Up",
+    "down": "Down"
+  },
+  "auth": {
+    "login": {
+      "title": "Sign in",
+      "mfaTitle": "Two-step verification",
+      "expired": "Your session has expired. Please sign in again.",
+      "email": "Email address",
+      "password": "Password",
+      "mfaEmail": "Enter the code sent to your email address.",
+      "mfaTotp": "Enter the code from your authenticator app or a recovery code.",
+      "code": "Verification code",
+      "verify": "Verify",
+      "submit": "Sign in",
+      "resend": "Resend the code",
+      "resent": "A new code has been sent.",
+      "back": "Back",
+      "forgot": "Forgot your password?",
+      "noAccount": "Create an account",
+      "errors": {
+        "generic": "Sign-in failed. Please try again.",
+        "network": "The server cannot be reached. Check your connection.",
+        "INVALID_CREDENTIALS": "Incorrect email address or password.",
+        "ACCOUNT_LOCKED": "Account temporarily locked after several failures. Try again later.",
+        "EMAIL_NOT_VERIFIED": "Please confirm your email address first.",
+        "INVALID_MFA_CODE": "Incorrect verification code.",
+        "MFA_CHALLENGE_EXPIRED": "The code has expired. Please sign in again.",
+        "WRONG_SURFACE": "This is not a web session. Please sign in again.",
+        "RATE_LIMIT_EXCEEDED": "Too many attempts. Please wait before trying again."
+      }
+    },
+    "register": {
+      "title": "Create an account",
+      "intro": "One account for the web portal and the desktop application.",
+      "error": "Registration failed. Please try again.",
+      "doneTitle": "Check your inbox",
+      "doneBody": "A confirmation link has been sent to {email}.",
+      "firstName": "First name",
+      "lastName": "Last name",
+      "email": "Email address",
+      "password": "Password",
+      "passwordHint": "At least 12 characters. The server password policy applies.",
+      "passwordConfirm": "Confirm password",
+      "language": "Preferred language",
+      "accept": "I accept the EULA, terms of use and privacy policy:",
+      "terms": "read the texts",
+      "submit": "Create my account",
+      "haveAccount": "I already have an account"
+    },
+    "verify": {
+      "title": "Email confirmation",
+      "pending": "Verifying…",
+      "ok": "Email address confirmed.",
+      "login": "Sign in",
+      "failed": "The link is invalid or has expired.",
+      "resendIntro": "Get a new confirmation link:",
+      "email": "Email address",
+      "resend": "Resend the link",
+      "sent": "If an account exists for this address, a link has been sent."
+    },
+    "reset": {
+      "title": "Forgot password",
+      "intro": "Enter your email address to receive a reset link.",
+      "email": "Email address",
+      "submit": "Send the link",
+      "sent": "If an account exists for this address, a link has been sent.",
+      "back": "Back to sign in",
+      "confirmTitle": "New password",
+      "done": "Password changed.",
+      "failed": "The link is invalid or has expired.",
+      "newPassword": "New password",
+      "confirm": "Confirm password",
+      "confirmSubmit": "Change password"
+    }
+  },
+  "validation": {
+    "invalid_email": "Invalid email address.",
+    "required": "This field is required.",
+    "password_mismatch": "Passwords do not match.",
+    "accept_terms": "You must accept the terms.",
+    "invalid_phone": "Invalid number: use the international format, e.g. +237600000000.",
+    "invalid_amount": "Invalid amount.",
+    "invalid_date": "Invalid date."
+  },
+  "shell": {
+    "skip": "Skip to main content",
+    "expand": "Expand menu",
+    "collapse": "Collapse menu",
+    "account": "My account",
+    "admin": "Administration",
+    "superAdmin": "Super administration",
+    "logout": "Sign out",
+    "notificationsCount": "Notifications: {count} unread",
+    "organization": "Organization",
+    "switchFailed": "Organization switch refused.",
+    "project": "Project",
+    "chooseProject": "Choose a project",
+    "dashboard": "Dashboard",
+    "notifications": "Notifications",
+    "workspaceNav": "Workspace navigation",
+    "readOnlyBanner": "Read-only subscription: your data stays available, changes are blocked.",
+    "workspaces": "Workspaces",
+    "openWorkspace": "Open my workspace",
+    "roles": {
+      "SA": "Super administrator",
+      "AO": "Organization administrator",
+      "CP": "Project manager",
+      "ING": "Engineer",
+      "FIN": "Finance manager",
+      "DOC": "Document controller",
+      "TEC": "Technician",
+      "CLI": "Client",
+      "FOU": "Supplier",
+      "STR": "Subcontractor"
+    }
+  },
+  "modules": {
+    "M1": "Authentication and users",
+    "M2": "Cost estimation",
+    "M3": "Project management",
+    "M4": "Site management",
+    "M5": "Document management",
+    "M6": "Payments and finance",
+    "M7": "Communication",
+    "M8": "System administration",
+    "M9": "AI and predictive analytics",
+    "M10": "BIM viewer",
+    "M11": "Marketplace and procurement",
+    "M12": "Construction HR",
+    "M13": "Regulatory compliance",
+    "M14": "Executive reporting"
+  },
+  "denial": {
+    "feature": "Feature:",
+    "permission": {
+      "title": "Not authorized",
+      "body": "Your role does not allow this action.",
+      "short": "Not authorized",
+      "action": "Ask your organization administrator for access."
+    },
+    "plan": {
+      "title": "Not included in your subscription",
+      "body": "This feature is not included in your organization's current plan.",
+      "short": "Higher plan",
+      "guest": "This feature is not available to your guest access.",
+      "action": "See plans",
+      "askOwner": "Contact your organization administrator to change the subscription."
+    },
+    "quota": {
+      "title": "Quota reached",
+      "body": "Your subscription limit for this resource has been reached.",
+      "short": "Quota reached"
+    },
+    "desktop_exclusive": {
+      "title": "Available in the desktop application",
+      "body": "This feature is used in the ConstructEase Pro desktop application.",
+      "short": "Desktop app",
+      "why": "It needs heavy computation, local files or offline mode, which only the desktop application guarantees.",
+      "os": "The application is available for Windows and Linux.",
+      "owned": "Your data stays in sync: what you do on the desktop shows up here.",
+      "download": "Download the application",
+      "open": "Open in the application"
+    },
+    "suspended": {
+      "title": "Subscription suspended",
+      "body": "Your organization's subscription is suspended or read-only. Your data is kept.",
+      "short": "Suspended",
+      "action": "Settle the subscription"
+    },
+    "unavailable": {
+      "title": "Temporarily unavailable",
+      "body": "This feature has been switched off for now by the ConstructEase team.",
+      "short": "Unavailable"
+    }
+  },
+  "errors": {
+    "retry": "Try again",
+    "unauthenticated": { "title": "Session expired", "body": "Please sign in again to continue." },
+    "not_found": { "title": "Not found", "body": "The item does not exist or is no longer accessible." },
+    "network": { "title": "Server unreachable", "body": "Check your connection and try again." },
+    "rate_limited": { "title": "Too many requests", "body": "Please wait a moment before trying again." },
+    "precondition_required": { "title": "Version required", "body": "Reload the item before changing it." },
+    "generic": { "title": "Something went wrong", "body": "Please try again in a moment." },
+    "conflict": {
+      "title": "Concurrent change",
+      "body": "This item was changed elsewhere (web or desktop application) since you loaded it. Nothing was overwritten.",
+      "version": "Current server version: {version}",
+      "reload": "Reload the latest version"
+    }
+  },
+  "account": {
+    "nav": {
+      "label": "My account",
+      "overview": "Overview",
+      "profile": "Profile",
+      "security": "Security",
+      "invitations": "Invitations",
+      "notifications": "Notifications",
+      "privacy": "Privacy",
+      "payments": "Payments"
+    },
+    "overview": {
+      "title": "My account",
+      "intro": "Your identity is the same on the web and in the desktop application.",
+      "email": "Email",
+      "verified": "Verified",
+      "unverified": "Not verified",
+      "mfa": "Two-factor authentication",
+      "mfaOn": "On",
+      "mfaOff": "Off",
+      "language": "Language",
+      "joined": "Joined",
+      "enableMfa": "Turn on two-factor authentication",
+      "organizations": "My organizations",
+      "noOrganization": "You are not a member of any organization.",
+      "seeInvitations": "See my invitations"
+    },
+    "profile": {
+      "title": "Profile",
+      "saved": "Profile saved.",
+      "firstName": "First name",
+      "lastName": "Last name",
+      "email": "Email address",
+      "emailHint": "Your email address is your login and cannot be changed here.",
+      "language": "Language",
+      "timezone": "Time zone",
+      "save": "Save"
+    },
+    "security": {
+      "title": "Security",
+      "intro": "Two-factor authentication and open sessions.",
+      "mfaTitle": "Two-factor authentication",
+      "mfaOn": "On ({method})",
+      "mfaOff": "Off",
+      "recoveryLeft": "Recovery codes left: {count}",
+      "recoveryTitle": "Recovery codes",
+      "recoveryBody": "Keep these codes somewhere safe. Each one works once.",
+      "setupTotp": "Use an authenticator app",
+      "setupEmail": "Receive codes by email",
+      "totpIntro": "Add this key to your authenticator app, then enter the code it shows.",
+      "emailIntro": "A code has been sent to {email}.",
+      "code": "Code",
+      "badCode": "Incorrect code.",
+      "confirm": "Confirm",
+      "cancel": "Cancel",
+      "disable": "Turn off",
+      "disableTitle": "Turn off two-factor authentication",
+      "disableBody": "Confirm with a code or your password.",
+      "password": "Password",
+      "sessionsTitle": "Open sessions",
+      "logoutAll": "Sign out all sessions",
+      "sessionsCaption": "Sign-in sessions",
+      "noSessions": "No sessions.",
+      "device": "Device",
+      "ip": "IP address",
+      "lastSeen": "Last activity",
+      "actions": "Actions",
+      "revoke": "Revoke",
+      "revoked": "Revoked"
+    },
+    "invitations": {
+      "title": "Invitations",
+      "intro": "Invitations to join an organization.",
+      "none": "No pending invitations.",
+      "role": "Role: {role}",
+      "expires": "expires on {date}",
+      "accept": "Accept",
+      "decline": "Decline"
+    },
+    "notifications": {
+      "title": "Notification preferences",
+      "saved": "Preferences saved.",
+      "email": "Emails",
+      "channels": "Other channels",
+      "fields": {
+        "emailProjectUpdates": "Project updates",
+        "emailTaskAssigned": "Tasks assigned to me",
+        "emailReportSubmitted": "Submitted reports",
+        "emailInvoiceUpdates": "Invoices and payments",
+        "emailMentions": "Mentions",
+        "emailDigestFrequency": "Email digest",
+        "browserPushEnabled": "Browser notifications",
+        "whatsappEnabled": "WhatsApp",
+        "smsEnabled": "SMS",
+        "phoneE164": "Phone number"
+      },
+      "digest": { "none": "None", "daily": "Daily", "weekly": "Weekly" },
+      "phoneHint": "International format, e.g. +237600000000.",
+      "save": "Save"
+    },
+    "privacy": {
+      "title": "Privacy",
+      "intro": "Your personal data, consents and activity.",
+      "exportTitle": "Export my data",
+      "exportBody": "Receive a copy of your personal data by email.",
+      "exportDone": "Request recorded. You will receive an email.",
+      "export": "Request export",
+      "deletionTitle": "Account deletion",
+      "pending": "Request pending",
+      "cancelDeletion": "Cancel the request",
+      "deletionBody": "Deletion is reviewed by the ConstructEase team. Data of organizations you belong to remains the property of those organizations.",
+      "lastRequest": "Last request:",
+      "requestDeletion": "Request deletion",
+      "confirmDeletion": "Send the request",
+      "deletionWarning": "Once processed, this request is final.",
+      "reason": "Reason (optional)",
+      "legalTitle": "Accepted texts",
+      "legalCaption": "Legal text acceptances",
+      "version": "Version",
+      "language": "Language",
+      "surface": "Surface",
+      "date": "Date",
+      "activityTitle": "My activity",
+      "activityCaption": "My activity log",
+      "action": "Action",
+      "object": "Object"
+    },
+    "payments": {
+      "title": "Payments",
+      "intro": "Payments you started.",
+      "caption": "Payment history",
+      "none": "No payments.",
+      "reference": "Reference",
+      "amount": "Amount",
+      "method": "Method",
+      "status": "Status",
+      "date": "Date"
+    }
+  },
+  "push": {
+    "title": "Browser notifications",
+    "failed": "Activation failed.",
+    "enable": "Turn on for this browser",
+    "disable": "Turn off for this browser",
+    "state": {
+      "loading": "Checking…",
+      "unsupported": "This browser does not support push notifications.",
+      "unconfigured": "Push notifications are not configured on the server yet.",
+      "off": "Off for this browser.",
+      "on": "On for this browser.",
+      "denied": "Blocked in the browser settings."
+    }
+  },
+  "workspaceIndex": {
+    "noOrganization": "No organization",
+    "body": "You are not a member of any organization. Accept an invitation or create an organization.",
+    "invitations": "See my invitations"
+  },
+  "dashboard": {
+    "role": "Role",
+    "projects": "Accessible projects",
+    "modulesOpen": "Available modules",
+    "plan": "Subscription",
+    "until": "until {date}",
+    "myModules": "My modules",
+    "noModules": "No module available for your role.",
+    "recentProjects": "Projects",
+    "lockedModules": "Modules not available here",
+    "kinds": {
+      "project_manager": { "title": "Project manager dashboard", "focus": "Progress, schedules, approvals and risks of your projects." },
+      "engineer": { "title": "Engineer dashboard", "focus": "Drawings, quality checks and technical questions." },
+      "finance": { "title": "Finance dashboard", "focus": "Budgets, invoices, payments and cash flow." },
+      "documents": { "title": "Document control dashboard", "focus": "Documents, revisions, approvals and transmittals." },
+      "technician": { "title": "Technician dashboard", "focus": "Assigned tasks, site reports and inspections." },
+      "client": { "title": "Client portal", "focus": "Progress of your projects, shared documents, approvals and invoices." },
+      "supplier": { "title": "Supplier portal", "focus": "Requests for quotation, orders and deliveries." },
+      "subcontractor": { "title": "Subcontractor portal", "focus": "Assigned work packages, documents and progress claims." },
+      "org_admin": { "title": "Organization dashboard", "focus": "Overview; administration lives in the Administration area." },
+      "platform": { "title": "Platform dashboard", "focus": "Super administration access." }
+    }
+  },
+  "moduleOverview": {
+    "intro": "Features of this module and their web availability for your role and subscription.",
+    "caption": "Features of the {module} module",
+    "none": "No features.",
+    "feature": "Feature",
+    "status": "Web availability",
+    "available": "Available",
+    "readOnly": "View only"
+  },
+  "notifications": {
+    "title": "Notifications",
+    "markAll": "Mark all as read",
+    "unreadOnly": "Unread only",
+    "none": "No notifications.",
+    "unread": "Unread:",
+    "new": "New",
+    "open": "Open",
+    "markRead": "Mark as read",
+    "priority": { "HIGH": "Important", "URGENT": "Urgent" }
+  },
+  "desktopRequired": {
+    "title": "Desktop application required"
+  },
+  "project": {
+    "notFound": "Project not found or not accessible."
+  },
+  "notFound": {
+    "title": "Page not found",
+    "body": "This page does not exist or is no longer available.",
+    "home": "Back to home"
+  }
+}
