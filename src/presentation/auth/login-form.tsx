@@ -34,7 +34,6 @@ export function LoginForm() {
   const [busy, setBusy] = useState(false);
   const done = () => {
     router.replace(safeNext(params.get("next")));
-    router.refresh();
   };
 
   const submit = async (e: FormEvent) => {

@@ -25,13 +25,10 @@ export function UserMenu({ name, email, showAdmin, orgId, showSuperAdmin }: { na
     };
   }, [open]);
   const logout = async () => {
-    try {
-      await c.auth.logout();
-    } finally {
-      qc.clear();
-      router.replace("/login");
-      router.refresh();
-    }
+    // Navigate away even if the BFF call fails: the cookies expire on their own.
+    await c.auth.logout().catch(() => undefined);
+    qc.clear();
+    router.replace("/login");
   };
   return (
     <div className="ce-menu" ref={ref}>

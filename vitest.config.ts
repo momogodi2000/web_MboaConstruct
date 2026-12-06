@@ -11,6 +11,8 @@ export default defineConfig({
     setupFiles: ["tests/unit/setup.ts"],
     include: ["tests/unit/**/*.test.{ts,tsx}"],
     css: false,
+    // jsdom + v8 coverage on Windows runners is slow; user-event flows need more than 5 s.
+    testTimeout: 20_000,
     coverage: {
       provider: "v8",
       reporter: ["text-summary", "json-summary", "lcov"],

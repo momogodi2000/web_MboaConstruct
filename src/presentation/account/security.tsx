@@ -138,7 +138,6 @@ function SessionsCard() {
   const all = useApiMutation(() => c.account.logoutAll().then(() => c.auth.logout().catch(() => undefined)), [], () => {
     qc.clear();
     router.replace("/login");
-    router.refresh();
   });
   return (
     <Card

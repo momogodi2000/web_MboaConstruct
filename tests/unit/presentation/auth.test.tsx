@@ -34,7 +34,6 @@ describe("LoginForm", () => {
     await userEvent.click(screen.getByRole("button", { name: "Se connecter" }));
     await waitFor(() => expect(h.router.replace).toHaveBeenCalledWith("/account"));
     expect(login).toHaveBeenCalledWith("cp@demo.cm", "pw");
-    expect(h.router.refresh).toHaveBeenCalled();
   });
 
   it("handles the MFA step, resend and errors", async () => {
