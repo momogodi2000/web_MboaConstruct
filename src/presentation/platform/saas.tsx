@@ -146,6 +146,7 @@ function Lines({ caption, lines, locale }: { caption: string; lines: readonly Me
   return (
     <DataTable
       caption={caption}
+      scrollLabel={caption}
       rows={lines}
       rowKey={(l) => l.key}
       empty={t("none")}

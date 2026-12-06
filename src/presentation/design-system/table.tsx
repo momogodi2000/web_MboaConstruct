@@ -7,22 +7,28 @@ export interface Column<T> {
   readonly numeric?: boolean;
 }
 
-/** Accessible data table: caption, column headers with scope, row header on the first column. */
+/**
+ * Accessible data table: caption, column headers with scope, row header on the first column.
+ * `scrollLabel`: for a table that may scroll sideways in a narrow column, the scroll area becomes a
+ * labelled region reachable with the keyboard (WCAG 2.1.1, axe scrollable-region-focusable).
+ */
 export function DataTable<T>({
   caption,
   columns,
   rows,
   rowKey,
   empty,
+  scrollLabel,
 }: {
   caption: ReactNode;
   columns: readonly Column<T>[];
   rows: readonly T[];
   rowKey: (row: T) => string;
   empty?: ReactNode;
+  scrollLabel?: string;
 }) {
   return (
-    <div className="ce-table-wrap">
+    <div className="ce-table-wrap" {...(scrollLabel ? { role: "region", "aria-label": scrollLabel, tabIndex: 0 } : {})}>
       <table className="ce-table">
         <caption>{caption}</caption>
         <thead>
