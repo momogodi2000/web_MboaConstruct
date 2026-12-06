@@ -146,12 +146,18 @@ describe("service worker registrar", () => {
 describe("public widgets", () => {
   it("pricing table switches the currency zone and never converts", async () => {
     renderUI(<PricingTable plans={[plan({}), plan({ code: "PLAN_ENTREPRISE", name: "Entreprise", priceMonthly: "0.00", priceYearly: "0.00", tierRank: 4 }), plan({ code: "PLAN_XOF", name: "Zone", priceXofMonthly: "26000.00" })]} />);
-    const card = (code: string) => document.querySelector(`[data-plan="${code}"]`)!;
-    expect(card("PLAN_ESSENTIEL").textContent).toMatch(/25\s000/);
+    // jsdom applies no CSS: read the variant the controls select (data-zone/data-cycle).
+    const shown = (code: string) => {
+      const box = document.querySelector(".ce-pricing") as HTMLElement;
+      return document.querySelector(`[data-plan="${code}"] .ce-price-variant[data-zone="${box.dataset.zone}"][data-cycle="${box.dataset.cycle}"]`)!.textContent;
+    };
+    expect(shown("PLAN_ESSENTIEL")).toMatch(/25\s000/);
     await userEvent.selectOptions(screen.getByLabelText("Pays de facturation"), "SN");
-    expect(card("PLAN_ESSENTIEL").textContent).toContain("Prix non publié dans cette devise");
-    expect(card("PLAN_XOF").textContent).toMatch(/26\s000\sXOF/);
-    expect(card("PLAN_ENTREPRISE").textContent).toContain("Sur devis");
+    expect(shown("PLAN_ESSENTIEL")).toContain("Prix non publié dans cette devise");
+    expect(shown("PLAN_XOF")).toMatch(/26\s000\sXOF/);
+    expect(shown("PLAN_ENTREPRISE")).toContain("Sur devis");
+    await userEvent.click(screen.getByLabelText("Annuel"));
+    expect(shown("PLAN_XOF")).toContain("Prix non publié dans cette devise");
   });
 
   it("ROI worksheet restates the inputs", async () => {

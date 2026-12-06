@@ -83,7 +83,7 @@ const request = (over: Partial<PublicRequest> = {}): PublicRequest => ({
   ...over,
 });
 
-const codes = (e: { field: string; message: string }[]) => e.map((x) => `${x.field}:${x.message}`);
+const codes = (e: readonly { field: string | null; message: string }[]) => e.map((x) => `${x.field}:${x.message}`);
 
 describe("support rules", () => {
   it("ticket life cycle: final states, staff transitions and customer actions", () => {
