@@ -1,12 +1,18 @@
+import { publicMetadata } from "@/presentation/seo/metadata";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { serverContainer } from "@/di/server";
+import { publicContainer } from "@/di/server";
 import { formatDate } from "@/presentation/format";
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  return publicMetadata(locale, "/downloads", "downloads");
+}
 
 export default async function DownloadsPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations("downloads");
-  const c = await serverContainer(locale);
+  const c = publicContainer(locale);
   const releases = await c.catalog.latestReleases();
   return (
     <div className="ce-container ce-section ce-stack">

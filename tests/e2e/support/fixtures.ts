@@ -40,5 +40,28 @@ export async function expectAccessible(page: Page, label?: string) {
   expect(summary, `axe violations on ${label ?? page.url()}`).toEqual([]);
 }
 
-export const test = base;
+/** GA4 test ID the e2e web server runs with (analytics on, behind the consent banner). */
+export const GA_ID = "G-TEST123456";
+
+/**
+ * Every test starts with a stored "analytics refused" choice so the consent banner never covers
+ * the page; the consent specs opt out with `test.use({ consentPreset: "none" })`.
+ */
+export const test = base.extend<{ consentPreset: "rejected" | "none" }>({
+  consentPreset: ["rejected", { option: true }],
+  context: async ({ context, consentPreset }, provide) => {
+    if (consentPreset === "rejected") {
+      await context.addInitScript(() => {
+        try {
+          if (!window.localStorage.getItem("ce_consent")) {
+            window.localStorage.setItem("ce_consent", JSON.stringify({ analytics: false, decidedAt: new Date().toISOString(), version: 1 }));
+          }
+        } catch {
+          /* opaque origins (about:blank) have no storage */
+        }
+      });
+    }
+    await provide(context);
+  },
+});
 export { expect };

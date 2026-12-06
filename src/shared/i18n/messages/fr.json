@@ -1,7 +1,8 @@
 {
   "meta": {
     "title": "ConstructEase Pro",
-    "description": "Plateforme de gestion de projets de construction pour le Cameroun et l'Afrique francophone : application de bureau, portail web et API partagés."
+    "description": "Plateforme de gestion de projets de construction pour le Cameroun et l'Afrique francophone : application de bureau, portail web et API partagés.",
+    "ogTagline": "Gestion de projets de construction pour le Cameroun et l'Afrique centrale : bureau, web et API partagés."
   },
   "common": {
     "loading": "Chargement…",
@@ -27,8 +28,16 @@
       "status": "État du service",
       "workspace": "Mon espace",
       "login": "Se connecter",
-      "register": "Créer un compte"
-    }
+      "register": "Créer un compte",
+      "solutions": "Solutions",
+      "documentation": "Documentation",
+      "support": "Assistance",
+      "compare": "Comparer",
+      "changelog": "Nouveautés",
+      "trust": "Centre de confiance"
+    },
+    "footerNav": "Liens du site",
+    "cookieSettings": "Gérer les traceurs"
   },
   "home": {
     "title": "Pilotez vos chantiers, du devis à la réception",
@@ -65,7 +74,10 @@
         "body": "Exploitation de la plateforme ConstructEase Pro."
       }
     },
-    "rolesTitle": "Pour chaque rôle du projet"
+    "rolesTitle": "Pour chaque rôle du projet",
+    "metaTitle": "Logiciel de gestion de chantier et de projets BTP",
+    "metaDescription": "ConstructEase Pro : estimation, planification, suivi de chantier, documents, finances et collaboration pour les entreprises du BTP au Cameroun et en Afrique centrale.",
+    "ctaTour": "Découvrir les modules"
   },
   "features": {
     "title": "Fonctionnalités",
@@ -81,7 +93,9 @@
       "light": "Visionneuse légère",
       "none": "Aucun"
     },
-    "note": "Un module disponible n'est jamais un accès sans restriction : chaque opération reste soumise au rôle, aux ressources et à l'abonnement."
+    "note": "Un module disponible n'est jamais un accès sans restriction : chaque opération reste soumise au rôle, aux ressources et à l'abonnement.",
+    "metaTitle": "Fonctionnalités par module",
+    "metaDescription": "Répartition des modules ConstructEase Pro entre l'application de bureau et le portail web."
   },
   "pricing": {
     "title": "Tarifs",
@@ -111,7 +125,35 @@
     },
     "unlimited": "Illimité",
     "contact": "Nous contacter",
-    "choose": "Choisir cette offre"
+    "choose": "Choisir cette offre",
+    "metaTitle": "Tarifs et offres",
+    "metaDescription": "Les offres ConstructEase Pro et leurs limites, telles que publiées par le catalogue, en XAF et en XOF.",
+    "country": "Pays de facturation",
+    "zoneNote": "Prix affichés en {currency}, tels que publiés par le catalogue. Les moyens de paiement proposés au moment du paiement dépendent de votre pays.",
+    "unpublished": "Prix non publié dans cette devise",
+    "faqTitle": "Questions fréquentes",
+    "faq": {
+      "free": {
+        "q": "Existe-t-il une offre gratuite ?",
+        "a": "Oui : l'offre {plan} ne coûte rien. Ses limites sont indiquées ci-dessus."
+      },
+      "payment": {
+        "q": "Comment payer mon abonnement ?",
+        "a": "Par Mobile Money (MTN, Orange) ou par carte bancaire, sur la page sécurisée du prestataire de paiement. Aucune donnée de carte ne transite par ConstructEase."
+      },
+      "offline": {
+        "q": "L'application de bureau fonctionne-t-elle sans Internet ?",
+        "a": "Oui. Selon l'offre, elle reste utilisable hors ligne de {min} à {max} jours ; elle doit ensuite se reconnecter pour synchroniser et renouveler sa licence."
+      },
+      "account": {
+        "q": "Le portail web et l'application de bureau utilisent-ils le même compte ?",
+        "a": "Oui : le même compte, les mêmes permissions et les mêmes données, contrôlés par le serveur."
+      },
+      "currency": {
+        "q": "Dans quelle devise les prix sont-ils indiqués ?",
+        "a": "En franc CFA : XAF pour les pays de la CEMAC et XOF pour ceux de l'UEMOA, lorsque le catalogue publie ce prix. Aucun prix n'est converti par le site."
+      }
+    }
   },
   "downloads": {
     "title": "Télécharger l'application de bureau",
@@ -128,7 +170,9 @@
       "windows": "Windows 10 ou 11, 64 bits.",
       "linux": "Distribution Linux 64 bits récente (paquet .deb ou AppImage)."
     },
-    "licenseNote": "L'application de bureau s'active avec votre compte ConstructEase et une licence d'appareil de votre organisation."
+    "licenseNote": "L'application de bureau s'active avec votre compte ConstructEase et une licence d'appareil de votre organisation.",
+    "metaTitle": "Télécharger l'application de bureau",
+    "metaDescription": "Versions signées de l'application de bureau ConstructEase Pro pour Windows et Linux, avec leur empreinte SHA-256."
   },
   "legal": {
     "title": "Mentions légales",
@@ -146,7 +190,9 @@
     "privacyPolicy": "Confidentialité",
     "unavailable": "Les informations légales ne sont pas disponibles pour le moment.",
     "eulaVersion": "Version {version} du {date}",
-    "draft": "Texte en attente de validation juridique."
+    "draft": "Texte en attente de validation juridique.",
+    "metaTitle": "Mentions légales",
+    "metaDescription": "Identité légale, contrat de licence et documents juridiques de ConstructEase Pro."
   },
   "status": {
     "title": "État du service",
@@ -160,7 +206,32 @@
       "other": "{name}"
     },
     "up": "Disponible",
-    "down": "Indisponible"
+    "down": "Indisponible",
+    "metaTitle": "État du service",
+    "metaDescription": "Disponibilité actuelle du portail web et des services en ligne de ConstructEase Pro.",
+    "components": "Composants",
+    "overall": {
+      "operational": "Tous les services sont opérationnels",
+      "degraded": "Service dégradé",
+      "unavailable": "Interruption de service"
+    },
+    "state": {
+      "operational": "Opérationnel",
+      "degraded": "Dégradé",
+      "unavailable": "Indisponible"
+    },
+    "component": {
+      "web": {
+        "name": "Portail web",
+        "body": "Site public, comptes et espaces de travail dans le navigateur."
+      },
+      "api": {
+        "name": "Services en ligne",
+        "body": "Connexion, synchronisation de l'application de bureau, données partagées et paiements."
+      }
+    },
+    "checkedAt": "Dernière vérification : {at}",
+    "note": "Cette page montre l'état mesuré au moment de son affichage. Les détails techniques internes ne sont pas publiés."
   },
   "auth": {
     "login": {
@@ -189,7 +260,8 @@
         "MFA_CHALLENGE_EXPIRED": "Le code a expiré. Reconnectez-vous.",
         "WRONG_SURFACE": "Cette session n'est pas une session web. Reconnectez-vous.",
         "RATE_LIMIT_EXCEEDED": "Trop de tentatives. Patientez avant de réessayer."
-      }
+      },
+      "metaDescription": "Connectez-vous à ConstructEase Pro : un seul compte pour le portail web et l'application de bureau."
     },
     "register": {
       "title": "Créer un compte",
@@ -207,7 +279,8 @@
       "accept": "J'accepte le CLUF, les CGU et la politique de confidentialité :",
       "terms": "consulter les textes",
       "submit": "Créer mon compte",
-      "haveAccount": "J'ai déjà un compte"
+      "haveAccount": "J'ai déjà un compte",
+      "metaDescription": "Créez votre compte ConstructEase Pro pour gérer vos projets de construction sur le web et sur ordinateur."
     },
     "verify": {
       "title": "Confirmation de l'adresse e-mail",
@@ -387,7 +460,8 @@
       "body": "Cet élément a été modifié ailleurs (web ou application de bureau) depuis votre lecture. Rien n'a été écrasé.",
       "version": "Version actuelle sur le serveur : {version}",
       "reload": "Recharger la dernière version"
-    }
+    },
+    "reference": "Référence de l'erreur : {digest}"
   },
   "account": {
     "nav": {
@@ -1758,5 +1832,537 @@
       "expiry_expired": "Échéance dépassée",
       "expiry_soon": "Expire sous 30 jours"
     }
+  },
+  "pwa": {
+    "description": "Gestion de projets de construction : portail web de ConstructEase Pro.",
+    "shortcutWorkspace": "Mon espace de travail",
+    "shortcutPricing": "Tarifs",
+    "updateAvailable": "Une nouvelle version du portail est disponible.",
+    "updateNow": "Mettre à jour",
+    "later": "Plus tard"
+  },
+  "offline": {
+    "metaTitle": "Hors ligne",
+    "title": "Vous êtes hors ligne",
+    "body": "Cette page a besoin d'une connexion à Internet. Vérifiez votre réseau puis réessayez.",
+    "privacy": "Le portail web ne garde aucune donnée de vos projets sur cet appareil : vos informations restent sur le serveur.",
+    "retry": "Réessayer",
+    "desktop": "Pour travailler sans connexion sur le chantier, utilisez l'application de bureau ConstructEase Pro (mode hors ligne)."
+  },
+  "consent": {
+    "title": "Mesure d'audience",
+    "body": "Avec votre accord, nous utilisons Google Analytics 4 pour mesurer la fréquentation des pages publiques de ce site. Aucune mesure n'a lieu dans votre compte ni dans vos espaces de travail. Vous pouvez changer d'avis à tout moment.",
+    "policy": "Informations légales",
+    "categories": "Catégories de traceurs",
+    "necessary": "Strictement nécessaires (session, langue) : toujours actifs",
+    "analytics": "Mesure d'audience (Google Analytics 4)",
+    "accept": "Tout accepter",
+    "reject": "Tout refuser",
+    "customize": "Personnaliser",
+    "save": "Enregistrer mes choix"
+  },
+  "moduleTitles": {
+    "M1": "Authentification et gestion des utilisateurs",
+    "M2": "Estimation des coûts et veille des prix",
+    "M3": "Gestion de projet avancée",
+    "M4": "Gestion de chantier et QHSE",
+    "M5": "Gestion documentaire et environnement commun de données",
+    "M6": "Paiements, finances et comptabilité de chantier",
+    "M7": "Communication et collaboration",
+    "M8": "Administration système",
+    "M9": "IA et analyses prédictives",
+    "M10": "Visionneuse BIM",
+    "M11": "Marketplace fournisseurs, achats et stocks",
+    "M12": "RH et gestion de la main-d'œuvre du BTP",
+    "M13": "Conformité réglementaire et marchés publics",
+    "M14": "Tableaux de bord et reporting de direction",
+    "M15": "Équipements, flotte et gestion des actifs",
+    "M16": "Gestion contractuelle et commerciale"
+  },
+  "solutions": {
+    "metaTitle": "Solutions et visite des modules",
+    "metaDescription": "Découvrez chaque module de ConstructEase Pro : à quoi il sert, comment il s'utilise, et ce qui se fait sur le web ou sur l'application de bureau.",
+    "title": "Solutions",
+    "intro": "ConstructEase Pro couvre le cycle d'un projet de construction, du devis à la réception. Choisissez un module pour une visite guidée.",
+    "byAudience": "Pour qui",
+    "audiences": {
+      "contractors": {
+        "title": "Entreprises de construction",
+        "body": "Chefs de projet, ingénieurs, conducteurs de travaux et techniciens de chantier sur les mêmes données."
+      },
+      "engineering": {
+        "title": "Bureaux d'études et économistes",
+        "body": "Estimation, documents techniques, circuits d'approbation et maquettes BIM."
+      },
+      "owners": {
+        "title": "Maîtres d'ouvrage et clients",
+        "body": "Un portail pour consulter les documents partagés, valider et suivre l'avancement, sans accès au reste."
+      },
+      "suppliers": {
+        "title": "Fournisseurs et sous-traitants",
+        "body": "Bons de commande, situations de travaux et factures échangés dans un espace invité."
+      }
+    },
+    "byModule": "Par module",
+    "note": "Chaque fonctionnalité reste soumise à votre rôle, à votre abonnement et aux règles de votre organisation ; le serveur décide de chaque action.",
+    "breadcrumb": "Fil d'Ariane",
+    "tourTitle": "Visite guidée",
+    "onWeb": "Sur le portail web",
+    "onDesktop": "Sur l'application de bureau",
+    "featuresTitle": "Fonctionnalités du catalogue",
+    "featureId": "Identifiant",
+    "feature": "Fonctionnalité",
+    "minPlan": "Offre minimale",
+    "catalogUnavailable": "Le catalogue des fonctionnalités ne répond pas pour le moment.",
+    "noFeatures": "Aucune fonctionnalité publiée pour ce module.",
+    "webMode": {
+      "full": "Complet",
+      "read": "Consultation",
+      "none": "Bureau uniquement"
+    },
+    "ctaRegister": "Créer un compte",
+    "ctaPricing": "Voir les tarifs",
+    "tour": {
+      "M2": {
+        "summary": "Préparer les estimations et les bordereaux de prix à partir d'une base de prix régionale.",
+        "steps": {
+          "1": {
+            "title": "Décrire l'ouvrage",
+            "body": "Lots, quantités et unités du projet."
+          },
+          "2": {
+            "title": "Appliquer les prix",
+            "body": "Prix unitaires tirés de la base de prix de votre région, avec leur source."
+          },
+          "3": {
+            "title": "Partager l'estimation",
+            "body": "Le document est consultable par l'équipe selon les droits de chacun."
+          }
+        },
+        "web": "Consultation des estimations et opérations autorisées depuis le navigateur.",
+        "desktop": "Préparation complète des estimations, y compris hors ligne."
+      },
+      "M3": {
+        "summary": "Planifier les tâches et suivre l'avancement de chaque projet.",
+        "steps": {
+          "1": {
+            "title": "Créer les tâches",
+            "body": "Le chef de projet structure le planning du projet."
+          },
+          "2": {
+            "title": "Mettre à jour l'avancement",
+            "body": "Ingénieurs et techniciens font évoluer le statut des tâches qui les concernent."
+          },
+          "3": {
+            "title": "Suivre le projet",
+            "body": "Liste des tâches paginée par projet, avec leur statut."
+          }
+        },
+        "web": "Liste des tâches par projet, changements de statut et création selon le rôle.",
+        "desktop": "Planification complète (diagramme de Gantt) et travail hors ligne."
+      },
+      "M4": {
+        "summary": "Tenir le journal de chantier, les incidents et la qualité sur le terrain.",
+        "steps": {
+          "1": {
+            "title": "Rédiger le rapport journalier",
+            "body": "Le rapport du jour est soumis pour validation."
+          },
+          "2": {
+            "title": "Déclarer les incidents",
+            "body": "Incidents HSE et non-conformités avec leurs actions correctives."
+          },
+          "3": {
+            "title": "Valider",
+            "body": "Le responsable approuve ou rejette avec un motif."
+          }
+        },
+        "web": "Rapports journaliers, incidents HSE et non-conformités avec actions correctives.",
+        "desktop": "Saisie de terrain hors ligne, synchronisée au retour du réseau."
+      },
+      "M5": {
+        "summary": "Centraliser les documents du projet et leurs circuits d'approbation.",
+        "steps": {
+          "1": {
+            "title": "Déposer les documents",
+            "body": "Plans, notes et pièces du projet, avec leurs versions."
+          },
+          "2": {
+            "title": "Faire approuver",
+            "body": "Circuits d'approbation par étapes, avec décision tracée à chaque étape."
+          },
+          "3": {
+            "title": "Partager",
+            "body": "Les invités ne voient que ce qui leur est partagé, avec les visas de revue."
+          }
+        },
+        "web": "Documents partagés, visas de revue et décisions dans les circuits d'approbation.",
+        "desktop": "Gestion documentaire complète et consultation hors ligne."
+      },
+      "M6": {
+        "summary": "Suivre le budget, la facturation, les retenues et les paiements du projet.",
+        "steps": {
+          "1": {
+            "title": "Suivre le budget",
+            "body": "Alertes à 80, 90 et 100 % du budget consommé."
+          },
+          "2": {
+            "title": "Facturer",
+            "body": "Factures et situations de travaux, de la rédaction au paiement."
+          },
+          "3": {
+            "title": "Encaisser",
+            "body": "Historique des paiements et reçus PDF."
+          }
+        },
+        "web": "Suivi financier, factures, situations de travaux et historique des paiements.",
+        "desktop": "Comptabilité de chantier complète, dont l'approbation des dépenses."
+      },
+      "M7": {
+        "summary": "Échanger autour du projet, avec chaque message rattaché à son contexte.",
+        "steps": {
+          "1": {
+            "title": "Ouvrir une discussion",
+            "body": "Sur un sujet du projet, avec les bonnes personnes."
+          },
+          "2": {
+            "title": "Répondre",
+            "body": "Les échanges restent rattachés au projet."
+          },
+          "3": {
+            "title": "Clore",
+            "body": "Une discussion résolue est clôturée et reste consultable."
+          }
+        },
+        "web": "Discussions du projet et notifications.",
+        "desktop": "Mêmes échanges, intégrés au travail opérationnel."
+      },
+      "M9": {
+        "summary": "Repérer les anomalies budgétaires et anticiper les retards.",
+        "steps": {
+          "1": {
+            "title": "Analyser",
+            "body": "Le serveur signale les écarts budgétaires inhabituels."
+          },
+          "2": {
+            "title": "Consulter",
+            "body": "Les anomalies et prévisions sont présentées avec leur contexte."
+          },
+          "3": {
+            "title": "Décider",
+            "body": "La personne responsable reste seule juge de la suite à donner."
+          }
+        },
+        "web": "Consultation des anomalies et des prévisions de retard selon l'offre.",
+        "desktop": "Analyses complètes et traitement des anomalies."
+      },
+      "M10": {
+        "summary": "Visualiser les maquettes IFC des projets de l'organisation.",
+        "steps": {
+          "1": {
+            "title": "Ouvrir une maquette",
+            "body": "Les maquettes IFC publiées pour le projet."
+          },
+          "2": {
+            "title": "Naviguer",
+            "body": "Rotation, zoom, déplacement, à la souris ou au clavier."
+          },
+          "3": {
+            "title": "Isoler un niveau",
+            "body": "Affichage d'un étage à la fois, avec la liste des éléments."
+          }
+        },
+        "web": "Visionneuse légère dans le navigateur, avec un tableau accessible des niveaux et éléments.",
+        "desktop": "Visionneuse complète, détection de conflits et coupes."
+      },
+      "M11": {
+        "summary": "Gérer les achats, les fournisseurs et les stocks.",
+        "steps": {
+          "1": {
+            "title": "Commander",
+            "body": "Bons de commande soumis puis approuvés."
+          },
+          "2": {
+            "title": "Collaborer avec le fournisseur",
+            "body": "Le fournisseur invité voit ses commandes dans son espace."
+          },
+          "3": {
+            "title": "Réceptionner",
+            "body": "Livraisons et stocks suivis par projet."
+          }
+        },
+        "web": "Approbation des bons de commande et collaboration avec les fournisseurs invités.",
+        "desktop": "Gestion complète des achats et des stocks."
+      },
+      "M12": {
+        "summary": "Gérer la main-d'œuvre du chantier : qualifications, absences et affectations.",
+        "steps": {
+          "1": {
+            "title": "Suivre les qualifications",
+            "body": "Alertes sur les qualifications expirées ou proches de l'expiration."
+          },
+          "2": {
+            "title": "Traiter les congés",
+            "body": "Demandes accordées ou refusées avec un motif."
+          },
+          "3": {
+            "title": "Affecter",
+            "body": "Les équipes sont affectées aux projets."
+          }
+        },
+        "web": "Qualifications avec alertes d'expiration et décisions sur les demandes de congé.",
+        "desktop": "Gestion complète du personnel de chantier."
+      },
+      "M13": {
+        "summary": "Suivre la conformité réglementaire et les garanties bancaires.",
+        "steps": {
+          "1": {
+            "title": "Suivre les check-lists",
+            "body": "Check-lists par phase avec éléments bloquants."
+          },
+          "2": {
+            "title": "Mettre à jour",
+            "body": "Statut de chaque élément, avec la progression obligatoire."
+          },
+          "3": {
+            "title": "Surveiller les garanties",
+            "body": "Registre des garanties avec alertes d'échéance."
+          }
+        },
+        "web": "Check-lists de conformité et registre des garanties bancaires.",
+        "desktop": "Suivi complet de la conformité."
+      },
+      "M14": {
+        "summary": "Piloter le portefeuille de projets avec des indicateurs fiables.",
+        "steps": {
+          "1": {
+            "title": "Vue portefeuille",
+            "body": "Indicateurs consolidés des projets de l'organisation."
+          },
+          "2": {
+            "title": "Vue projet",
+            "body": "Tableau de bord d'un projet, courbe en S et indices SPI/CPI."
+          },
+          "3": {
+            "title": "Analyser les risques",
+            "body": "Matrice des risques selon l'offre."
+          }
+        },
+        "web": "Tableaux de bord de direction, courbe en S avec son tableau de données.",
+        "desktop": "Reporting complet et exports."
+      }
+    }
+  },
+  "documentation": {
+    "metaTitle": "Documentation",
+    "metaDescription": "Prise en main de ConstructEase Pro : compte, organisation, application de bureau, portail web, accès, sécurité et données.",
+    "title": "Documentation",
+    "intro": "Les étapes essentielles pour démarrer et utiliser ConstructEase Pro. Chaque section renvoie vers l'écran concerné.",
+    "toc": "Sommaire",
+    "links": {
+      "register": "Créer un compte",
+      "login": "Se connecter",
+      "downloads": "Téléchargements",
+      "workspace": "Mon espace de travail",
+      "account": "Mon compte",
+      "pricing": "Tarifs",
+      "features": "Fonctionnalités",
+      "security": "Sécurité du compte",
+      "trust": "Centre de confiance",
+      "privacy": "Confidentialité",
+      "legal": "Mentions légales"
+    },
+    "sections": {
+      "start": {
+        "title": "Démarrer",
+        "steps": {
+          "1": "Créez votre compte avec votre adresse e-mail, puis confirmez-la grâce au lien reçu.",
+          "2": "Rejoignez une organisation par invitation, ou choisissez une offre pour créer la vôtre.",
+          "3": "Connectez-vous : votre espace de travail affiche les modules autorisés pour votre rôle."
+        }
+      },
+      "desktop": {
+        "title": "Installer l'application de bureau",
+        "steps": {
+          "1": "Téléchargez la version signée pour Windows ou Linux depuis la page Téléchargements.",
+          "2": "Vérifiez l'empreinte SHA-256 du fichier avant de l'installer.",
+          "3": "Connectez-vous avec le même compte : l'appareil reçoit une licence de votre organisation."
+        }
+      },
+      "web": {
+        "title": "Utiliser le portail web",
+        "steps": {
+          "1": "Mon compte : profil, sécurité, invitations, notifications et confidentialité.",
+          "2": "Espace de travail : projets, opérations, portail de collaboration et tableaux de bord.",
+          "3": "Administration : réservée à l'administrateur de l'organisation (membres, rôles, abonnement, audit)."
+        }
+      },
+      "access": {
+        "title": "Comprendre les accès",
+        "steps": {
+          "1": "Le serveur décide de chaque action selon votre rôle, votre abonnement et les ressources concernées.",
+          "2": "Un refus indique toujours sa raison : permission, offre, quota, application de bureau requise, compte suspendu ou service indisponible.",
+          "3": "Une fonctionnalité réservée à l'application de bureau n'est jamais un achat : téléchargez l'application."
+        }
+      },
+      "security": {
+        "title": "Sécuriser son compte",
+        "steps": {
+          "1": "Activez la vérification en deux étapes (application d'authentification ou code par e-mail).",
+          "2": "Consultez et fermez vos sessions actives depuis Mon compte › Sécurité.",
+          "3": "Ne communiquez jamais votre mot de passe, vos codes ou votre code PIN Mobile Money, y compris à l'assistance."
+        }
+      },
+      "data": {
+        "title": "Vos données",
+        "steps": {
+          "1": "Les données d'une organisation ne sont visibles que par ses membres et ses invités autorisés.",
+          "2": "Demandez l'export ou la suppression de vos données depuis Mon compte › Confidentialité.",
+          "3": "Les documents juridiques en vigueur figurent dans les mentions légales."
+        }
+      }
+    }
+  },
+  "supportPage": {
+    "metaTitle": "Assistance",
+    "metaDescription": "Obtenir de l'aide sur ConstructEase Pro : contact de l'assistance, documentation et état du service.",
+    "title": "Assistance",
+    "intro": "Le centre d'aide, les demandes d'assistance et la discussion en direct arrivent avec le service d'assistance. En attendant :",
+    "contactTitle": "Contacter l'assistance",
+    "contactBody": "Écrivez-nous à",
+    "contactUnavailable": "L'adresse de contact est momentanément indisponible ; consultez les mentions légales.",
+    "docsTitle": "Documentation",
+    "docsBody": "Prise en main, installation, accès et sécurité.",
+    "docsLink": "Lire la documentation",
+    "statusTitle": "État du service",
+    "statusBody": "Vérifiez si un incident est en cours.",
+    "statusLink": "Voir l'état du service",
+    "secretsNotice": "L'assistance ne vous demandera jamais votre mot de passe, vos codes de vérification, votre code PIN Mobile Money ni le cryptogramme de votre carte."
+  },
+  "compare": {
+    "metaTitle": "Comparer les méthodes de travail",
+    "metaDescription": "Ce qui change entre les outils habituels (tableurs, papier, messageries) et une plateforme partagée comme ConstructEase Pro, et une feuille de calcul de retour sur investissement avec vos propres chiffres.",
+    "title": "Comparer les méthodes de travail",
+    "intro": "Une comparaison factuelle des façons de travailler, sans chiffres inventés ni témoignages. Le retour sur investissement se calcule avec vos propres estimations.",
+    "caption": "Outils habituels et ConstructEase Pro, sujet par sujet",
+    "topic": "Sujet",
+    "usual": "Outils habituels (tableurs, papier, messageries)",
+    "rows": {
+      "source": {
+        "topic": "Source des données",
+        "usual": "Plusieurs copies de fichiers, rapprochées à la main.",
+        "ce": "Une seule source contrôlée par le serveur, partagée entre le web et le bureau."
+      },
+      "access": {
+        "topic": "Droits d'accès",
+        "usual": "Dépendent de qui reçoit le fichier ou le message.",
+        "ce": "Rôles et permissions par organisation ; les invités ne voient que ce qui leur est partagé."
+      },
+      "offline": {
+        "topic": "Travail sans réseau",
+        "usual": "Possible, mais les copies divergent.",
+        "ce": "Application de bureau hors ligne avec synchronisation ; les conflits sont signalés, jamais écrasés."
+      },
+      "approvals": {
+        "topic": "Validations",
+        "usual": "Par e-mail ou signature papier, difficiles à retrouver.",
+        "ce": "Circuits d'approbation tracés, avec décision et motif à chaque étape."
+      },
+      "audit": {
+        "topic": "Traçabilité",
+        "usual": "Historique partiel ou absent.",
+        "ce": "Journal d'audit de l'organisation consultable par son administrateur."
+      },
+      "payments": {
+        "topic": "Paiements",
+        "usual": "Suivis à part.",
+        "ce": "Factures, situations de travaux et paiements (Mobile Money ou carte) rattachés au projet."
+      },
+      "reporting": {
+        "topic": "Reporting",
+        "usual": "Tableaux reconstruits à chaque réunion.",
+        "ce": "Tableaux de bord calculés à partir des données du projet."
+      }
+    },
+    "roiTitle": "Feuille de calcul du retour sur investissement",
+    "roiIntro": "Saisissez vos propres estimations. Le calcul est affiché tel quel ; il ne s'agit pas d'une promesse de résultat.",
+    "roi": {
+      "help": "Montants en XAF. Laissez un champ vide pour 0.",
+      "fields": {
+        "users": "Nombre d'utilisateurs",
+        "hoursSavedPerWeek": "Heures gagnées par personne et par semaine (votre estimation)",
+        "hourlyCost": "Coût horaire chargé d'une personne",
+        "monthlyPrice": "Prix mensuel de l'offre envisagée"
+      },
+      "result": "Résultat avec vos chiffres",
+      "hoursPerMonth": "Heures par mois",
+      "valuePerMonth": "Valeur de ce temps par mois",
+      "netPerMonth": "Après déduction de l'abonnement",
+      "ratio": "Valeur du temps / prix",
+      "formula": "Calcul : utilisateurs × heures par semaine × {weeks} semaines par mois × coût horaire, moins le prix mensuel.",
+      "disclaimer": "Ce résultat ne dépend que des valeurs saisies ; ConstructEase ne publie aucune statistique de gain."
+    }
+  },
+  "changelog": {
+    "metaTitle": "Nouveautés et notes de version",
+    "metaDescription": "Version de la plateforme ConstructEase Pro et notes de la dernière version publiée de l'application de bureau.",
+    "title": "Nouveautés",
+    "intro": "Les notes publiées avec chaque version signée de l'application de bureau, et la version actuelle de la plateforme.",
+    "platform": "Plateforme",
+    "platformVersion": "Version en service : {version}",
+    "desktop": {
+      "windows": "Application de bureau — Windows",
+      "linux": "Application de bureau — Linux"
+    },
+    "version": "Version {version}",
+    "noNotes": "Aucune note publiée pour cette version.",
+    "none": "Aucune version publiée pour cette plateforme.",
+    "downloads": "Aller aux téléchargements"
+  },
+  "trust": {
+    "metaTitle": "Centre de confiance",
+    "metaDescription": "Comment ConstructEase Pro protège les comptes, les données des organisations et les paiements.",
+    "title": "Centre de confiance",
+    "intro": "Les mesures de sécurité et de confidentialité en place aujourd'hui dans ConstructEase Pro.",
+    "topics": {
+      "isolation": {
+        "title": "Isolement des organisations",
+        "body": "Chaque organisation ne voit que ses propres données. Le serveur vérifie l'organisation, le rôle et la ressource à chaque requête."
+      },
+      "authentication": {
+        "title": "Authentification",
+        "body": "Vérification en deux étapes par application d'authentification ou code par e-mail ; sessions actives consultables et révocables."
+      },
+      "sessions": {
+        "title": "Sessions web",
+        "body": "Les jetons de session restent dans des cookies httpOnly inaccessibles aux scripts ; une politique de sécurité du contenu stricte limite les scripts exécutables."
+      },
+      "transport": {
+        "title": "Chiffrement en transit",
+        "body": "Le site impose HTTPS (HSTS) ; les échanges avec le serveur sont chiffrés."
+      },
+      "audit": {
+        "title": "Journal d'audit",
+        "body": "Les actions d'administration sont enregistrées dans un journal consultable par l'administrateur de l'organisation."
+      },
+      "payments": {
+        "title": "Paiements",
+        "body": "Les paiements se font sur la page du prestataire ; aucune donnée de carte ne transite par ConstructEase."
+      },
+      "privacy": {
+        "title": "Confidentialité",
+        "body": "Vous pouvez demander l'export ou la suppression de vos données depuis votre compte. Aucune mesure d'audience n'a lieu sans votre accord, et jamais dans les espaces connectés."
+      },
+      "availability": {
+        "title": "Disponibilité",
+        "body": "L'état des services est publié sur la page État du service ; les sauvegardes sont surveillées par l'équipe de la plateforme."
+      }
+    },
+    "reportTitle": "Signaler une vulnérabilité",
+    "reportBody": "Si vous pensez avoir trouvé une faille de sécurité, écrivez-nous sans la divulguer publiquement :",
+    "privacyContact": "Questions sur vos données personnelles :",
+    "noCertification": "ConstructEase Pro ne revendique à ce jour aucune certification ni aucun audit externe.",
+    "statusLink": "État du service",
+    "legalLink": "Mentions légales"
   }
 }

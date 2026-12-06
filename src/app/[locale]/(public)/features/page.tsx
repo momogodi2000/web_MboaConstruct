@@ -1,3 +1,4 @@
+import { publicMetadata } from "@/presentation/seo/metadata";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { WORKSPACE_MODULES } from "@/domain/workspace/modules";
 
@@ -6,6 +7,11 @@ const DISTRIBUTION: Record<string, "limited" | "extensive" | "light"> = {
   M2: "limited", M3: "limited", M4: "limited", M5: "extensive", M6: "limited", M7: "extensive",
   M9: "limited", M10: "light", M11: "extensive", M12: "limited", M13: "limited", M14: "extensive",
 };
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  return publicMetadata(locale, "/features", "features");
+}
 
 export default async function FeaturesPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;

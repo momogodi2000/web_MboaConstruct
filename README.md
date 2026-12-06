@@ -27,7 +27,8 @@ npm run dev                  # http://localhost:3000 (expects the Django API at 
 | `NEXT_PUBLIC_SITE_URL` | Public origin of this site (metadata). |
 | `NEXT_PUBLIC_DESKTOP_DOWNLOAD_URL` | Where "download the desktop app" points (default `/fr/downloads`). |
 | `NEXT_PUBLIC_DESKTOP_URL_SCHEME` | Optional custom URL scheme to open the desktop app (blank = hidden). |
-| `SESSION_COOKIE_SECURE` | `true` in production (HTTPS-only cookies). |
+| `SESSION_COOKIE_SECURE` | Blank = Secure, `__Host-` cookies everywhere except `next dev`; `false` only for a local HTTP build. |
+| `NEXT_PUBLIC_GA_MEASUREMENT_ID` | GA4 ID from the owner; blank disables analytics (no banner, no Google host in the CSP). |
 | `NEXT_PUBLIC_VAPID_PUBLIC_KEY` | Optional Web Push fallback key; the API's own key (`GET /notifications/web-push/`) wins. |
 
 ## Architecture
@@ -81,13 +82,31 @@ the conflict with a reload, never last-write-wins.
 
 | Command | What |
 | --- | --- |
-| `npm run contracts:sync` | Copies `backend/docs/api/openapi.yml` and `documentation/docs/design/tokens.json` into `contracts/` (the web repo is standalone). |
+| `npm run contracts:sync` | Copies the backend's `docs/api/openapi.yml` **from git** (the newer of `develop` and `origin/develop`, never the backend working tree; override with `BACKEND_CONTRACT_REF`) and `documentation/docs/design/tokens.json` into `contracts/` (the web repo is standalone). |
 | `npm run api:generate` / `api:check` | Typed client types from `contracts/openapi.yml`; the check fails when stale or when the vendored copy drifts from the backend. |
 | `npm run theme:generate` / `theme:check` | CSS variables and TS tokens from `contracts/tokens.json` (single source with the desktop). |
 
-**Web Push.** `public/sw.js` only shows notifications (`push`) and opens same-origin links on
-click; it has no `fetch` handler and caches nothing. The account notifications page registers it
-when the API publishes a VAPID public key.
+**PWA and Web Push (Sprint 18).** `public/sw.js` is registered on every page of a production
+build. It precaches, per version, the offline pages (`/fr/offline`, `/en/offline`), the icons and
+the CSS/fonts of the offline pages; it caches `/_next/static/*` (content-hashed) cache-first;
+navigations are network-first and never cached (offline → the offline page of the locale);
+`/api/*` (BFF, session) and everything else is not handled at all. A new version waits until the
+user accepts the "update available" prompt; activation deletes older caches. Push: it shows
+notifications and opens same-origin links only. The manifest is per locale
+(`/fr/manifest.webmanifest`); icons come from `documentation/logo/` (`npm run icons:generate`).
+
+**SEO (Sprint 18).** `sitemap.xml` and `robots.txt` (`src/app/sitemap.ts`, `robots.ts`), canonical
+URLs and fr/en/x-default alternates on every public page (`presentation/seo/metadata.ts`),
+generated Open Graph image per locale, JSON-LD (Organization from the legal identity,
+SoftwareApplication with offers from the catalog only, BreadcrumbList, FAQPage); private areas
+send `noindex` (metadata and `X-Robots-Tag`). Public data is fetched through `publicContainer`
+(anonymous, Next data cache, 300 s revalidation).
+
+**Analytics (Sprint 18).** GA4 with Consent Mode v2: nothing is loaded before the visitor
+accepts (fr/en banner: accept, reject, customize; reopen from the footer); ads are never
+granted; automatic page views are off and page views are sent for public pages only; entering
+an authenticated area sets `ga-disable-<ID>`, and the CSP of those areas does not allow the
+Google hosts at all.
 
 Fonts (Montserrat, Inter) are self-hosted through `@fontsource-variable/*`; no runtime call
 to Google.
@@ -102,7 +121,9 @@ runs: theme and API checks → `lint` (ESLint incl. boundaries, dependency-cruis
 parity) → `typecheck` → `test:coverage` (Vitest + Testing Library; thresholds 70 % lines
 overall, 90 % on domain and application) → `build` → `perf:bundle` (client JS budget) → `e2e` (Playwright on the production
 build against the mock API, with `@axe-core/playwright`: zero serious/critical WCAG 2.1 AA
-violations). The same gate runs in `.github/workflows/web-ci.yml`.
+violations) → `lighthouse` (Lighthouse CI on the public pages: Performance ≥ 90,
+Accessibility ≥ 95, Best Practices ≥ 95, SEO ≥ 95; reports in `reports/lighthouse`). The same
+gate runs in `.github/workflows/web-ci.yml`, plus `npm audit --audit-level=high` and CodeQL.
 
 ### Performance (Sprint 13)
 
@@ -136,7 +157,7 @@ scenarios with the desktop) are reachable only on the mock port, never through t
 ## Branches
 
 `main` (initial), `develop` (integration), feature branches `feat/sprint-14-<phase>`,
-`feat/sprint-12-web-…`, `feat/sprint-13-web-…`, merged `--no-ff` when the gate passes.
-Nothing is pushed: the owner decides the remote.
+`feat/sprint-NN-web-<slug>`, merged `--no-ff` into `develop` when the gate passes; from Sprint 18
+the feature branch and `develop` are pushed to `origin`. `main` is never touched here.
 
 Built by ETS MONTHE NETWORK.

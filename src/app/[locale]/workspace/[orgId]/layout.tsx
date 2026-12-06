@@ -1,3 +1,4 @@
+import { PRIVATE_METADATA } from "@/presentation/seo/metadata";
 import { notFound } from "next/navigation";
 import { type ReactNode } from "react";
 import { isDomainError } from "@/domain/shared/errors";
@@ -6,6 +7,7 @@ import { WorkspaceProvider } from "@/presentation/workspace/workspace-context";
 import { loadOrSignIn } from "../../_lib/server";
 
 export const dynamic = "force-dynamic";
+export const metadata = PRIVATE_METADATA;
 
 export default async function OrgWorkspaceLayout({ children, params }: { children: ReactNode; params: Promise<{ orgId: string }> }) {
   const { orgId } = await params;

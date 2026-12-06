@@ -1,5 +1,11 @@
 @import "./tokens.generated.css";
 
+/* Brand fonts are loaded by next/font (fonts.ts); its variables take precedence over the token names. */
+:root {
+  --ce-font-heading: var(--ce-font-montserrat, "Montserrat Variable"), "Segoe UI", Arial, sans-serif;
+  --ce-font-body: var(--ce-font-inter, "Inter Variable"), "Segoe UI", Arial, sans-serif;
+}
+
 /*
  * ConstructEase Pro web design system (ETS MONTHE NETWORK charter, BRAND_CHARTER.md).
  * Every colour, size and radius comes from tokens.generated.css. Gold (--ce-accent) is only a
@@ -868,4 +874,62 @@ svg {
     font-size: var(--ce-type-headline-lg-size);
     line-height: var(--ce-type-headline-lg-line);
   }
+}
+
+/* Service worker "update available" prompt and consent banner (Sprint 18). */
+.ce-update-prompt,
+.ce-consent {
+  position: fixed;
+  z-index: 60;
+  inset-inline: 16px;
+  bottom: 16px;
+  max-width: 560px;
+  margin-inline: auto;
+  padding: 16px;
+  border-radius: var(--ce-radius-md, 8px);
+  background: var(--ce-surface, #fff);
+  color: var(--ce-text, #1a1a1a);
+  border: 1px solid var(--ce-border, #d0d7e2);
+  box-shadow: 0 8px 24px rgb(5 38 81 / 0.18);
+}
+.ce-update-prompt p,
+.ce-consent p {
+  margin: 0 0 12px;
+}
+.ce-consent fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0 0 12px;
+}
+.ce-consent h2 {
+  font-size: 1.05rem;
+  margin: 0 0 8px;
+}
+.ce-link-button {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.ce-footer__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.ce-tour-step {
+  display: grid;
+  gap: 8px;
+  padding-inline-start: 16px;
+  border-inline-start: 4px solid var(--ce-primary, #05488c);
+}
+.ce-hero .ce-button--ghost {
+  color: #ffffff;
+  border: 1px solid rgb(255 255 255 / 0.7);
+  background: transparent;
 }
