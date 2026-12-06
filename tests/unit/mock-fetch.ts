@@ -8,13 +8,13 @@ import { seed, type World } from "../e2e/mock-api/world.ts";
 
 export function mockFetch(email = "cp@demo.cm", world: World = seed()) {
   const session: Session = { sid: "unit", email, world };
-  const calls: { method: string; path: string; body: Record<string, unknown>; headers: Headers }[] = [];
+  const calls: { method: string; path: string; search: string; body: Record<string, unknown>; headers: Headers }[] = [];
   const impl = async (input: RequestInfo | URL, init?: RequestInit): Promise<Response> => {
     const req = input instanceof Request ? input : new Request(String(input), init);
     const url = new URL(req.url);
     const text = req.method === "GET" ? "" : await req.text();
     const body = text ? (JSON.parse(text) as Record<string, unknown>) : {};
-    calls.push({ method: req.method, path: url.pathname, body, headers: req.headers });
+    calls.push({ method: req.method, path: url.pathname, search: url.search, body, headers: req.headers });
     for (const r of allRoutes) {
       if (r.method !== req.method) continue;
       const m = r.pattern.exec(url.pathname);

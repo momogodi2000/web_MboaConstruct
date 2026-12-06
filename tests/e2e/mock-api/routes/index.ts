@@ -6,6 +6,7 @@ import { operationsRoutes } from "./operations.ts";
 import { platformRoutes } from "./platform.ts";
 import { portalRoutes } from "./portal.ts";
 import { supportRoutes } from "./support.ts";
+import { workRoutes } from "./work.ts";
 
 /** Every phase registers its endpoints here. */
-export const allRoutes: Route[] = [...coreRoutes, ...adminRoutes, ...platformRoutes, ...portalRoutes, ...operationsRoutes, ...insightsRoutes, ...supportRoutes];
+export const allRoutes: Route[] = [...coreRoutes, ...adminRoutes, ...platformRoutes, ...portalRoutes, ...operationsRoutes, ...insightsRoutes, ...supportRoutes, ...workRoutes];

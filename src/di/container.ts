@@ -8,6 +8,9 @@ import { notificationUseCases } from "@/application/notifications/use-cases";
 import { insightsUseCases } from "@/application/insights/use-cases";
 import { operationsUseCases } from "@/application/operations/use-cases";
 import { platformUseCases } from "@/application/platform/use-cases";
+import { approvalUseCases } from "@/application/approvals/use-cases";
+import { calendarUseCases } from "@/application/calendar/use-cases";
+import { searchUseCases } from "@/application/search/use-cases";
 import { helpCenterUseCases, supportConsoleUseCases, supportUseCases } from "@/application/support/use-cases";
 import { workspaceUseCases } from "@/application/workspace/use-cases";
 import { publicConfig } from "./config";
@@ -23,6 +26,7 @@ import { HttpOrgAdminRepository } from "@/infrastructure/repositories/org-admin-
 import { HttpPlatformRepository } from "@/infrastructure/repositories/platform-repository";
 import { HttpProjectFinanceRepository } from "@/infrastructure/repositories/project-finance-repository";
 import { HttpHelpCenterRepository, HttpSupportConsoleRepository, HttpSupportRepository } from "@/infrastructure/repositories/support-repository";
+import { HttpApprovalRepository, HttpCalendarRepository, HttpSearchRepository } from "@/infrastructure/repositories/work-repositories";
 import { HttpRegistrationGateway } from "@/infrastructure/session/registration-gateway";
 import { HttpWorkspaceRepository } from "@/infrastructure/repositories/workspace-repository";
 import { BffSessionGateway } from "@/infrastructure/session/bff-session-gateway";
@@ -45,6 +49,9 @@ export function buildContainer(api: ApiClient) {
     helpCenter: helpCenterUseCases(new HttpHelpCenterRepository(api)),
     support: supportUseCases(new HttpSupportRepository(api)),
     supportConsole: supportConsoleUseCases(new HttpSupportConsoleRepository(api)),
+    approvals: approvalUseCases(new HttpApprovalRepository(api)),
+    search: searchUseCases(new HttpSearchRepository(api)),
+    calendar: calendarUseCases(new HttpCalendarRepository(api)),
   };
 }
 
