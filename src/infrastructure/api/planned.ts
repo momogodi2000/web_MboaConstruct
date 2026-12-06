@@ -64,6 +64,13 @@ export const PLANNED_ENDPOINTS = [
   "POST /api/v1/workflows/inbox/{id}/decision/",
   "GET /api/v1/search/",
   "GET /api/v1/my-workspace/calendar/",
+  // Sprint 21 — bulk import centre (templates, upload with validation report, confirm, cancel)
+  "GET /api/v1/imports/templates/",
+  "GET /api/v1/imports/",
+  "POST /api/v1/imports/",
+  "GET /api/v1/imports/{id}/",
+  "POST /api/v1/imports/{id}/confirm/",
+  "POST /api/v1/imports/{id}/cancel/",
 ] as const;
 
 export type PlannedEndpoint = (typeof PLANNED_ENDPOINTS)[number];

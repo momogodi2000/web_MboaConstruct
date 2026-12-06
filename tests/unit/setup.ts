@@ -16,6 +16,50 @@ type G = typeof globalThis & {
 };
 const g = globalThis as G;
 
+// jsdom's Blob/File lack text(), arrayBuffer() and stream(); browsers and Node have them. Filled in
+// through FileReader so uploads (FormData with a File) reach the mock routes like in a browser.
+const readAs = (blob: Blob, kind: "text" | "buffer") =>
+  new Promise<string | ArrayBuffer>((resolve, reject) => {
+    const r = new FileReader();
+    r.onload = () => resolve(r.result as string | ArrayBuffer);
+    r.onerror = () => reject(r.error);
+    if (kind === "text") r.readAsText(blob);
+    else r.readAsArrayBuffer(blob);
+  });
+if (typeof Blob !== "undefined") {
+  const proto = Blob.prototype as Blob & Record<string, unknown>;
+  proto.text ??= function (this: Blob) {
+    return readAs(this, "text") as Promise<string>;
+  };
+  proto.arrayBuffer ??= function (this: Blob) {
+    return readAs(this, "buffer") as Promise<ArrayBuffer>;
+  };
+  proto.stream ??= function (this: Blob) {
+    const read = () => this.arrayBuffer();
+    return new ReadableStream<Uint8Array<ArrayBuffer>>({
+      async start(controller) {
+        controller.enqueue(new Uint8Array(await read()));
+        controller.close();
+      },
+    });
+  };
+}
+
+// Node's Request cannot read a jsdom FormData. Uploads keep the form on the request instead, and the
+// mock fetch (tests/unit/mock-fetch.ts) hands its fields and files to the routes as a browser would.
+const NodeRequest = globalThis.Request;
+class TestRequest extends NodeRequest {
+  readonly testForm?: FormData;
+  constructor(input: RequestInfo | URL, init?: RequestInit) {
+    const form = init?.body instanceof FormData ? init.body : undefined;
+    const headers = new Headers(init?.headers);
+    if (form) headers.set("content-type", "multipart/form-data; boundary=unit-test");
+    super(input, form ? { ...init, body: undefined, headers } : init);
+    if (form) this.testForm = form;
+  }
+}
+globalThis.Request = TestRequest as typeof Request;
+
 // findBy*/waitFor default to 1 s, which a loaded machine (parallel gates) can exceed.
 configure({ asyncUtilTimeout: 10_000 });
 

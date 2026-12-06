@@ -7,7 +7,7 @@
  * Test-only control endpoints live under /__mock/ (never exposed by the BFF allow-list).
  */
 import { createServer, type IncomingMessage, type ServerResponse } from "node:http";
-import { type Ctx, err, makeAccessToken, newId, ok, readSid, type Reply, type Route, type Session } from "./kit.ts";
+import { type Ctx, err, formBody, makeAccessToken, newId, ok, readSid, type Reply, type Route, type Session } from "./kit.ts";
 import { allRoutes } from "./routes/index.ts";
 import { MFA_CODE, PASSWORD, seed, type World } from "./world.ts";
 
@@ -116,6 +116,10 @@ async function readBody(req: IncomingMessage): Promise<Record<string, unknown>> 
   const chunks: Buffer[] = [];
   for await (const chunk of req) chunks.push(chunk as Buffer);
   if (!chunks.length) return {};
+  const type = String(req.headers["content-type"] ?? "");
+  if (type.startsWith("multipart/form-data")) {
+    return formBody(await new Request("http://mock.local/", { method: "POST", headers: { "content-type": type }, body: Buffer.concat(chunks) }).formData());
+  }
   const text = Buffer.concat(chunks).toString("utf8");
   try {
     const parsed = JSON.parse(text) as unknown;

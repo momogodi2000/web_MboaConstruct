@@ -365,7 +365,8 @@ const customerRoutes: Route[] = [
       return page(all.filter((t) => t.organization === org && t.shared_with_organization === true), c.query);
     }
     const status = c.query.get("status");
-    return page(all.filter((t) => visibleToCustomer(c.session!, t) && (!status || t.status === status)), c.query);
+    const org = c.query.get("organization");
+    return page(all.filter((t) => visibleToCustomer(c.session!, t) && (!status || t.status === status) && (!org || t.organization === org)), c.query);
   }),
   route("POST", "/api/v1/support/tickets/", (c) => {
     const missing: Record<string, string> = {};

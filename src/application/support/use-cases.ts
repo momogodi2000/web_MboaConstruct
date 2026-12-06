@@ -53,7 +53,8 @@ export function supportUseCases(repo: SupportRepository) {
   return {
     departments: () => repo.departments(),
     categories: () => repo.categories(),
-    myTickets: (page: number, status = "") => repo.tickets({ page, pageSize: PAGE, status: status || undefined, scope: "mine" }),
+    /** The user's own requests; `organization` narrows them to one workspace (Sprint 21 workspace support page). */
+    myTickets: (page: number, status = "", organization?: string) => repo.tickets({ page, pageSize: PAGE, status: status || undefined, scope: "mine", organization: organization || undefined }),
     organizationTickets: (orgId: string, page: number) => repo.tickets({ page, pageSize: PAGE, organization: orgId, scope: "organization" }),
     ticket: (id: string) => repo.ticket(id),
     messages: (id: string) => repo.messages(id),

@@ -115,3 +115,12 @@ export function readSid(token: string): string | null {
 let counter = 0;
 export const newId = (prefix: string) => `${prefix}-${Date.now().toString(36)}-${(counter += 1).toString(36)}`;
 export const nowIso = () => new Date().toISOString();
+
+/** A multipart body as the routes see it: text fields as strings, files as name, size and text. */
+export async function formBody(form: FormData): Promise<Record<string, unknown>> {
+  const out: Record<string, unknown> = {};
+  for (const [key, value] of form.entries()) {
+    out[key] = typeof value === "string" ? value : { name: value.name, size: value.size, type: value.type, text: await value.text() };
+  }
+  return out;
+}
