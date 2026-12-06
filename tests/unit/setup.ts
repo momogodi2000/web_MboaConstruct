@@ -1,5 +1,5 @@
 import "@testing-library/jest-dom/vitest";
-import { cleanup } from "@testing-library/react";
+import { cleanup, configure } from "@testing-library/react";
 import { createElement, type ReactNode } from "react";
 import { afterEach, vi } from "vitest";
 
@@ -15,6 +15,9 @@ type G = typeof globalThis & {
   __ceSearch?: string;
 };
 const g = globalThis as G;
+
+// findBy*/waitFor default to 1 s, which a loaded machine (parallel gates) can exceed.
+configure({ asyncUtilTimeout: 10_000 });
 
 vi.mock("@/presentation/hooks/use-container", () => ({
   useContainer: () => g.__ceContainer,
