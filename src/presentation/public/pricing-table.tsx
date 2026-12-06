@@ -3,7 +3,6 @@ import { type BillingCycle, type CurrencyZone, planPriceFor, PRICING_COUNTRIES }
 import { type Plan } from "@/domain/catalog/types";
 import { formatMoney } from "@/domain/shared/money";
 import { Badge } from "@/presentation/design-system/components";
-import { Link } from "@/presentation/i18n/navigation";
 import { PricingControls } from "./pricing-controls";
 
 const ZONES: readonly CurrencyZone[] = ["XAF", "XOF"];
@@ -62,9 +61,11 @@ export function PricingTable({ plans }: { plans: readonly Plan[] }) {
                 <li>{t("limits.storage")}: {p.maxStorageGb === null || p.maxStorageGb < 0 ? t("unlimited") : `${p.maxStorageGb} Go`}</li>
                 {p.offlineGraceDays !== null && <li>{t("limits.offline", { days: p.offlineGraceDays })}</li>}
               </ul>
-              <Link className="ce-button" href={`/register?plan=${encodeURIComponent(p.code)}`}>
+              {/* A plain link rendered on the server: next/link would add a client component (and its
+                  prefetch observer) to every card, which the pricing page pays for at hydration. */}
+              <a className="ce-button" href={`/${locale}/register?plan=${encodeURIComponent(p.code)}`}>
                 {quoted ? t("contact") : t("choose")}
-              </Link>
+              </a>
             </li>
           );
         })}

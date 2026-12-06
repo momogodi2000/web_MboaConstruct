@@ -12,7 +12,7 @@ test.describe("Sprint 20 — approval inbox", () => {
     const row = table.getByRole("row", { name: /FAC-2026-014/ });
     await expect(row).toContainText("1 sur 2 — Contrôle financier");
     await expectAccessible(page, "approval inbox");
-    await row.getByRole("button", { name: "Ouvrir FAC-2026-014" }).click();
+    await row.getByRole("button", { name: "Examiner FAC-2026-014" }).click();
     const dialog = page.getByRole("dialog", { name: "Demande FAC-2026-014" });
     await dialog.getByRole("button", { name: "Refuser" }).click();
     await expect(dialog.getByText("Indiquez le motif (5 caractères minimum).")).toBeVisible();
@@ -26,7 +26,7 @@ test.describe("Sprint 20 — approval inbox", () => {
     await signIn(page, "cp@demo.cm");
     await page.goto(`${base}/approvals`);
     const own = page.getByRole("row", { name: /BC-0042/ });
-    await own.getByRole("button", { name: "Ouvrir BC-0042" }).click();
+    await own.getByRole("button", { name: "Détails BC-0042" }).click();
     const dialog = page.getByRole("dialog", { name: "Demande BC-0042" });
     await expect(dialog.getByText("Vous êtes l'auteur de cette demande : une autre personne doit la valider.")).toBeVisible();
     await expect(dialog.getByRole("button", { name: "Approuver" })).toHaveCount(0);
@@ -70,6 +70,7 @@ test.describe("Sprint 20 — calendar", () => {
   test("a client guest without planning access gets the denial screen", async ({ page }) => {
     await signIn(page, "fou@demo.cm");
     await page.goto(`${base}/calendar`);
-    await expect(page.getByRole("heading", { level: 1 })).not.toHaveText("Calendrier");
+    await expect(page.getByRole("region", { name: "Accès non autorisé" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Calendrier" })).toHaveCount(0);
   });
 });

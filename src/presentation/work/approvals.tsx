@@ -109,7 +109,7 @@ export function ApprovalInbox() {
             key: "open",
             header: t("actions"),
             cell: (i) => (
-              <Button size="small" variant={canDecide(i, userId) ? "primary" : "secondary"} onClick={() => show(i)} aria-label={t("openFor", { reference: i.reference })}>
+              <Button size="small" variant={canDecide(i, userId) ? "primary" : "secondary"} onClick={() => show(i)} aria-label={t("openFor", { action: canDecide(i, userId) ? t("review") : t("details"), reference: i.reference })}>
                 {canDecide(i, userId) ? t("review") : t("details")}
               </Button>
             ),
