@@ -1,4 +1,5 @@
 import { PRIVATE_METADATA } from "@/presentation/seo/metadata";
+import { AllClientMessages } from "@/presentation/i18n/client-messages";
 import { notFound } from "next/navigation";
 import { type ReactNode } from "react";
 import { isDomainError } from "@/domain/shared/errors";
@@ -19,10 +20,12 @@ export default async function AdminLayout({ children, params }: { children: Reac
   });
   if (ctx.activeOrganization?.id !== orgId) notFound();
   return (
-    <WorkspaceProvider orgId={orgId} initial={ctx}>
-      <AdminShell>
-        <AdminGate>{children}</AdminGate>
-      </AdminShell>
-    </WorkspaceProvider>
+    <AllClientMessages>
+      <WorkspaceProvider orgId={orgId} initial={ctx}>
+        <AdminShell>
+          <AdminGate>{children}</AdminGate>
+        </AdminShell>
+      </WorkspaceProvider>
+    </AllClientMessages>
   );
 }

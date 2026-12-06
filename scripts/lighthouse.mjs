@@ -75,7 +75,19 @@ try {
   // Warm the server (first render compiles nothing in production, but primes the data cache).
   for (const p of ["/fr", "/en", "/fr/pricing", "/fr/solutions"]) await fetch(`http://localhost:${PORT}${p}`);
   const chromePath = chromium.executablePath();
-  code = await lhci(["collect", `--settings.chromePath=${chromePath}`]);
+  // One page at a time, so a failed trace (NO_NAVSTART on a busy machine) is retried for that
+  // page only instead of stopping the whole collection.
+  const { ci } = (await import("../lighthouserc.cjs")).default;
+  code = 0;
+  for (const [i, url] of ci.collect.url.entries()) {
+    let attempt = 0;
+    let c = 1;
+    while (c !== 0 && attempt < 3) {
+      attempt += 1;
+      c = await lhci(["collect", `--settings.chromePath=${chromePath}`, `--url=${url}`, ...(i > 0 || attempt > 1 ? ["--additive"] : [])]);
+    }
+    if (c !== 0) code = c;
+  }
   if (code === 0) {
     await lhci(["upload"]);
     code = await lhci(["assert"]);

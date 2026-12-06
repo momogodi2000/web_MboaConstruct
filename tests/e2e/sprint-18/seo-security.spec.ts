@@ -124,7 +124,7 @@ test.describe("Sprint 18 — new public pages", () => {
     await expect(page.getByRole("heading", { name: "Install the desktop application" })).toBeVisible();
     await expectAccessible(page, "documentation");
     await page.goto("/fr/support");
-    await expect(page.getByRole("link", { name: /support@/ })).toBeVisible();
+    await expect(page.getByRole("main").getByRole("link", { name: /support@/ })).toBeVisible();
     await expect(page.getByText(/ne vous demandera jamais votre mot de passe/)).toBeVisible();
     await expectAccessible(page, "support");
     await page.goto("/fr/changelog");

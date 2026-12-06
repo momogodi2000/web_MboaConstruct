@@ -1,4 +1,5 @@
 import { PRIVATE_METADATA } from "@/presentation/seo/metadata";
+import { AllClientMessages } from "@/presentation/i18n/client-messages";
 import { type ReactNode } from "react";
 import { displayName } from "@/domain/identity/types";
 import { PlatformProvider } from "@/presentation/platform/platform-context";
@@ -12,8 +13,10 @@ export const metadata = PRIVATE_METADATA;
 export default async function SuperAdminLayout({ children }: { children: ReactNode }) {
   const me = await loadOrSignIn((c) => c.account.me(), "/super-admin");
   return (
-    <PlatformProvider userId={me.id} name={displayName(me)} email={me.email} platformRole={me.platformRole}>
-      <PlatformShell>{children}</PlatformShell>
-    </PlatformProvider>
+    <AllClientMessages>
+      <PlatformProvider userId={me.id} name={displayName(me)} email={me.email} platformRole={me.platformRole}>
+        <PlatformShell>{children}</PlatformShell>
+      </PlatformProvider>
+    </AllClientMessages>
   );
 }
