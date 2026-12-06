@@ -78,7 +78,7 @@ describe("report center", () => {
     await user.type(screen.getByLabelText(/^Destinataires/), "a@btpsawa.cm; b@btpsawa.cm");
     await user.click(screen.getByRole("button", { name: "Programmer" }));
     expect(await screen.findByRole("status")).toHaveTextContent("« Hebdo chantier » est programmé.");
-    expect(h.calls.at(-2)?.body).toMatchObject({ recipient_emails: ["a@btpsawa.cm", "b@btpsawa.cm"] });
+    expect(h.calls.find((c) => c.method === "POST")?.body).toMatchObject({ recipient_emails: ["a@btpsawa.cm", "b@btpsawa.cm"] });
     await user.click(await within(table).findByRole("button", { name: "Mettre en pause Hebdo chantier" }));
     await waitFor(() => expect(within(table).getByRole("row", { name: /Hebdo chantier/ })).toHaveTextContent("En pause"));
     await user.click(within(table).getByRole("button", { name: "Supprimer Hebdo chantier" }));
