@@ -98,7 +98,10 @@ export function seed(): World {
       person("u-mfa", "mfa@demo.cm", "Martine", "Fouda", [sawa("CP")], { mfa: "email" }),
       person("u-ro", "ro@demo.cm", "Roger", "Onana", [{ org: ORG_RO, role: "CP", seat: "FULL" }]),
       person("u-new", "new@demo.cm", "Nadia", "Essomba", []),
-      person("u-sa", "sa@demo.cm", "Samuel", "Biya", [], { platform_role: "PLATFORM_OWNER" }),
+      person("u-sa", "sa@demo.cm", "Samuel", "Biya", [], { platform_role: "platform_owner" }),
+      person("u-fm", "fm@demo.cm", "Florence", "Manga", [], { platform_role: "finance_manager" }),
+      person("u-rm", "rm@demo.cm", "Richard", "Mballa", [], { platform_role: "release_manager" }),
+      person("u-sup", "sup@demo.cm", "Sandrine", "Pouth", [], { platform_role: "support_agent" }),
     ],
     projects: [
       { id: PROJECT_A, org: ORG_SAWA, name: "Immeuble R+4 Bonapriso", status: "IN_PROGRESS", code: "BNP-01" },

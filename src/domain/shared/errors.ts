@@ -63,3 +63,8 @@ export class DomainError extends Error {
 }
 
 export const isDomainError = (value: unknown): value is DomainError => value instanceof DomainError;
+
+/** Throws a client-side validation error (same shape as a 400 from the API). */
+export function invalid(errors: readonly FieldError[]): never {
+  throw new DomainError({ kind: "validation", status: 400, code: "VALIDATION_ERROR", message: errors[0]?.message ?? "Invalid input.", fieldErrors: errors });
+}

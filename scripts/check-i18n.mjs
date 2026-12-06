@@ -36,13 +36,16 @@ walk(join(root, "src"));
 const decl = /const\s+(\w+)\s*=\s*(?:await\s+)?(?:useTranslations|getTranslations)\(\s*(?:"([\w.]*)"|\{[^}]*namespace:\s*"([\w.]+)"[^}]*\})?\s*\)/g;
 for (const file of files) {
   const src = readFileSync(file, "utf8");
-  const vars = new Map();
-  for (const m of src.matchAll(decl)) vars.set(m[1], m[2] ?? m[3] ?? "");
-  for (const [v, ns] of vars) {
-    const use = new RegExp(`\\b${v}(?:\\.(?:rich|markup|raw|has))?\\(\\s*"([\\w.]+)"`, "g");
+  // Several components in one file may reuse the same variable name (`t`) for different
+  // namespaces: a usage belongs to the closest preceding declaration of that name.
+  const decls = [...src.matchAll(decl)].map((m) => ({ v: m[1], ns: m[2] ?? m[3] ?? "", at: m.index }));
+  for (const v of new Set(decls.map((d) => d.v))) {
+    const mine = decls.filter((d) => d.v === v);
+    const use = new RegExp(`\\b${v}(?:\\.(?:rich|markup|raw))?\\(\\s*"([\\w.]+)"`, "g");
     for (const m of src.matchAll(use)) {
-      if (new RegExp(`\\b${v}\\.has\\(`).test(src.slice(m.index, m.index + v.length + 6))) continue;
-      const key = ns ? `${ns}.${m[1]}` : m[1];
+      const owner = mine.filter((d) => d.at < m.index).at(-1);
+      if (!owner) continue;
+      const key = owner.ns ? `${owner.ns}.${m[1]}` : m[1];
       const isBranch = [...fr].some((k) => k.startsWith(`${key}.`));
       if (!fr.has(key) && !isBranch) problems.push(`${relative(root, file)}: unknown key "${key}"`);
     }

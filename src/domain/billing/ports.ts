@@ -27,6 +27,9 @@ export interface BillingRepository {
   /** Quote is not typed in the contract (gap): returned as a list of label/value lines. */
   quote(orgId: string, planCode: string, billingCycle: "MONTHLY" | "YEARLY"): Promise<Record<string, unknown>>;
   checkout(orgId: string, request: CheckoutRequest): Promise<CheckoutStart>;
+  /** Downgrades take effect at the end of the paid period. */
+  scheduleDowngrade(orgId: string, planCode: string, billingCycle: "MONTHLY" | "YEARLY"): Promise<void>;
+  cancelDowngrade(orgId: string): Promise<void>;
   /** Asks the backend for the authoritative payment status (never trust the redirect). */
   verifyPayment(paymentId: string): Promise<PaymentRecord>;
 }

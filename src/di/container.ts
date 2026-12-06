@@ -1,13 +1,17 @@
 import { accountUseCases, authUseCases } from "@/application/identity/use-cases";
+import { orgAdminUseCases } from "@/application/admin/use-cases";
 import { billingUseCases } from "@/application/billing/use-cases";
 import { catalogUseCases } from "@/application/catalog/use-cases";
 import { notificationUseCases } from "@/application/notifications/use-cases";
+import { platformUseCases } from "@/application/platform/use-cases";
 import { workspaceUseCases } from "@/application/workspace/use-cases";
 import { type ApiClient } from "@/infrastructure/api/client";
 import { HttpAccountRepository } from "@/infrastructure/repositories/account-repository";
 import { HttpBillingRepository } from "@/infrastructure/repositories/billing-repository";
 import { HttpCatalogRepository } from "@/infrastructure/repositories/catalog-repository";
 import { HttpNotificationRepository } from "@/infrastructure/repositories/notification-repository";
+import { HttpOrgAdminRepository } from "@/infrastructure/repositories/org-admin-repository";
+import { HttpPlatformRepository } from "@/infrastructure/repositories/platform-repository";
 import { HttpRegistrationGateway } from "@/infrastructure/session/registration-gateway";
 import { HttpWorkspaceRepository } from "@/infrastructure/repositories/workspace-repository";
 import { BffSessionGateway } from "@/infrastructure/session/bff-session-gateway";
@@ -21,6 +25,8 @@ export function buildContainer(api: ApiClient) {
     catalog: catalogUseCases(new HttpCatalogRepository(api)),
     billing: billingUseCases(new HttpBillingRepository(api)),
     notifications: notificationUseCases(new HttpNotificationRepository(api)),
+    orgAdmin: orgAdminUseCases(new HttpOrgAdminRepository(api)),
+    platform: platformUseCases(new HttpPlatformRepository(api)),
   };
 }
 
