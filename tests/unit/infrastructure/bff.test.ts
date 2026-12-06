@@ -84,7 +84,7 @@ describe("BFF session handlers", () => {
     expect((await failing.resendMfa(post("/api/session/mfa/resend", { challenge: "c" }))).status).toBe(400);
     const verifyFail = handlers(gateway({ verifyMfa: async () => { throw new DomainError({ kind: "validation", status: 400, code: "INVALID_MFA_CODE", message: "x" }); } }));
     expect((await verifyFail.verifyMfa(post("/api/session/mfa", { challenge: "c", code: "1" }))).status).toBe(400);
-    const out = await h.logout(post("/api/session/logout", {}, { "x-ce-csrf": "1", cookie: `ce_at=${fresh}; ce_rt=r1` }));
+    const out = await h.logout(post("/api/session/logout", {}, { "x-ce-csrf": "1", cookie: `__Host-ce_at=${fresh}; __Host-ce_rt=r1` }));
     expect(out.headers.getSetCookie().every((c) => c.includes("Max-Age=0"))).toBe(true);
     expect(g.logout).toHaveBeenCalledWith({ access: fresh, refresh: "r1" });
     for (const fn of [h.verifyMfa, h.resendMfa, h.logout]) expect((await fn(post("/x", {}, {}))).status).toBe(403);
@@ -93,13 +93,13 @@ describe("BFF session handlers", () => {
   it("refreshes before navigation only when needed", async () => {
     const h = handlers();
     expect(await h.sessionForNavigation(null)).toMatchObject({ authenticated: false });
-    expect(await h.sessionForNavigation(`ce_at=${fresh}; ce_rt=r1`)).toMatchObject({ authenticated: true, setCookies: [] });
-    const rotated = await h.sessionForNavigation(`ce_at=${token({ exp: NOW + 5 })}; ce_rt=r1`);
+    expect(await h.sessionForNavigation(`__Host-ce_at=${fresh}; __Host-ce_rt=r1`)).toMatchObject({ authenticated: true, setCookies: [] });
+    const rotated = await h.sessionForNavigation(`__Host-ce_at=${token({ exp: NOW + 5 })}; __Host-ce_rt=r1`);
     expect(rotated.authenticated).toBe(true);
     expect(rotated.setCookies).toHaveLength(2);
-    expect(rotated.cookieHeader).toContain("ce_rt=r2");
+    expect(rotated.cookieHeader).toContain("__Host-ce_rt=r2");
     const dead = handlers(gateway({ refresh: async () => { throw new Error("401"); } }));
-    const gone = await dead.sessionForNavigation("ce_rt=r1");
+    const gone = await dead.sessionForNavigation("__Host-ce_rt=r1");
     expect(gone.authenticated).toBe(false);
     expect(gone.setCookies[0]).toContain("Max-Age=0");
   });
@@ -108,7 +108,7 @@ describe("BFF session handlers", () => {
 describe("BFF proxy", () => {
   it("forwards allow-listed paths with the bearer token and the web surface", async () => {
     const f = fakeFetch({ "GET /api/v1/auth/me/": [200, { data: { id: "u" } }] });
-    const res = await handlers(gateway(), f.impl).forward(new Request("http://web.test/api/bff/api/v1/auth/me/?x=1", { headers: { cookie: `ce_at=${fresh}; ce_rt=r1`, "accept-language": "en", "x-evil": "1" } }), ["api", "v1", "auth", "me"]);
+    const res = await handlers(gateway(), f.impl).forward(new Request("http://web.test/api/bff/api/v1/auth/me/?x=1", { headers: { cookie: `__Host-ce_at=${fresh}; __Host-ce_rt=r1`, "accept-language": "en", "x-evil": "1" } }), ["api", "v1", "auth", "me"]);
     expect(res.status).toBe(200);
     expect(res.headers.get("cache-control")).toBe("no-store");
     const sent = f.calls[0]!;
@@ -129,16 +129,16 @@ describe("BFF proxy", () => {
   it("rotates cookies, clears them on 401 and reports an unreachable API", async () => {
     const f = fakeFetch({ "POST /api/v1/things/": [201, { data: {} }], "GET /api/v1/gone/": [401, { errors: [] }], "DELETE /api/v1/x/": [204, null] });
     const h = handlers(gateway(), f.impl);
-    const rotated = await h.forward(post("/api/bff/api/v1/things/", { a: 1 }, { "x-ce-csrf": "1", cookie: `ce_at=${token({ exp: NOW })}; ce_rt=r1`, "if-match": '"3"' }), ["api", "v1", "things", ""]);
+    const rotated = await h.forward(post("/api/bff/api/v1/things/", { a: 1 }, { "x-ce-csrf": "1", cookie: `__Host-ce_at=${token({ exp: NOW })}; __Host-ce_rt=r1`, "if-match": '"3"' }), ["api", "v1", "things", ""]);
     expect(rotated.status).toBe(201);
     expect(rotated.headers.getSetCookie()).toHaveLength(2);
     expect(f.calls[0]?.headers.get("if-match")).toBe('"3"');
-    const unauth = await h.forward(new Request("http://web.test/api/bff/api/v1/gone/", { headers: { cookie: `ce_at=${fresh}; ce_rt=r1` } }), ["api", "v1", "gone"]);
+    const unauth = await h.forward(new Request("http://web.test/api/bff/api/v1/gone/", { headers: { cookie: `__Host-ce_at=${fresh}; __Host-ce_rt=r1` } }), ["api", "v1", "gone"]);
     expect(unauth.headers.getSetCookie().every((c) => c.includes("Max-Age=0"))).toBe(true);
     const empty = await h.forward(new Request("http://web.test/api/bff/api/v1/x/", { method: "DELETE", headers: { "x-ce-csrf": "1" } }), ["api", "v1", "x"]);
     expect(empty.status).toBe(204);
     const dead = handlers(gateway({ refresh: async () => { throw new Error("x"); } }), (async () => { throw new TypeError("down"); }) as typeof fetch);
-    const r = await dead.forward(new Request("http://web.test/api/bff/api/health/ready/", { headers: { cookie: "ce_rt=r1" } }), ["api", "health", "ready"]);
+    const r = await dead.forward(new Request("http://web.test/api/bff/api/health/ready/", { headers: { cookie: "__Host-ce_rt=r1" } }), ["api", "health", "ready"]);
     expect(r.status).toBe(502);
     expect(r.headers.getSetCookie()[0]).toContain("Max-Age=0");
   });
@@ -178,5 +178,32 @@ describe("browser and Django session gateways", () => {
     expect(await g.refresh("old")).toEqual({ access: fresh, refresh: "old" });
     await g.logout({ access: fresh, refresh: "r" });
     expect(f.calls.at(-1)?.headers.get("authorization")).toBe(`Bearer ${fresh}`);
+  });
+});
+
+describe("secure session cookies (Sprint 18)", () => {
+  it("prefixes secure cookies with __Host- and keeps plain names for local HTTP", async () => {
+    const { cookieNames } = await import("@/infrastructure/session/cookies");
+    expect(cookieNames(true)).toEqual({ access: "__Host-ce_at", refresh: "__Host-ce_rt" });
+    expect(cookieNames(false)).toEqual({ access: "ce_at", refresh: "ce_rt" });
+    const set = sessionCookies({ access: "a", refresh: "r" }, true);
+    expect(set[0]).toMatch(/^__Host-ce_at=a; Path=\/; HttpOnly; SameSite=Lax; Secure$/);
+    expect(clearSessionCookies(true)[1]).toMatch(/^__Host-ce_rt=; .*Max-Age=0/);
+  });
+  it("is secure by default outside development, unless set explicitly", async () => {
+    const { analyticsId, secureCookiesFrom } = await import("@/di/config");
+    expect(secureCookiesFrom({ NODE_ENV: "production" })).toBe(true);
+    expect(secureCookiesFrom({ NODE_ENV: "test" })).toBe(true);
+    expect(secureCookiesFrom({ NODE_ENV: "development" })).toBe(false);
+    expect(secureCookiesFrom({ NODE_ENV: "production", SESSION_COOKIE_SECURE: "false" })).toBe(false);
+    expect(secureCookiesFrom({ NODE_ENV: "development", SESSION_COOKIE_SECURE: " TRUE " })).toBe(true);
+    expect(analyticsId({})).toBeNull();
+    expect(analyticsId({ NEXT_PUBLIC_GA_MEASUREMENT_ID: "" })).toBeNull();
+    expect(analyticsId({ NEXT_PUBLIC_GA_MEASUREMENT_ID: "UA-123" })).toBeNull();
+    expect(analyticsId({ NEXT_PUBLIC_GA_MEASUREMENT_ID: " G-ABC123XYZ " })).toBe("G-ABC123XYZ");
+  });
+  it("reads the session from the __Host- cookies when secure", async () => {
+    const h = createBffHandlers({ apiBaseUrl: "http://api", secureCookies: true, session: { signOut: async () => undefined } as never });
+    expect(await h.sessionForNavigation("ce_rt=r1")).toMatchObject({ authenticated: false });
   });
 });
