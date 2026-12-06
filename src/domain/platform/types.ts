@@ -2,7 +2,7 @@ import { type Money } from "../shared/money";
 
 /** Super Admin console (WE §6.1). Web-only, ConstructEase staff. */
 
-export type PlatformSubRole = "platform_owner" | "finance_manager" | "support_agent" | "content_moderator" | "release_manager" | "analyst";
+export type PlatformSubRole = "platform_owner" | "finance_manager" | "support_agent" | "content_moderator" | "release_manager" | "analyst" | "sales";
 
 export interface PlatformOrganization {
   readonly id: string;

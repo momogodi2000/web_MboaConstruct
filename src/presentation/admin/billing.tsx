@@ -2,16 +2,19 @@
 import { useLocale, useTranslations } from "next-intl";
 import { useSearchParams } from "next/navigation";
 import { useState } from "react";
+import { billingAlert, CANCEL_REASON_MAX, canCancel, canPayCurrentPlan } from "@/domain/billing/recovery";
+import { type SubscriptionDetail } from "@/domain/billing/types";
 import { type Plan } from "@/domain/catalog/types";
 import { AsyncContent } from "@/presentation/access/async-content";
 import { MutationError, useFieldErrors } from "@/presentation/access/mutation-error";
 import { PagedTable } from "@/presentation/access/paged-table";
 import { Alert, Badge, Button, Card, DefinitionList, PageHeader } from "@/presentation/design-system/components";
-import { SelectField, TextField } from "@/presentation/design-system/form";
+import { CheckboxField, SelectField, TextAreaField, TextField } from "@/presentation/design-system/form";
 import { formatDate, humanize, money, statusTone } from "@/presentation/format";
 import { useApiMutation, useApiQuery } from "@/presentation/hooks/use-api";
 import { useContainer } from "@/presentation/hooks/use-container";
 import { usePaged } from "@/presentation/hooks/use-paged";
+import { Link } from "@/presentation/i18n/navigation";
 import { useWorkspace } from "@/presentation/workspace/workspace-context";
 
 type Cycle = "MONTHLY" | "YEARLY";
@@ -25,6 +28,69 @@ function QuoteLines({ quote, locale }: { quote: Record<string, unknown>; locale:
     <DefinitionList
       items={rows.map(([k, v]) => [humanize(k), /^\d+(\.\d+)?$/.test(String(v)) && currency && /total|amount|subtotal|discount|tax|price/i.test(k) ? money({ amount: String(v), currency }, locale) : String(v)] as const)}
     />
+  );
+}
+
+/** Server state of the subscription and what the admin can do about it (failed payment, read-only, reactivation). */
+function BillingAlertBanner({ sub, onPay }: { sub: SubscriptionDetail; onPay: () => void }) {
+  const t = useTranslations("admin.billing");
+  const locale = useLocale();
+  const w = useWorkspace();
+  const a = billingAlert(sub);
+  if (!a) return null;
+  return (
+    <Alert tone={a.tone} role={a.tone === "info" ? "status" : "alert"}>
+      <p style={{ margin: 0 }}>{t(`alert_${a.kind}`, { date: a.until ? formatDate(a.until, locale) : "none" })}</p>
+      {a.action && (
+        <div className="ce-row" style={{ marginTop: 8 }}>
+          {a.action === "contact" ? (
+            <Link className="ce-button ce-button--secondary ce-button--small" href={{ pathname: "/account/support/new", query: { organization: w.orgId } }}>
+              {t("contact")}
+            </Link>
+          ) : (
+            <Button size="small" variant="accent" onClick={onPay}>
+              {a.action === "pay" ? t("payNow") : t("reactivate")}
+            </Button>
+          )}
+        </div>
+      )}
+    </Alert>
+  );
+}
+
+/** Cancellation as the contract offers it: a reason, an explicit confirmation; the server applies the terms. */
+function CancelSubscription({ onDone }: { onDone: (s: SubscriptionDetail) => void }) {
+  const t = useTranslations("admin.billing");
+  const c = useContainer();
+  const w = useWorkspace();
+  const [reason, setReason] = useState("");
+  const [confirmed, setConfirmed] = useState(false);
+  const cancel = useApiMutation(() => c.billing.cancel(w.orgId, reason, confirmed), [["admin", w.orgId, "subscription"], ["workspace"]], (s) => {
+    setReason("");
+    setConfirmed(false);
+    onDone(s);
+  });
+  const f = useFieldErrors(cancel.lastError);
+  return (
+    <form
+      className="ce-stack"
+      noValidate
+      aria-label={t("cancelTitle")}
+      onSubmit={(e) => {
+        e.preventDefault();
+        cancel.mutate(undefined);
+      }}
+    >
+      <p className="ce-muted ce-small">{t("cancelIntro")}</p>
+      <TextAreaField label={t("cancelReason")} hint={t("cancelReasonHint")} rows={3} maxLength={CANCEL_REASON_MAX} value={reason} onChange={(e) => setReason(e.target.value)} error={f.reason ? (reason.trim().length > CANCEL_REASON_MAX ? t("cancelReasonTooLong") : t("cancelReasonRequired")) : undefined} />
+      <CheckboxField label={t("cancelConfirm")} checked={confirmed} onChange={(e) => setConfirmed(e.target.checked)} error={f.confirm ? t("cancelConfirmRequired") : undefined} />
+      <div>
+        <Button type="submit" variant="danger" busy={cancel.isPending}>
+          {t("cancelSubmit")}
+        </Button>
+      </div>
+      <MutationError error={cancel.lastError} inlineFields={["reason", "confirm"]} orgId={w.orgId} canManageBilling />
+    </form>
   );
 }
 
@@ -70,6 +136,14 @@ export function AdminBilling() {
   const target = planList.find((p) => p.code === plan);
   const isDowngrade = !!target && target.tierRank < currentRank;
   const returned = useSearchParams().get("checkout") === "return";
+  const recovering = canPayCurrentPlan(current ?? null);
+  const payCurrent = () => {
+    if (!current) return;
+    setPlan(current.planCode);
+    setCycle(current.billingCycle);
+    setQuote(null);
+    document.getElementById("billing-change")?.scrollIntoView?.({ block: "start" });
+  };
   return (
     <>
       <PageHeader title={t("title")} description={t("intro")} />
@@ -83,6 +157,7 @@ export function AdminBilling() {
           {notice}
         </Alert>
       )}
+      {current && <BillingAlertBanner sub={current} onPay={payCurrent} />}
       <div className="ce-grid ce-grid--wide">
         <Card title={t("current")}>
           <AsyncContent query={sub} orgId={w.orgId} canManageBilling>
@@ -95,6 +170,7 @@ export function AdminBilling() {
                       [t("status"), <Badge key="st" tone={statusTone(s.status)}>{humanize(s.status)}</Badge>],
                       [t("cycle"), s.billingCycle === "YEARLY" ? t("yearly") : t("monthly")],
                       [t("periodEnd"), formatDate(s.currentPeriodEnd, locale)],
+                      ...(s.cancelledAt ? [[t("cancelledOn", { date: formatDate(s.cancelledAt, locale) }), s.cancellationReason || "—"] as const] : []),
                     ]}
                   />
                   {s.scheduledPlanCode && (
@@ -111,7 +187,7 @@ export function AdminBilling() {
             }
           </AsyncContent>
         </Card>
-        <Card title={t("change")}>
+        <Card title={t("change")} id="billing-change">
           <form
             className="ce-stack"
             noValidate
@@ -129,7 +205,10 @@ export function AdminBilling() {
                 setPlan(e.target.value);
                 setQuote(null);
               }}
-              options={[{ value: "", label: t("choosePlan") }, ...planList.filter((p) => p.code !== current?.planCode).map((p) => ({ value: p.code, label: p.name }))]}
+              options={[
+                { value: "", label: t("choosePlan") },
+                ...planList.filter((p) => recovering || p.code !== current?.planCode).map((p) => ({ value: p.code, label: p.code === current?.planCode ? t("currentPlanOption", { plan: p.name }) : p.name })),
+              ]}
               error={fields.plan_code}
             />
             <SelectField
@@ -178,6 +257,11 @@ export function AdminBilling() {
           </form>
         </Card>
       </div>
+      {canCancel(current ?? null) && (
+        <Card title={t("cancelTitle")} style={{ marginTop: 16 }}>
+          <CancelSubscription onDone={(s) => setNotice(t("cancelled", { status: humanize(s.status) }))} />
+        </Card>
+      )}
       <h2 style={{ marginTop: 24 }}>{t("invoices")}</h2>
       <PagedTable
         caption={t("invoiceCaption")}

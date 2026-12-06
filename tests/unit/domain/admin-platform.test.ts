@@ -90,11 +90,12 @@ describe("platform sub-roles (least privilege)", () => {
   it("maps every sub-role to its sections", () => {
     expect(platformSections("platform_owner")).toEqual([...PLATFORM_SECTIONS]);
     expect(platformSections(null)).toEqual(["dashboard"]);
-    expect(platformSections("release_manager")).toEqual(["dashboard", "releases", "health"]);
+    expect(platformSections("release_manager")).toEqual(["dashboard", "releases", "flags", "health"]);
+    expect(platformSections("sales")).toEqual(["dashboard", "crm", "health"]);
     expect(platformSections("support_agent")).toEqual(["dashboard", "organizations", "devices", "health", "support"]);
     expect(platformSections("finance_manager")).toContain("refunds");
     expect(platformSections("finance_manager")).not.toContain("releases");
-    expect(platformSections("analyst")).toEqual(["dashboard", "health"]);
+    expect(platformSections("analyst")).toEqual(["dashboard", "metrics", "health"]);
     expect(platformSections("content_moderator")).toEqual(["dashboard", "health", "support"]);
     expect(canSeeSection("support_agent", "refunds")).toBe(false);
     expect(canSeeSection("finance_manager", "coupons")).toBe(true);

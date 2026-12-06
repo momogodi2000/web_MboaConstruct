@@ -1,6 +1,7 @@
 "use client";
 import { useTranslations } from "next-intl";
 import { useId, useState } from "react";
+import { contextHelp } from "@/domain/support/context-help";
 import { useApiQuery } from "@/presentation/hooks/use-api";
 import { useContainer } from "@/presentation/hooks/use-container";
 import { Link, usePathname } from "@/presentation/i18n/navigation";
@@ -16,6 +17,7 @@ export function SupportWidget() {
   const pathname = usePathname();
   const panel = useId();
   const from = { from: pathname };
+  const help = contextHelp(pathname);
   return (
     <div className="ce-support-widget">
       {open && (
@@ -28,6 +30,11 @@ export function SupportWidget() {
           </div>
           <Availability />
           <ul className="ce-support-widget__links">
+            {help && (
+              <li>
+                <Link href={{ pathname: "/help/articles", query: help.category ? { category: help.category } : { search: help.search ?? "" } }}>{t("contextHelp", { topic: t(`topics.${help.topic}`) })}</Link>
+              </li>
+            )}
             <li>
               <Link href="/help">{t("search")}</Link>
             </li>

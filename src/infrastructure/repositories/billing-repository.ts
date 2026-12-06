@@ -37,24 +37,29 @@ export const toPayment = (p: S["PaymentTransaction"]): PaymentRecord => ({
   completedAt: p.completed_at ?? null,
 });
 
+const toSubscription = (s: S["Subscription"]): SubscriptionDetail => ({
+  id: s.id,
+  planCode: s.plan.code,
+  planName: s.plan.name,
+  status: s.status ?? "ACTIVE",
+  billingCycle: s.billing_cycle ?? "MONTHLY",
+  trialEndsAt: s.trial_ends_at ?? null,
+  currentPeriodStart: s.current_period_start,
+  currentPeriodEnd: strOrNull(s.current_period_end),
+  scheduledPlanCode: strOrNull(s.scheduled_plan_code),
+  scheduledAt: strOrNull(s.scheduled_at),
+  cancelledAt: strOrNull(s.cancelled_at),
+  cancellationReason: str(s.cancellation_reason),
+  gracePeriodEndsAt: strOrNull(s.grace_period_ends_at),
+  readOnlyEndsAt: strOrNull(s.read_only_ends_at),
+});
+
 export class HttpBillingRepository implements BillingRepository {
   constructor(private readonly api: ApiClient) {}
 
   async subscription(orgId: string): Promise<SubscriptionDetail | null> {
     try {
-      const s = await call(this.api.GET("/api/v1/organizations/{org_id}/subscription/", { params: { path: { org_id: orgId } } }));
-      return {
-        id: s.id,
-        planCode: s.plan.code,
-        planName: s.plan.name,
-        status: s.status ?? "ACTIVE",
-        billingCycle: s.billing_cycle ?? "MONTHLY",
-        trialEndsAt: s.trial_ends_at ?? null,
-        currentPeriodStart: s.current_period_start,
-        currentPeriodEnd: strOrNull(s.current_period_end),
-        scheduledPlanCode: strOrNull(s.scheduled_plan_code),
-        scheduledAt: strOrNull(s.scheduled_at),
-      };
+      return toSubscription(await call(this.api.GET("/api/v1/organizations/{org_id}/subscription/", { params: { path: { org_id: orgId } } })));
     } catch (e) {
       if (isDomainError(e) && e.kind === "not_found") return null;
       throw e;
@@ -141,6 +146,10 @@ export class HttpBillingRepository implements BillingRepository {
 
   async cancelDowngrade(orgId: string): Promise<void> {
     await call(this.api.DELETE("/api/v1/organizations/{org_id}/subscription/downgrade/", { params: { path: { org_id: orgId } } }));
+  }
+
+  async cancel(orgId: string, reason: string): Promise<SubscriptionDetail> {
+    return toSubscription(await call(this.api.POST("/api/v1/organizations/{org_id}/subscription/cancel/", { params: { path: { org_id: orgId } }, body: { reason } })));
   }
 
   async verifyPayment(paymentId: string): Promise<PaymentRecord> {

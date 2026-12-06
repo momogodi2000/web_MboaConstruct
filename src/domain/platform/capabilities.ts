@@ -6,13 +6,16 @@ import { type PlatformSubRole } from "./types";
  */
 export type PlatformSection =
   | "dashboard"
+  | "metrics"
   | "organizations"
+  | "crm"
   | "transactions"
   | "refunds"
   | "proformas"
   | "coupons"
   | "paymentSwitches"
   | "releases"
+  | "flags"
   | "features"
   | "overrides"
   | "devices"
@@ -24,13 +27,16 @@ export type PlatformSection =
 
 export const PLATFORM_SECTIONS: readonly PlatformSection[] = [
   "dashboard",
+  "metrics",
   "organizations",
+  "crm",
   "transactions",
   "refunds",
   "proformas",
   "coupons",
   "paymentSwitches",
   "releases",
+  "flags",
   "features",
   "overrides",
   "devices",
@@ -44,15 +50,17 @@ export const PLATFORM_SECTIONS: readonly PlatformSection[] = [
 const BY_ROLE: Record<PlatformSubRole, readonly PlatformSection[] | "*"> = {
   platform_owner: "*",
   // plans.propose, payments.manage, refunds.process, proforma.validate, reconciliation, coupons
-  finance_manager: ["dashboard", "organizations", "transactions", "refunds", "proformas", "coupons", "paymentSwitches", "health"],
+  finance_manager: ["dashboard", "metrics", "organizations", "transactions", "refunds", "proformas", "coupons", "paymentSwitches", "health"],
   // support.tickets, licenses.inspect, devices.revoke
   support_agent: ["dashboard", "organizations", "devices", "health", "support"],
   // pricing / templates / legal content moderation (no dedicated console endpoint yet)
   content_moderator: ["dashboard", "health", "support"],
   // releases.publish, manifests.manage, releases.revoke
-  release_manager: ["dashboard", "releases", "health"],
+  release_manager: ["dashboard", "releases", "flags", "health"],
   // analytics.deidentified.read
-  analyst: ["dashboard", "health"],
+  analyst: ["dashboard", "metrics", "health"],
+  // Wave 5 decision (proposed): CRM for the sales team, marketing consent respected
+  sales: ["dashboard", "crm", "health"],
 };
 
 const KNOWN = new Set(Object.keys(BY_ROLE));

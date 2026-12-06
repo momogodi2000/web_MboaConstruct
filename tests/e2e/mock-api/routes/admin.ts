@@ -327,23 +327,36 @@ export const adminRoutes: Route[] = [
     const o = c.session!.world.orgs.find((x) => x.id === prm(c, "org_id"))!;
     const [name, m, y] = PLAN_PRICES[o.plan] ?? ["?", "0", "0"];
     const scheduled = (c.session!.world.rows[`downgrade:${o.id}`] ?? [])[0];
+    const cancel = (c.session!.world.rows[`cancel:${o.id}`] ?? [])[0];
     return ok({
       id: "sub-1",
       plan: { id: `plan-${o.plan}`, name, code: o.plan, description: "", price_monthly: m, price_yearly: y, currency: "XAF", features: [] },
-      status: o.status,
+      status: cancel ? "CANCELLED" : o.status,
       billing_cycle: "MONTHLY",
       trial_ends_at: null,
       current_period_start: "2026-12-01T00:00:00Z",
       current_period_end: "2026-12-31T23:59:59Z",
-      cancelled_at: null,
-      cancellation_reason: "",
-      grace_period_ends_at: null,
-      read_only_ends_at: null,
+      cancelled_at: cancel ? cancel.at : null,
+      cancellation_reason: cancel ? cancel.reason : "",
+      grace_period_ends_at: o.status === "PAST_DUE" || o.status === "GRACE_PERIOD" ? "2026-12-20T23:59:59Z" : null,
+      read_only_ends_at: o.status === "READ_ONLY" ? "2027-01-31T23:59:59Z" : null,
       scheduled_plan_code: scheduled ? scheduled.plan_code : "",
       scheduled_billing_cycle: scheduled ? scheduled.billing_cycle : "",
       scheduled_at: scheduled ? "2026-12-31T23:59:59Z" : null,
       bonus_days_pending: 0,
     });
+  }),
+  route("POST", "/api/v1/organizations/{org_id}/subscription/cancel/", async (c) => {
+    const denial = adminOf(c, prm(c, "org_id"));
+    if (denial) return denial;
+    const o = c.session!.world.orgs.find((x) => x.id === prm(c, "org_id"))!;
+    const reason = bodyStr(c, "reason");
+    if (reason.length > 500) return fieldErrors({ reason: "Ensure this field has no more than 500 characters." });
+    if (c.session!.world.rows[`cancel:${o.id}`]?.length) return err(409, "ALREADY_CANCELLED", "The subscription is already cancelled.");
+    c.session!.world.rows[`cancel:${o.id}`] = [{ id: "sub-1", at: nowIso(), reason }];
+    audit(c.session!, "subscription.cancelled", o.id, "subscription", "sub-1", {});
+    const handlers = adminRoutes.filter((r) => r.method === "GET" && r.pattern.test(`/api/v1/organizations/${o.id}/subscription/`));
+    return handlers[0]!.handler(c);
   }),
   route("GET", "/api/v1/organizations/{org_id}/invoices/", (c) => adminOf(c, prm(c, "org_id"), true) ?? page(invoices(c.session!.world, prm(c, "org_id")), c.query)),
   route("GET", "/api/v1/organizations/{org_id}/entitlements/", (c) => {

@@ -103,6 +103,7 @@ export function seed(): World {
       person("u-rm", "rm@demo.cm", "Richard", "Mballa", [], { platform_role: "release_manager" }),
       person("u-sup", "sup@demo.cm", "Sandrine", "Pouth", [], { platform_role: "support_agent" }),
       person("u-kb", "kb@demo.cm", "Karine", "Bell", [], { platform_role: "content_moderator" }),
+      person("u-sales", "sales@demo.cm", "Solange", "Atangana", [], { platform_role: "sales" }),
     ],
     projects: [
       { id: PROJECT_A, org: ORG_SAWA, name: "Immeuble R+4 Bonapriso", status: "IN_PROGRESS", code: "BNP-01" },

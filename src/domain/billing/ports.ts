@@ -30,6 +30,8 @@ export interface BillingRepository {
   /** Downgrades take effect at the end of the paid period. */
   scheduleDowngrade(orgId: string, planCode: string, billingCycle: "MONTHLY" | "YEARLY"): Promise<void>;
   cancelDowngrade(orgId: string): Promise<void>;
+  /** The server applies the contract terms; nothing is computed on the client. */
+  cancel(orgId: string, reason: string): Promise<SubscriptionDetail>;
   /** Asks the backend for the authoritative payment status (never trust the redirect). */
   verifyPayment(paymentId: string): Promise<PaymentRecord>;
 }

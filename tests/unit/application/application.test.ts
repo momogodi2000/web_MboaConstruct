@@ -169,6 +169,7 @@ describe("billing use cases", () => {
     verifyPayment: vi.fn(),
     scheduleDowngrade: vi.fn(),
     cancelDowngrade: vi.fn(),
+    cancel: vi.fn(),
   });
   const req = { planCode: "PLAN_ESSENTIEL", billingCycle: "MONTHLY" as const, method: "mobile_money" as const, phone: "+237 699 000 000", countryCode: "CM", returnUrl: "https://x/y" };
 

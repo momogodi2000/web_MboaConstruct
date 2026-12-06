@@ -11,6 +11,7 @@ const CAPS: Record<string, string[] | "*"> = {
   content_moderator: [],
   release_manager: ["releases"],
   analyst: [],
+  sales: [],
 };
 
 /** null when allowed, otherwise the denial reply. */
