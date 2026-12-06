@@ -1,6 +1,7 @@
 import { type Route } from "../kit.ts";
 import { adminRoutes } from "./admin.ts";
 import { coreRoutes } from "./core.ts";
+import { equipmentContractRoutes } from "./equipment-contracts.ts";
 import { importReportRoutes } from "./imports-reports.ts";
 import { insightsRoutes } from "./insights.ts";
 import { operationsRoutes } from "./operations.ts";
@@ -10,4 +11,4 @@ import { supportRoutes } from "./support.ts";
 import { workRoutes } from "./work.ts";
 
 /** Every phase registers its endpoints here. */
-export const allRoutes: Route[] = [...coreRoutes, ...adminRoutes, ...platformRoutes, ...portalRoutes, ...operationsRoutes, ...insightsRoutes, ...supportRoutes, ...workRoutes, ...importReportRoutes];
+export const allRoutes: Route[] = [...coreRoutes, ...adminRoutes, ...platformRoutes, ...portalRoutes, ...operationsRoutes, ...insightsRoutes, ...supportRoutes, ...workRoutes, ...importReportRoutes, ...equipmentContractRoutes];

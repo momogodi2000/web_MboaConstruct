@@ -71,6 +71,14 @@ export const PLANNED_ENDPOINTS = [
   "GET /api/v1/imports/{id}/",
   "POST /api/v1/imports/{id}/confirm/",
   "POST /api/v1/imports/{id}/cancel/",
+  // Sprint 22 — M15 equipment (fuel, work orders) and M16 contracts (lifecycle, claims, obligations)
+  "GET /api/v1/equipment/{id}/fuel-logs/",
+  "GET /api/v1/equipment/{id}/work-orders/",
+  "GET /api/v1/contracts/",
+  "POST /api/v1/contracts/{id}/transition/",
+  "GET /api/v1/contracts/{id}/claims/",
+  "POST /api/v1/contracts/claims/{id}/decision/",
+  "GET /api/v1/contracts/{id}/obligations/",
 ] as const;
 
 export type PlannedEndpoint = (typeof PLANNED_ENDPOINTS)[number];

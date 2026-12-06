@@ -92,6 +92,8 @@ const OPERATIONS_PAGES = [
   { slug: "quality", features: ["M4-13"] },
   { slug: "finance", features: ["M6-10", "M6-12"] },
   { slug: "circuits", features: ["M5-05", "M5-06"] },
+  { slug: "equipment", features: ["M3-14"] },
+  { slug: "contracts", features: ["M3-18"] },
 ] as const;
 
 /** Shared services across modules (Wave 3): inbox, calendar, search. `null` = every member. */
