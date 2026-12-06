@@ -16,7 +16,7 @@ describe("approval inbox", () => {
     expect(row).toHaveTextContent("1 sur 2 — Contrôle financier");
     expect(row).toHaveTextContent(/En retard/);
     const user = userEvent.setup();
-    await user.click(within(row).getByRole("button", { name: "Ouvrir FAC-2026-014" }));
+    await user.click(within(row).getByRole("button", { name: "Examiner FAC-2026-014" }));
     const dialog = await screen.findByRole("dialog", { name: "Demande FAC-2026-014" });
     expect(within(dialog).getByRole("list", { name: "Historique" })).toHaveTextContent("Soumise · Inès Ngono");
     await user.click(within(dialog).getByRole("button", { name: "Refuser" }));
@@ -32,8 +32,8 @@ describe("approval inbox", () => {
     const table = await screen.findByRole("table", { name: "Demandes en attente de votre décision" });
     const own = await within(table).findByRole("row", { name: /BC-0042/ });
     const user = userEvent.setup();
-    expect(within(own).getByRole("button", { name: "Ouvrir BC-0042" })).toHaveTextContent("Détails");
-    await user.click(within(own).getByRole("button", { name: "Ouvrir BC-0042" }));
+    expect(within(own).getByRole("button", { name: "Détails BC-0042" })).toHaveTextContent("Détails");
+    await user.click(within(own).getByRole("button", { name: "Détails BC-0042" }));
     const dialog = await screen.findByRole("dialog");
     expect(within(dialog).getByText(/une autre personne doit la valider/)).toBeInTheDocument();
     expect(within(dialog).queryByRole("button", { name: "Approuver" })).not.toBeInTheDocument();
