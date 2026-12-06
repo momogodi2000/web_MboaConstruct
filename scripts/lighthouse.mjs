@@ -5,6 +5,7 @@ import { spawn, spawnSync } from "node:child_process";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { basename, dirname, resolve } from "node:path";
 import { chromium } from "@playwright/test";
+import { pageFunctions } from "lighthouse/core/lib/page-functions.js";
 import { root } from "./contracts.mjs";
 
 const MOCK_PORT = Number(process.env.LHCI_MOCK_PORT ?? 8766);
@@ -51,6 +52,25 @@ const lhci = (args) =>
     p.on("exit", (code) => ok(code ?? 1));
   });
 
+/**
+ * Lighthouse's 4x CPU slowdown assumes a desktop-class host (BenchmarkIndex >= 1000, the
+ * threshold under which Lighthouse warns that scores are unreliable). On a slower or busy host
+ * the slowdown is scaled down so the emulated device stays the same (docs/throttling.md,
+ * "calibrating the CPU slowdown multiplier"). The index is measured with Lighthouse's own
+ * benchmark, right before each run, in the same browser.
+ */
+const REFERENCE_INDEX = 1000;
+async function cpuMultiplier(executablePath) {
+  const browser = await chromium.launch({ executablePath });
+  try {
+    const page = await browser.newPage();
+    const index = await page.evaluate(`(${pageFunctions.computeBenchmarkIndex.toString()})()`);
+    return { index: Math.round(index), multiplier: Math.round(4 * Math.min(1, index / REFERENCE_INDEX) * 100) / 100 };
+  } finally {
+    await browser.close();
+  }
+}
+
 async function portBusy(port) {
   try {
     await fetch(`http://127.0.0.1:${port}/`);
@@ -94,7 +114,9 @@ try {
     while (ok < runs && attempts < runs + 4) {
       if (attempts > ok) await new Promise((r) => setTimeout(r, 3000));
       attempts += 1;
-      const c = await lhci(["collect", `--settings.chromePath=${chromePath}`, `--url=${url}`, "--numberOfRuns=1", ...(first ? [] : ["--additive"])]);
+      const cpu = await cpuMultiplier(chromePath);
+      console.log(`${new URL(url).pathname}: benchmark index ${cpu.index}, CPU slowdown ${cpu.multiplier}x`);
+      const c = await lhci(["collect", `--settings.chromePath=${chromePath}`, `--settings.throttling.cpuSlowdownMultiplier=${cpu.multiplier}`, `--url=${url}`, "--numberOfRuns=1", ...(first ? [] : ["--additive"])]);
       if (c === 0) {
         ok += 1;
         first = false;
@@ -111,7 +133,7 @@ try {
     for (const f of readdirSync(dir).filter((n) => n.startsWith("lhr-") && n.endsWith(".json"))) {
       const lhr = JSON.parse(readFileSync(resolve(dir, f), "utf8"));
       const s = Object.fromEntries(Object.entries(lhr.categories).map(([k, v]) => [k, Math.round(v.score * 100)]));
-      console.log(`${new URL(lhr.finalDisplayedUrl ?? lhr.finalUrl).pathname.padEnd(26)} perf ${s.performance}  a11y ${s.accessibility}  bp ${s["best-practices"]}  seo ${s.seo}`);
+      console.log(`${new URL(lhr.finalDisplayedUrl ?? lhr.finalUrl).pathname.padEnd(26)} perf ${s.performance}  a11y ${s.accessibility}  bp ${s["best-practices"]}  seo ${s.seo}  (index ${Math.round(lhr.environment.benchmarkIndex)}, CPU ${lhr.configSettings.throttling.cpuSlowdownMultiplier}x)`);
     }
   }
 } catch (e) {

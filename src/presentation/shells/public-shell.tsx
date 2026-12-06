@@ -54,7 +54,9 @@ export async function PublicShell({ children, legal, signedIn = false, measureme
         </div>
       </header>
       <main id="main" tabIndex={-1}>
-        {children}
+        {/* Own Suspense boundary: React hydrates the page body as a separate unit and yields
+            between header, body and footer instead of one long blocking task. */}
+        <Suspense>{children}</Suspense>
       </main>
       <footer className="ce-footer">
         <div className="ce-container ce-stack" style={{ gap: 8 }}>
