@@ -1,9 +1,9 @@
 // Lighthouse CI on the public pages of the production build (run `npm run build` first).
 // Starts the mock API and `next start` on their own ports, runs lhci collect + assert + upload
 // (reports/lighthouse), prints the scores, then stops both servers. Chrome is Playwright's.
-import { spawn } from "node:child_process";
+import { spawn, spawnSync } from "node:child_process";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
-import { resolve } from "node:path";
+import { basename, dirname, resolve } from "node:path";
 import { chromium } from "@playwright/test";
 import { root } from "./contracts.mjs";
 
@@ -24,7 +24,8 @@ const start = (cmd, args, env, shell = false) => {
 const stop = () => {
   for (const c of children) {
     if (c.exitCode !== null) continue;
-    if (process.platform === "win32") spawn("taskkill", ["/pid", String(c.pid), "/T", "/F"], { stdio: "ignore" });
+    // Synchronous: process.exit() follows, and an async spawn would never run (orphan servers).
+    if (process.platform === "win32") spawnSync("taskkill", ["/pid", String(c.pid), "/T", "/F"], { stdio: "ignore" });
     else c.kill("SIGTERM");
   }
 };
@@ -74,7 +75,11 @@ try {
   await waitFor(`http://localhost:${PORT}/fr`);
   // Warm the server (first render compiles nothing in production, but primes the data cache).
   for (const p of ["/fr", "/en", "/fr/pricing", "/fr/solutions"]) await fetch(`http://localhost:${PORT}${p}`);
-  const chromePath = chromium.executablePath();
+  // Prefer Playwright's headless shell: the full browser in --headless=new intermittently loses
+  // the navigation trace (NO_NAVSTART) on a loaded Windows machine.
+  const full = chromium.executablePath();
+  const shellPath = resolve(dirname(dirname(dirname(full))), basename(dirname(dirname(full))).replace("chromium-", "chromium_headless_shell-"), process.platform === "win32" ? "chrome-headless-shell-win64/chrome-headless-shell.exe" : "chrome-headless-shell-linux64/chrome-headless-shell");
+  const chromePath = existsSync(shellPath) ? shellPath : full;
   // One page at a time, so a failed trace (NO_NAVSTART on a busy machine) is retried for that
   // page only instead of stopping the whole collection.
   const { ci } = (await import("../lighthouserc.cjs")).default;
@@ -82,7 +87,8 @@ try {
   for (const [i, url] of ci.collect.url.entries()) {
     let attempt = 0;
     let c = 1;
-    while (c !== 0 && attempt < 3) {
+    while (c !== 0 && attempt < 5) {
+      if (attempt > 0) await new Promise((r) => setTimeout(r, 3000));
       attempt += 1;
       c = await lhci(["collect", `--settings.chromePath=${chromePath}`, `--url=${url}`, ...(i > 0 || attempt > 1 ? ["--additive"] : [])]);
     }
