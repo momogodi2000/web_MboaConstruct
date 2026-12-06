@@ -105,14 +105,15 @@ try {
   const { ci } = (await import("../lighthouserc.cjs")).default;
   code = 0;
   // Each page is measured `numberOfRuns` times (one run per lhci call) and asserted on the
-  // median run; a run whose trace is lost is retried, up to 4 extra attempts per page.
+  // median run; a run whose trace is lost (NO_NAVSTART, frequent when the host is saturated by
+  // other gates) is retried after a growing pause, up to 2 extra attempts per wanted run.
   const runs = ci.collect.numberOfRuns;
   let first = true;
   for (const url of ci.collect.url) {
     let ok = 0;
     let attempts = 0;
-    while (ok < runs && attempts < runs + 4) {
-      if (attempts > ok) await new Promise((r) => setTimeout(r, 3000));
+    while (ok < runs && attempts < runs * 3) {
+      if (attempts > ok) await new Promise((r) => setTimeout(r, 3000 * (attempts - ok)));
       attempts += 1;
       const cpu = await cpuMultiplier(chromePath);
       console.log(`${new URL(url).pathname}: benchmark index ${cpu.index}, CPU slowdown ${cpu.multiplier}x`);
