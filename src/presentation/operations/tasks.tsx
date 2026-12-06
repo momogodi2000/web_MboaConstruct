@@ -20,6 +20,9 @@ const PRIORITIES: readonly TaskPriority[] = ["low", "medium", "high", "critical"
 const UPDATERS = new Set(["CP", "ING", "TEC"]);
 
 /** Project tasks: consultation (M3-03), status updates by the field team, creation by the project manager. */
+/** Rows per page; 100 is the API maximum (a 500-task schedule is five pages). */
+const PAGE_SIZES = [25, 50, 100] as const;
+
 export function OperationsTasks() {
   const t = useTranslations("operations.tasks");
   const locale = useLocale();
@@ -29,9 +32,10 @@ export function OperationsTasks() {
   const [status, setStatus] = useState("");
   const [q, setQ] = useState("");
   const [search, setSearch] = useState("");
+  const [pageSize, setPageSize] = useState(25);
   const [notice, setNotice] = useState<string | null>(null);
-  const key = ["ops", w.orgId, "tasks", projectId, status, search];
-  const paged = usePaged(key, (p) => c.operations.tasks(projectId, p, status, search));
+  const key = ["ops", w.orgId, "tasks", projectId, status, search, pageSize];
+  const paged = usePaged(key, (p) => c.operations.tasks(projectId, p, status, search, pageSize));
   const canUpdate = !!w.role && UPDATERS.has(w.role);
   const move = useApiMutation(
     async (v: { task: ProjectTask; to: TaskStatus }) => {
@@ -56,6 +60,16 @@ export function OperationsTasks() {
           }}
           options={[{ value: "", label: t("all") }, ...STATUSES.map((s) => ({ value: s, label: t(`status_${s}`) }))]}
           style={{ maxWidth: 220 }}
+        />
+        <SelectField
+          label={t("pageSize")}
+          value={String(pageSize)}
+          onChange={(e) => {
+            paged.setPage(1);
+            setPageSize(Number(e.target.value));
+          }}
+          options={PAGE_SIZES.map((n) => ({ value: String(n), label: String(n) }))}
+          style={{ maxWidth: 140 }}
         />
         <form
           role="search"

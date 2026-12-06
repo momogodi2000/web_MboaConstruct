@@ -192,7 +192,7 @@ export class HttpInsightsRepository implements InsightsRepository {
 
   /** Certifications and leave carry only a worker id (gap): names come from the worker register (M12-01). */
   async workers(orgId: string) {
-    const raw = await call(this.api.GET("/api/v1/workforce/{organization_id}/workers/", { params: { path: { organization_id: orgId }, query: { page: 1, page_size: 200 } } }));
+    const raw = await call(this.api.GET("/api/v1/workforce/{organization_id}/workers/", { params: { path: { organization_id: orgId }, query: { page: 1, page_size: 100 } } }));
     return new Map(toPage(raw, (w) => [w.id, `${w.first_name} ${w.last_name}`.trim()] as const).items);
   }
 

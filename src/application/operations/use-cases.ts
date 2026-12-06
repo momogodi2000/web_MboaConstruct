@@ -13,6 +13,7 @@ import {
   type TaskStatus,
 } from "@/domain/operations/types";
 import { invalid } from "@/domain/shared/errors";
+import { MAX_PAGE_SIZE } from "@/domain/shared/page";
 
 const PAGE = 25;
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
@@ -22,7 +23,7 @@ export function operationsUseCases(repo: OperationsRepository, today: () => stri
   return {
     members: (projectId: string) => repo.members(projectId),
     tasks: (projectId: string, page: number, status = "", search = "", pageSize = PAGE) =>
-      repo.tasks(projectId, { page, pageSize, status: status || undefined, search: search.trim() || undefined }),
+      repo.tasks(projectId, { page, pageSize: Math.min(Math.max(1, pageSize), MAX_PAGE_SIZE), status: status || undefined, search: search.trim() || undefined }),
     async createTask(projectId: string, draft: TaskDraft) {
       const d = { ...draft, name: draft.name.trim() };
       const errors = validateTask(d);

@@ -100,9 +100,17 @@ npm run gate
 
 runs: theme and API checks → `lint` (ESLint incl. boundaries, dependency-cruiser, i18n key
 parity) → `typecheck` → `test:coverage` (Vitest + Testing Library; thresholds 70 % lines
-overall, 90 % on domain and application) → `build` → `e2e` (Playwright on the production
+overall, 90 % on domain and application) → `build` → `perf:bundle` (client JS budget) → `e2e` (Playwright on the production
 build against the mock API, with `@axe-core/playwright`: zero serious/critical WCAG 2.1 AA
 violations). The same gate runs in `.github/workflows/web-ci.yml`.
+
+### Performance (Sprint 13)
+
+`npm run perf:bundle` measures every client chunk of the production build (raw and gzip) and
+fails above 900 KB gzip in total or 250 KB for one chunk. `tests/e2e/sprint-13/performance.spec.ts`
+measures TTFB, DOMContentLoaded, load, LCP and JavaScript transferred per route on `next start`,
+checks that three.js loads only on the BIM page, and pages through the 500-task schedule
+(100 rows per page, the API maximum). Results go to `test-results/perf/*.json`.
 
 ### E2E mock API
 

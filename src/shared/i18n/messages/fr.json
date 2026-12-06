@@ -1389,7 +1389,8 @@
       "moved": "« {name} » passe à « {status} ».",
       "new": "Nouvelle tâche",
       "create": "Créer la tâche",
-      "created": "Tâche « {name} » créée."
+      "created": "Tâche « {name} » créée.",
+      "pageSize": "Lignes par page"
     },
     "site": {
       "title": "Journal de chantier",

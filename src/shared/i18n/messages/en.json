@@ -1389,7 +1389,8 @@
       "moved": "\"{name}\" moved to \"{status}\".",
       "new": "New task",
       "create": "Create task",
-      "created": "Task \"{name}\" created."
+      "created": "Task \"{name}\" created.",
+      "pageSize": "Rows per page"
     },
     "site": {
       "title": "Site diary",

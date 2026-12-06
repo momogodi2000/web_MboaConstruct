@@ -24,8 +24,10 @@ describe("operations: tasks", () => {
     expect((await o.tasks(PA, 1, "review")).items.map((t) => t.name)).toEqual(["Contrôle armatures R+2"]);
     expect((await o.tasks(PA, 1, "", " coulage ")).count).toBe(1);
     const big = await o.tasks(PB, 1, "", "", 500);
-    expect(big).toMatchObject({ count: 500, hasNext: false });
-    expect(big.items).toHaveLength(500);
+    expect(big).toMatchObject({ count: 500, hasNext: true });
+    expect(big.items).toHaveLength(100); // the API caps page_size at 100
+    expect((await o.tasks(PB, 5, "", "", 100)).hasNext).toBe(false);
+    expect((await o.tasks(PB, 1, "", "", 0)).items).toHaveLength(1);
   });
 
   it("creates a task and moves a status (body {status}, contract gap)", async () => {

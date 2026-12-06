@@ -68,6 +68,29 @@ describe("insights: AI, BIM", () => {
   });
 });
 
+describe("insights: BIM viewer paging", () => {
+  it("loads up to 500 elements in pages of 100 (the API maximum)", async () => {
+    const asked: number[] = [];
+    const fake = (count: number) =>
+      insightsUseCases({
+        bimElements: async (_: string, q: { page?: number; pageSize?: number }) => {
+          asked.push(q.pageSize ?? 0);
+          const start = ((q.page ?? 1) - 1) * 100;
+          const items = Array.from({ length: Math.max(0, Math.min(100, count - start)) }, (_, k) => ({ id: String(start + k) }));
+          return { items, count, hasNext: start + 100 < count, hasPrevious: start > 0 };
+        },
+      } as never);
+    const big = await fake(730).viewerElements("f");
+    expect(big.items).toHaveLength(500);
+    expect(big.hasNext).toBe(true);
+    expect(asked.every((s) => s === 100)).toBe(true);
+    const small = await fake(230).viewerElements("f");
+    expect(small.items.map((e) => e.id).slice(-1)).toEqual(["229"]);
+    expect(small.hasNext).toBe(false);
+    expect((await fake(0).viewerElements("f")).items).toEqual([]);
+  });
+});
+
 describe("insights: workforce", () => {
   it("names workers, filters certifications by validity", async () => {
     const { i, f } = ins("cp@demo.cm");

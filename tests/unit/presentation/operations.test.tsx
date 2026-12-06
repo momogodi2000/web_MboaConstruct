@@ -28,6 +28,13 @@ describe("operations: navigation", () => {
 });
 
 describe("operations: tasks", () => {
+  it("a 500-task schedule shows 100 rows per page at most (API maximum)", async () => {
+    renderInWorkspace(<OperationsTasks />, setup({ email: "cp@demo.cm", search: `project=${PB}` }));
+    expect(await screen.findByRole("navigation", { name: "Page" })).toBeInTheDocument();
+    await userEvent.selectOptions(screen.getByLabelText("Lignes par page"), "100");
+    await waitFor(() => expect(within(screen.getByRole("table", { name: "Tâches" })).getAllByRole("row")).toHaveLength(101));
+  });
+
   it("technician moves a task forward; filters and search narrow the list", async () => {
     const h = setup({ email: "tec@demo.cm" });
     renderInWorkspace(<OperationsTasks />, h);

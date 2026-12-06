@@ -1,10 +1,11 @@
 import { type InsightsRepository } from "@/domain/insights/ports";
 import { canDecideLeave, isItemStatus, validateRejection } from "@/domain/insights/rules";
-import { type LeaveRequest } from "@/domain/insights/types";
+import { type BimElement, type LeaveRequest } from "@/domain/insights/types";
 import { invalid } from "@/domain/shared/errors";
+import { MAX_PAGE_SIZE, type Page } from "@/domain/shared/page";
 
 const PAGE = 25;
-/** The light viewer loads at most this many elements (one request); the table pages normally. */
+/** The light viewer loads at most this many elements (pages of 100, the API maximum); the table pages normally. */
 export const VIEWER_ELEMENT_LIMIT = 500;
 
 /** Executive reporting, AI insights, light BIM, HR and compliance (read-mostly web views). */
@@ -17,7 +18,12 @@ export function insightsUseCases(repo: InsightsRepository) {
     delayRisks: (projectId: string, page: number) => repo.delayRisks(projectId, { page, pageSize: PAGE }),
     bimFiles: () => repo.bimFiles({ page: 1, pageSize: 100 }),
     bimElements: (fileId: string, page: number) => repo.bimElements(fileId, { page, pageSize: PAGE }),
-    viewerElements: (fileId: string) => repo.bimElements(fileId, { page: 1, pageSize: VIEWER_ELEMENT_LIMIT }),
+    async viewerElements(fileId: string): Promise<Page<BimElement>> {
+      const first = await repo.bimElements(fileId, { page: 1, pageSize: MAX_PAGE_SIZE });
+      const pages = Math.min(Math.ceil(first.count / MAX_PAGE_SIZE), VIEWER_ELEMENT_LIMIT / MAX_PAGE_SIZE);
+      const rest = await Promise.all(Array.from({ length: Math.max(0, pages - 1) }, (_, i) => repo.bimElements(fileId, { page: i + 2, pageSize: MAX_PAGE_SIZE })));
+      return { ...first, items: [first, ...rest].flatMap((p) => p.items), hasNext: first.count > pages * MAX_PAGE_SIZE };
+    },
     workers: (orgId: string) => repo.workers(orgId),
     certifications: (orgId: string, page: number, validity: "" | "valid" | "invalid" = "") =>
       repo.certifications(orgId, { page, pageSize: PAGE, valid: validity === "" ? undefined : validity === "valid" }),
