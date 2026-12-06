@@ -5,7 +5,10 @@ import { type ApiClient, call, callLoose } from "../api/client";
 import { num, strOrNull, toPage } from "./mappers";
 
 export class HttpNotificationRepository implements NotificationRepository {
-  constructor(private readonly api: ApiClient) {}
+  constructor(
+    private readonly api: ApiClient,
+    private readonly fallbackVapidKey: string | null = null,
+  ) {}
 
   async list(query: PageQuery & { unreadOnly?: boolean }): Promise<Page<AppNotification>> {
     const raw = await call(
@@ -42,11 +45,12 @@ export class HttpNotificationRepository implements NotificationRepository {
 
   /**
    * GET /notifications/web-push/ is untyped in the contract (gap G-04); the backend answers
-   * {enabled, public_key, subscribed}. public_key is null until the VAPID keys are configured.
+   * {enabled, public_key, subscribed}. The server key wins; NEXT_PUBLIC_VAPID_PUBLIC_KEY is only a
+   * fallback when the server enables push without publishing its key. Disabled means no push.
    */
   async webPushPublicKey(): Promise<string | null> {
     const raw = await callLoose(this.api.GET("/api/v1/notifications/web-push/"));
-    return raw.enabled === true ? strOrNull(raw.public_key) : null;
+    return raw.enabled === true ? (strOrNull(raw.public_key) ?? this.fallbackVapidKey) : null;
   }
 
   async subscribePush(s: PushSubscriptionData): Promise<void> {
