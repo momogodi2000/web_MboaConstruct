@@ -84,15 +84,23 @@ try {
   // page only instead of stopping the whole collection.
   const { ci } = (await import("../lighthouserc.cjs")).default;
   code = 0;
-  for (const [i, url] of ci.collect.url.entries()) {
-    let attempt = 0;
-    let c = 1;
-    while (c !== 0 && attempt < 5) {
-      if (attempt > 0) await new Promise((r) => setTimeout(r, 3000));
-      attempt += 1;
-      c = await lhci(["collect", `--settings.chromePath=${chromePath}`, `--url=${url}`, ...(i > 0 || attempt > 1 ? ["--additive"] : [])]);
+  // Each page is measured `numberOfRuns` times (one run per lhci call) and asserted on the
+  // median run; a run whose trace is lost is retried, up to 4 extra attempts per page.
+  const runs = ci.collect.numberOfRuns;
+  let first = true;
+  for (const url of ci.collect.url) {
+    let ok = 0;
+    let attempts = 0;
+    while (ok < runs && attempts < runs + 4) {
+      if (attempts > ok) await new Promise((r) => setTimeout(r, 3000));
+      attempts += 1;
+      const c = await lhci(["collect", `--settings.chromePath=${chromePath}`, `--url=${url}`, "--numberOfRuns=1", ...(first ? [] : ["--additive"])]);
+      if (c === 0) {
+        ok += 1;
+        first = false;
+      }
     }
-    if (c !== 0) code = c;
+    if (ok < runs) code = 1;
   }
   if (code === 0) {
     await lhci(["upload"]);

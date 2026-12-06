@@ -1,5 +1,5 @@
 import { useLocale, useTranslations } from "next-intl";
-import { type BillingCycle, type CurrencyZone, planPriceFor } from "@/domain/catalog/pricing";
+import { type BillingCycle, type CurrencyZone, planPriceFor, PRICING_COUNTRIES } from "@/domain/catalog/pricing";
 import { type Plan } from "@/domain/catalog/types";
 import { formatMoney } from "@/domain/shared/money";
 import { Badge } from "@/presentation/design-system/components";
@@ -8,6 +8,16 @@ import { PricingControls } from "./pricing-controls";
 
 const ZONES: readonly CurrencyZone[] = ["XAF", "XOF"];
 const CYCLES: readonly BillingCycle[] = ["MONTHLY", "YEARLY"];
+
+function countryNames(locale: string) {
+  let names: Intl.DisplayNames | null = null;
+  try {
+    names = new Intl.DisplayNames([locale], { type: "region" });
+  } catch {
+    names = null;
+  }
+  return PRICING_COUNTRIES.map((c) => ({ ...c, label: names?.of(c.code) ?? c.code }));
+}
 
 /**
  * Prices come from the plans endpoint only; nothing is typed in the client. The cards are
@@ -19,7 +29,7 @@ export function PricingTable({ plans }: { plans: readonly Plan[] }) {
   const locale = useLocale();
   const limit = (v: number | null) => (v === null || v < 0 ? t("unlimited") : String(v));
   return (
-    <PricingControls>
+    <PricingControls countries={countryNames(locale)}>
       <ul className="ce-grid" style={{ listStyle: "none", padding: 0 }} aria-label={t("title")}>
         {plans.map((p) => {
           const quoted = planPriceFor(p, "XAF", "MONTHLY").kind === "quoted";
