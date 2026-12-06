@@ -16,6 +16,7 @@ export function PlatformShell({ children }: { children: ReactNode }) {
   return (
     <AppFrame
       areaLabel={t("label")}
+      supportWidget={false}
       sections={[{ title: t("title"), items }, { items: [{ href: "/account", label: t("account") }] }]}
       topLeft={<span className="ce-badge ce-badge--info">{p.subRole ? t(`roles.${p.subRole}`) : t("roles.none")}</span>}
       topRight={<UserMenu name={p.name} email={p.email} showAdmin={false} showSuperAdmin={false} />}

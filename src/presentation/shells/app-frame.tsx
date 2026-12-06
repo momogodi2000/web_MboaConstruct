@@ -3,6 +3,7 @@ import { useTranslations } from "next-intl";
 import { type ReactNode, Suspense, useState } from "react";
 import { MenuIcon } from "@/presentation/design-system/icons";
 import { Link, usePathname } from "@/presentation/i18n/navigation";
+import { SupportWidget } from "@/presentation/support/support-widget";
 import { LanguageSwitcher } from "./language-switcher";
 
 export interface NavItem {
@@ -25,9 +26,12 @@ export function AppFrame({
   topLeft,
   topRight,
   banner,
+  supportWidget = true,
   children,
 }: {
   areaLabel: string;
+  /** Customer help widget; off in the Super Admin console (staff are the support). */
+  supportWidget?: boolean;
   sections: readonly NavSection[];
   topLeft?: ReactNode;
   topRight?: ReactNode;
@@ -99,6 +103,7 @@ export function AppFrame({
           </footer>
         </div>
       </div>
+      {supportWidget && <SupportWidget />}
     </>
   );
 }

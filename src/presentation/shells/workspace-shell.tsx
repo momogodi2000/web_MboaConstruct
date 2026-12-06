@@ -129,6 +129,7 @@ export function WorkspaceShell({ children }: { children: ReactNode }) {
     ...(operations.length ? [{ title: to("title"), items: operations }] : []),
     ...(insights.length ? [{ title: ti("title"), items: insights }] : []),
     ...(portal.length ? [{ title: tp("title"), items: portal }] : []),
+    { items: [{ href: "/account/support", label: t("support") }] },
   ];
   const user = w.ctx.user;
   return (
