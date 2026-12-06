@@ -6,7 +6,7 @@ test.describe("Sprint 23 — client defect portal", () => {
   test("the client reports a defect on works under warranty", async ({ page }) => {
     await signIn(page, "cli@demo.cm");
     await page.goto(`/fr/workspace/${ORG_SAWA}`);
-    await page.getByRole("navigation").getByRole("link", { name: "Réception et garantie" }).click();
+    await page.getByRole("navigation", { name: "Navigation de l'espace de travail" }).getByRole("link", { name: "Réception et garantie" }).click();
     await expect(page.getByRole("heading", { level: 1, name: "Réception et garantie" })).toBeVisible();
     await expectAccessible(page, "defect portal");
     const form = page.getByRole("form", { name: "Signaler un désordre" });
@@ -33,7 +33,7 @@ test.describe("Sprint 23 — M11-02 supplier space", () => {
   test("a supplier updates the catalogue and answers a request for quotation", async ({ page }) => {
     await signIn(page, "fou@demo.cm");
     await page.goto(`/fr/workspace/${ORG_SAWA}`);
-    await page.getByRole("navigation").getByRole("link", { name: "Espace fournisseur" }).click();
+    await page.getByRole("navigation", { name: "Navigation de l'espace de travail" }).getByRole("link", { name: "Espace fournisseur" }).click();
     await expect(page.getByRole("heading", { level: 1, name: "Espace fournisseur" })).toBeVisible();
     await expectAccessible(page, "supplier space");
     await page.getByRole("button", { name: "Rendre indisponible Acier HA12 (barre 12 m)" }).click();
@@ -51,6 +51,6 @@ test.describe("Sprint 23 — M11-02 supplier space", () => {
   test("other roles do not see the supplier space", async ({ page }) => {
     await signIn(page, "cp@demo.cm");
     await page.goto(`/fr/workspace/${ORG_SAWA}`);
-    await expect(page.getByRole("navigation").getByRole("link", { name: "Espace fournisseur" })).toHaveCount(0);
+    await expect(page.getByRole("navigation", { name: "Navigation de l'espace de travail" }).getByRole("link", { name: "Espace fournisseur" })).toHaveCount(0);
   });
 });

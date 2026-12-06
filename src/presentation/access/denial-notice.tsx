@@ -6,6 +6,7 @@ import { showsUpgrade } from "@/domain/shared/denial";
 import { Link } from "@/presentation/i18n/navigation";
 import { ClockIcon, DesktopIcon, GaugeIcon, LockIcon, PauseIcon } from "@/presentation/design-system/icons";
 import { publicConfig } from "@/di/config";
+import { OpenInDesktop } from "@/presentation/workspace/open-in-desktop";
 
 const ICONS: Record<DenialReason, typeof LockIcon> = {
   permission: LockIcon,
@@ -39,7 +40,6 @@ export function DenialNotice({
   const t = useTranslations("denial");
   const Icon = ICONS[reason];
   const download = desktopDownloadUrl || publicConfig.desktopDownloadUrl;
-  const scheme = publicConfig.desktopUrlScheme;
   const headingId = `denial-${reason}-${useId().replace(/:/g, "")}`;
   return (
     <section className="ce-card" aria-labelledby={headingId} data-denial={reason} style={{ maxWidth: 720 }}>
@@ -68,11 +68,7 @@ export function DenialNotice({
                     {t("desktop_exclusive.download")}
                   </Link>
                 )}
-                {scheme && featureId && (
-                  <a className="ce-button ce-button--secondary" href={`${scheme}://open?feature=${encodeURIComponent(featureId)}${orgId ? `&organization=${encodeURIComponent(orgId)}` : ""}`}>
-                    {t("desktop_exclusive.open")}
-                  </a>
-                )}
+                {featureId && <OpenInDesktop target={{ kind: "feature", featureId, organizationId: orgId }} label={t("desktop_exclusive.open")} />}
               </div>
             </>
           )}

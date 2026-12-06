@@ -6,7 +6,7 @@ test.describe("Sprint 22 — M15 equipment", () => {
   test("the register is read-only on the web, with utilisation, fuel and work orders", async ({ page }) => {
     await signIn(page, "ing@demo.cm");
     await page.goto(`/fr/workspace/${ORG_SAWA}`);
-    await page.getByRole("navigation").getByRole("link", { name: "Matériel" }).click();
+    await page.getByRole("navigation", { name: "Navigation de l'espace de travail" }).getByRole("link", { name: "Matériel" }).click();
     await expect(page.getByRole("heading", { level: 1, name: "Matériel et engins" })).toBeVisible();
     await expect(page.getByText(/se saisissent dans l'application de bureau/)).toBeVisible();
     await expectAccessible(page, "equipment register");
@@ -19,7 +19,7 @@ test.describe("Sprint 22 — M15 equipment", () => {
   test("roles without equipment access do not see it", async ({ page }) => {
     await signIn(page, "fin@demo.cm");
     await page.goto(`/fr/workspace/${ORG_SAWA}`);
-    await expect(page.getByRole("navigation").getByRole("link", { name: "Matériel" })).toHaveCount(0);
+    await expect(page.getByRole("navigation", { name: "Navigation de l'espace de travail" }).getByRole("link", { name: "Matériel" })).toHaveCount(0);
   });
 });
 

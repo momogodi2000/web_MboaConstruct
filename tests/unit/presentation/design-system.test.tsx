@@ -74,6 +74,19 @@ describe("design system", () => {
     expect(onPage.mock.calls).toEqual([[3], [1]]);
   });
 
+  it("a table that may scroll sideways is a labelled region reachable with the keyboard", () => {
+    render(
+      <>
+        <DataTable caption="Par offre" scrollLabel="Par offre" rows={[]} rowKey={() => "x"} columns={[{ key: "n", header: "Nom", cell: () => "" }]} />
+        <DataTable caption="Simple" rows={[]} rowKey={() => "x"} columns={[{ key: "n", header: "Nom", cell: () => "" }]} />
+      </>,
+    );
+    const region = screen.getByRole("region", { name: "Par offre" });
+    expect(region).toHaveAttribute("tabindex", "0");
+    expect(region).toContainElement(screen.getByRole("table", { name: "Par offre" }));
+    expect(screen.queryByRole("region", { name: "Simple" })).toBeNull();
+  });
+
   it("tabs follow the ARIA pattern with arrow keys", async () => {
     render(<Tabs label="Onglets" tabs={[{ id: "a", label: "A", content: "Contenu A" }, { id: "b", label: "B", content: "Contenu B" }, { id: "c", label: "C", content: "Contenu C" }]} />);
     expect(screen.getByRole("tabpanel")).toHaveTextContent("Contenu A");

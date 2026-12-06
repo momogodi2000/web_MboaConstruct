@@ -8,7 +8,7 @@ test.describe("Sprint 21 — imports", () => {
   test("the import centre says it runs in the desktop application", async ({ page }) => {
     await signIn(page, "ing@demo.cm");
     await page.goto(base);
-    await page.getByRole("navigation").getByRole("link", { name: "Imports" }).click();
+    await page.getByRole("navigation", { name: "Navigation de l'espace de travail" }).getByRole("link", { name: "Imports" }).click();
     await expect(page).toHaveURL(/\/imports$/);
     await expect(page.getByRole("heading", { name: "Disponible dans l'application de bureau" })).toBeVisible();
     await expectAccessible(page, "imports desktop required");

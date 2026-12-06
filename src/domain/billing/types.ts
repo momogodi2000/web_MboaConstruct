@@ -23,6 +23,12 @@ export interface SubscriptionDetail {
   /** Downgrade scheduled for the end of the period (empty when none). */
   readonly scheduledPlanCode: string | null;
   readonly scheduledAt: string | null;
+  readonly cancelledAt: string | null;
+  readonly cancellationReason: string;
+  /** End of the grace period after a failed payment, as the server set it. */
+  readonly gracePeriodEndsAt: string | null;
+  /** End of the read-only period, as the server set it. */
+  readonly readOnlyEndsAt: string | null;
 }
 
 export interface SubscriptionInvoice {

@@ -1,5 +1,6 @@
 import { type BillingRepository, type CheckoutRequest } from "@/domain/billing/ports";
-import { DomainError } from "@/domain/shared/errors";
+import { validateCancellation } from "@/domain/billing/recovery";
+import { DomainError, invalid } from "@/domain/shared/errors";
 
 export function billingUseCases(repo: BillingRepository) {
   return {
@@ -28,6 +29,12 @@ export function billingUseCases(repo: BillingRepository) {
     verifyPayment: (paymentId: string) => repo.verifyPayment(paymentId),
     scheduleDowngrade: (orgId: string, planCode: string, cycle: "MONTHLY" | "YEARLY") => repo.scheduleDowngrade(orgId, planCode, cycle),
     cancelDowngrade: (orgId: string) => repo.cancelDowngrade(orgId),
+    /** Cancellation with a reason and an explicit confirmation; the server's resulting state is returned. */
+    async cancel(orgId: string, reason: string, confirmed: boolean) {
+      const errors = validateCancellation(reason, confirmed);
+      if (errors.length) invalid(errors);
+      return repo.cancel(orgId, reason.trim());
+    },
   };
 }
 

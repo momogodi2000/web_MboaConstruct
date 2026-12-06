@@ -3,6 +3,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { type ReactNode } from "react";
 import { dashboardKind } from "@/domain/workspace/dashboards";
 import { moduleNavigation } from "@/domain/workspace/modules";
+import { shortcutHref, visibleShortcuts } from "@/domain/workspace/role-shortcuts";
 import { Badge, Card, KpiCard, PageHeader } from "@/presentation/design-system/components";
 import { formatDate, humanize, statusTone } from "@/presentation/format";
 import { Link } from "@/presentation/i18n/navigation";
@@ -24,6 +25,7 @@ export function RoleDashboard({ slots }: { slots?: Partial<Record<string, ReactN
   const open = modules.filter((m) => m.state === "open");
   const locked = modules.filter((m) => m.state === "locked");
   const sub = w.ctx.subscription;
+  const shortcuts = visibleShortcuts(kind, (f) => w.can(f), w.isAdmin);
   return (
     <>
       <PageHeader title={t(`kinds.${kind}.title`)} description={t(`kinds.${kind}.focus`)} />
@@ -44,6 +46,20 @@ export function RoleDashboard({ slots }: { slots?: Partial<Record<string, ReactN
           />
         )}
       </div>
+      {shortcuts.length > 0 && (
+        <nav aria-label={t("shortcuts.title")} className="ce-card" style={{ marginBottom: 24 }}>
+          <h2>{t("shortcuts.title")}</h2>
+          <ul className="ce-row" style={{ listStyle: "none", padding: 0, margin: 0, gap: 8, flexWrap: "wrap" }}>
+            {shortcuts.map((s) => (
+              <li key={s.key}>
+                <Link className="ce-button ce-button--secondary ce-button--small" href={shortcutHref(s, w.orgId)}>
+                  {t(`shortcuts.${s.key}`)}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )}
       {slots?.[kind]}
       <div className="ce-grid ce-grid--wide">
         <Card title={t("myModules")}>

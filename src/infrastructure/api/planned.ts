@@ -84,6 +84,13 @@ export const PLANNED_ENDPOINTS = [
   "GET /api/v1/handover/defects/",
   "POST /api/v1/handover/defects/",
   "POST /api/v1/handover/defects/{id}/transition/",
+  // Sprint 24 — Super Admin SaaS operations: CRM (SALES sub-role), financial metrics, feature flags
+  "GET /api/v1/platform/crm/leads/",
+  "POST /api/v1/platform/crm/leads/",
+  "POST /api/v1/platform/crm/leads/{id}/stage/",
+  "GET /api/v1/platform/metrics/financial/",
+  "GET /api/v1/platform/feature-flags/",
+  "PATCH /api/v1/platform/feature-flags/{id}/",
 ] as const;
 
 export type PlannedEndpoint = (typeof PLANNED_ENDPOINTS)[number];

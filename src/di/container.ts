@@ -18,6 +18,7 @@ import { workspaceUseCases } from "@/application/workspace/use-cases";
 import { contractUseCases } from "@/application/contracts/use-cases";
 import { equipmentUseCases } from "@/application/equipment/use-cases";
 import { handoverUseCases } from "@/application/handover/use-cases";
+import { saasUseCases } from "@/application/saas/use-cases";
 import { supplierPortalUseCases } from "@/application/supplier-portal/use-cases";
 import { publicConfig } from "./config";
 import { type ApiClient } from "@/infrastructure/api/client";
@@ -36,6 +37,7 @@ import { HttpApprovalRepository, HttpCalendarRepository, HttpSearchRepository } 
 import { HttpImportRepository, HttpReportRepository } from "@/infrastructure/repositories/import-report-repositories";
 import { HttpContractRepository, HttpEquipmentRepository } from "@/infrastructure/repositories/equipment-contract-repositories";
 import { HttpHandoverRepository } from "@/infrastructure/repositories/handover-repository";
+import { HttpSaasRepository } from "@/infrastructure/repositories/saas-repository";
 import { HttpSupplierPortalRepository } from "@/infrastructure/repositories/supplier-portal-repository";
 import { HttpRegistrationGateway } from "@/infrastructure/session/registration-gateway";
 import { HttpWorkspaceRepository } from "@/infrastructure/repositories/workspace-repository";
@@ -68,6 +70,7 @@ export function buildContainer(api: ApiClient) {
     contracts: contractUseCases(new HttpContractRepository(api)),
     supplierPortal: supplierPortalUseCases(new HttpSupplierPortalRepository(api)),
     handover: handoverUseCases(new HttpHandoverRepository(api)),
+    saas: saasUseCases(new HttpSaasRepository(api)),
   };
 }
 
