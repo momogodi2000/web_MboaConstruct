@@ -99,6 +99,9 @@ const WORK_PAGES = [
   { slug: "approvals", features: ["M5-05", "M6-01", "M6-02", "M6-03"] },
   { slug: "calendar", features: ["M3-03"] },
   { slug: "search", features: null },
+  { slug: "imports", features: ["P0-07"] },
+  { slug: "reports", features: ["M14-07", "M14-06"] },
+  { slug: "support", features: null },
 ] as const;
 
 const INSIGHTS_PAGES = [
@@ -133,7 +136,7 @@ export function WorkspaceShell({ children }: { children: ReactNode }) {
   const ti = useTranslations("insights.nav");
   const insights: NavItem[] = INSIGHTS_PAGES.filter((pg) => pg.features.some((f) => w.can(f))).map((pg) => ({ href: `${base}/insights/${pg.slug}`, label: ti(pg.slug) }));
   const tw = useTranslations("work.nav");
-  const work: NavItem[] = WORK_PAGES.filter((pg) => !pg.features || pg.features.some((f) => w.can(f))).map((pg) => ({ href: `${base}/${pg.slug}`, label: tw(pg.slug) }));
+  const work: NavItem[] = WORK_PAGES.filter((pg) => !pg.features || pg.features.some((f) => w.can(f) || w.decision(f).denial === "desktop_exclusive")).map((pg) => ({ href: `${base}/${pg.slug}`, label: tw(pg.slug) }));
   const sections = [
     { title: w.ctx.activeOrganization?.name, items },
     { title: tw("title"), items: work },

@@ -371,7 +371,9 @@ export function NewTicketForm() {
     steps: "",
   });
   const [diag, setDiag] = useState<{ items: DiagnosticItem[] | null; kept: Set<DiagnosticKey> }>({ items: null, kept: new Set() });
-  const orgId = form.organizationId ?? ctx.data?.activeOrganization?.id ?? memberships[0]?.organizationId ?? null;
+  // `?organization=` (from a workspace's support page) preselects that workspace, only when the user belongs to it.
+  const preset = memberships.find((m) => m.organizationId === params.get("organization"))?.organizationId ?? null;
+  const orgId = form.organizationId ?? preset ?? ctx.data?.activeOrganization?.id ?? memberships[0]?.organizationId ?? null;
   const create = useApiMutation(
     async () => {
       const diagnosticsId = diag.items && diag.kept.size > 0 ? (await c.support.sendDiagnostics(diagnosticsPayload(diag.items, diag.kept))).id : null;
