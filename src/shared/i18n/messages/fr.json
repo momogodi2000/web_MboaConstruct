@@ -1,0 +1,537 @@
+{
+  "meta": {
+    "title": "ConstructEase Pro",
+    "description": "Plateforme de gestion de projets de construction pour le Cameroun et l'Afrique francophone : application de bureau, portail web et API partagés."
+  },
+  "common": {
+    "loading": "Chargement…",
+    "none": "Aucun élément.",
+    "previous": "Précédent",
+    "next": "Suivant",
+    "page": "Page",
+    "cancel": "Annuler",
+    "close": "Fermer",
+    "save": "Enregistrer",
+    "switchLanguage": "Langue",
+    "yes": "Oui",
+    "no": "Non"
+  },
+  "public": {
+    "skip": "Aller au contenu principal",
+    "mainNav": "Navigation principale",
+    "nav": {
+      "features": "Fonctionnalités",
+      "pricing": "Tarifs",
+      "downloads": "Téléchargements",
+      "legal": "Mentions légales",
+      "status": "État du service",
+      "workspace": "Mon espace",
+      "login": "Se connecter",
+      "register": "Créer un compte"
+    }
+  },
+  "home": {
+    "title": "Pilotez vos chantiers, du devis à la réception",
+    "subtitle": "ConstructEase Pro réunit l'application de bureau pour le travail opérationnel et le portail web pour l'administration, la collaboration et le suivi.",
+    "ctaRegister": "Créer un compte",
+    "ctaDownload": "Télécharger l'application de bureau",
+    "ecosystemTitle": "Un seul écosystème",
+    "desktopTitle": "Application de bureau",
+    "desktopBody": "Windows et Linux, hors ligne : estimation, planification, chantier, BIM et analyses complètes.",
+    "webTitle": "Portail web",
+    "webBody": "Administration, abonnement, collaboration, validations et consultation depuis n'importe quel navigateur.",
+    "backendTitle": "Une seule source de vérité",
+    "backendBody": "Les mêmes comptes, permissions et données partagées, contrôlés par le serveur.",
+    "areasTitle": "Les espaces du portail",
+    "areas": {
+      "site": { "title": "Site public", "body": "Présentation, tarifs, téléchargements et informations légales." },
+      "account": { "title": "Mon compte", "body": "Profil, sécurité, invitations, notifications et confidentialité." },
+      "workspace": { "title": "Espace de travail", "body": "Les modules autorisés pour votre rôle et votre abonnement." },
+      "admin": { "title": "Administration", "body": "Membres, rôles, appareils, abonnement et audit de l'organisation." },
+      "superAdmin": { "title": "Super administration", "body": "Exploitation de la plateforme ConstructEase Pro." }
+    },
+    "rolesTitle": "Pour chaque rôle du projet"
+  },
+  "features": {
+    "title": "Fonctionnalités",
+    "intro": "Répartition des modules entre l'application de bureau et le portail web. Le détail par fonctionnalité dépend de votre rôle et de votre abonnement.",
+    "caption": "Disponibilité des modules par surface",
+    "module": "Module",
+    "desktop": "Application de bureau",
+    "web": "Portail web",
+    "levels": {
+      "full": "Complet",
+      "limited": "Limité",
+      "extensive": "Étendu",
+      "light": "Visionneuse légère",
+      "none": "Aucun"
+    },
+    "note": "Un module disponible n'est jamais un accès sans restriction : chaque opération reste soumise au rôle, aux ressources et à l'abonnement."
+  },
+  "pricing": {
+    "title": "Tarifs",
+    "intro": "Les prix affichés proviennent directement du catalogue des offres.",
+    "unavailableTitle": "Tarifs indisponibles",
+    "unavailable": "Le catalogue des offres ne répond pas pour le moment. Réessayez plus tard.",
+    "paymentNote": "Paiement par Mobile Money (MTN, Orange) ou carte bancaire via une page sécurisée du prestataire. Aucune donnée de carte ne transite par ConstructEase.",
+    "cycle": "Période de facturation",
+    "cycles": { "MONTHLY": "Mensuel", "YEARLY": "Annuel" },
+    "recommended": "Recommandé",
+    "onQuote": "Sur devis",
+    "per": { "MONTHLY": "mois", "YEARLY": "an" },
+    "trial": "Essai gratuit de {days} jours",
+    "limits": {
+      "projects": "Projets",
+      "fullSeats": "Postes complets",
+      "lightSeats": "Postes légers",
+      "guests": "Invités externes",
+      "storage": "Stockage",
+      "offline": "Mode hors ligne : {days} jours"
+    },
+    "unlimited": "Illimité",
+    "contact": "Nous contacter",
+    "choose": "Choisir cette offre"
+  },
+  "downloads": {
+    "title": "Télécharger l'application de bureau",
+    "intro": "Versions signées publiées par ConstructEase. Vérifiez l'empreinte SHA-256 après le téléchargement.",
+    "platforms": { "windows": "Windows", "linux": "Linux" },
+    "version": "Version {version}",
+    "sha256": "SHA-256 :",
+    "download": "Télécharger",
+    "none": "Aucune version publiée pour cette plateforme.",
+    "requirements": {
+      "windows": "Windows 10 ou 11, 64 bits.",
+      "linux": "Distribution Linux 64 bits récente (paquet .deb ou AppImage)."
+    },
+    "licenseNote": "L'application de bureau s'active avec votre compte ConstructEase et une licence d'appareil de votre organisation."
+  },
+  "legal": {
+    "title": "Mentions légales",
+    "identity": "Identité",
+    "product": "Produit",
+    "licensor": "Concédant",
+    "copyright": "Titulaire des droits",
+    "builder": "Réalisation",
+    "supervisor": "Supervision",
+    "support": "Support",
+    "legalContact": "Contact juridique",
+    "privacy": "Données personnelles",
+    "versions": "Versions en vigueur",
+    "terms": "CGU",
+    "privacyPolicy": "Confidentialité",
+    "unavailable": "Les informations légales ne sont pas disponibles pour le moment.",
+    "eulaVersion": "Version {version} du {date}",
+    "draft": "Texte en attente de validation juridique."
+  },
+  "status": {
+    "title": "État du service",
+    "api": "API ConstructEase",
+    "operational": "Opérationnel",
+    "degraded": "Dégradé",
+    "unreachable": "Injoignable",
+    "checks": { "database": "Base de données", "cache": "Cache", "other": "{name}" },
+    "up": "Disponible",
+    "down": "Indisponible"
+  },
+  "auth": {
+    "login": {
+      "title": "Connexion",
+      "mfaTitle": "Vérification en deux étapes",
+      "expired": "Votre session a expiré. Reconnectez-vous.",
+      "email": "Adresse e-mail",
+      "password": "Mot de passe",
+      "mfaEmail": "Saisissez le code envoyé à votre adresse e-mail.",
+      "mfaTotp": "Saisissez le code de votre application d'authentification ou un code de secours.",
+      "code": "Code de vérification",
+      "verify": "Vérifier",
+      "submit": "Se connecter",
+      "resend": "Renvoyer le code",
+      "resent": "Un nouveau code a été envoyé.",
+      "back": "Retour",
+      "forgot": "Mot de passe oublié ?",
+      "noAccount": "Créer un compte",
+      "errors": {
+        "generic": "La connexion a échoué. Réessayez.",
+        "network": "Le serveur est injoignable. Vérifiez votre connexion.",
+        "INVALID_CREDENTIALS": "Adresse e-mail ou mot de passe incorrect.",
+        "ACCOUNT_LOCKED": "Compte temporairement verrouillé après plusieurs échecs. Réessayez plus tard.",
+        "EMAIL_NOT_VERIFIED": "Confirmez d'abord votre adresse e-mail.",
+        "INVALID_MFA_CODE": "Code de vérification incorrect.",
+        "MFA_CHALLENGE_EXPIRED": "Le code a expiré. Reconnectez-vous.",
+        "WRONG_SURFACE": "Cette session n'est pas une session web. Reconnectez-vous.",
+        "RATE_LIMIT_EXCEEDED": "Trop de tentatives. Patientez avant de réessayer."
+      }
+    },
+    "register": {
+      "title": "Créer un compte",
+      "intro": "Un seul compte pour le portail web et l'application de bureau.",
+      "error": "L'inscription a échoué. Réessayez.",
+      "doneTitle": "Vérifiez votre boîte e-mail",
+      "doneBody": "Un lien de confirmation a été envoyé à {email}.",
+      "firstName": "Prénom",
+      "lastName": "Nom",
+      "email": "Adresse e-mail",
+      "password": "Mot de passe",
+      "passwordHint": "Au moins 12 caractères. La politique du serveur s'applique.",
+      "passwordConfirm": "Confirmer le mot de passe",
+      "language": "Langue préférée",
+      "accept": "J'accepte le CLUF, les CGU et la politique de confidentialité :",
+      "terms": "consulter les textes",
+      "submit": "Créer mon compte",
+      "haveAccount": "J'ai déjà un compte"
+    },
+    "verify": {
+      "title": "Confirmation de l'adresse e-mail",
+      "pending": "Vérification en cours…",
+      "ok": "Adresse e-mail confirmée.",
+      "login": "Se connecter",
+      "failed": "Le lien est invalide ou a expiré.",
+      "resendIntro": "Recevoir un nouveau lien de confirmation :",
+      "email": "Adresse e-mail",
+      "resend": "Renvoyer le lien",
+      "sent": "Si un compte existe pour cette adresse, un lien a été envoyé."
+    },
+    "reset": {
+      "title": "Mot de passe oublié",
+      "intro": "Saisissez votre adresse e-mail pour recevoir un lien de réinitialisation.",
+      "email": "Adresse e-mail",
+      "submit": "Envoyer le lien",
+      "sent": "Si un compte existe pour cette adresse, un lien a été envoyé.",
+      "back": "Retour à la connexion",
+      "confirmTitle": "Nouveau mot de passe",
+      "done": "Mot de passe modifié.",
+      "failed": "Le lien est invalide ou a expiré.",
+      "newPassword": "Nouveau mot de passe",
+      "confirm": "Confirmer le mot de passe",
+      "confirmSubmit": "Modifier le mot de passe"
+    }
+  },
+  "validation": {
+    "invalid_email": "Adresse e-mail invalide.",
+    "required": "Champ obligatoire.",
+    "password_mismatch": "Les mots de passe ne correspondent pas.",
+    "accept_terms": "Vous devez accepter les conditions.",
+    "invalid_phone": "Numéro invalide : format international, par exemple +237600000000.",
+    "invalid_amount": "Montant invalide.",
+    "invalid_date": "Date invalide."
+  },
+  "shell": {
+    "skip": "Aller au contenu principal",
+    "expand": "Déplier le menu",
+    "collapse": "Replier le menu",
+    "account": "Mon compte",
+    "admin": "Administration",
+    "superAdmin": "Super administration",
+    "logout": "Se déconnecter",
+    "notificationsCount": "Notifications : {count} non lues",
+    "organization": "Organisation",
+    "switchFailed": "Changement d'organisation refusé.",
+    "project": "Projet",
+    "chooseProject": "Choisir un projet",
+    "dashboard": "Tableau de bord",
+    "notifications": "Notifications",
+    "workspaceNav": "Navigation de l'espace de travail",
+    "readOnlyBanner": "Abonnement en lecture seule : vos données restent consultables, les modifications sont bloquées.",
+    "workspaces": "Espaces de travail",
+    "openWorkspace": "Ouvrir mon espace",
+    "roles": {
+      "SA": "Super administrateur",
+      "AO": "Administrateur d'organisation",
+      "CP": "Chef de projet",
+      "ING": "Ingénieur",
+      "FIN": "Responsable financier",
+      "DOC": "Gestionnaire documentaire",
+      "TEC": "Technicien",
+      "CLI": "Client",
+      "FOU": "Fournisseur",
+      "STR": "Sous-traitant"
+    }
+  },
+  "modules": {
+    "M1": "Authentification et utilisateurs",
+    "M2": "Estimation des coûts",
+    "M3": "Gestion de projet",
+    "M4": "Gestion de chantier",
+    "M5": "Gestion documentaire",
+    "M6": "Paiements et finances",
+    "M7": "Communication",
+    "M8": "Administration système",
+    "M9": "IA et analyses prédictives",
+    "M10": "Visionneuse BIM",
+    "M11": "Marketplace et achats",
+    "M12": "RH chantier",
+    "M13": "Conformité réglementaire",
+    "M14": "Reporting de direction"
+  },
+  "denial": {
+    "feature": "Fonctionnalité :",
+    "permission": {
+      "title": "Accès non autorisé",
+      "body": "Votre rôle ne permet pas cette action.",
+      "short": "Non autorisé",
+      "action": "Demandez l'accès à l'administrateur de votre organisation."
+    },
+    "plan": {
+      "title": "Non inclus dans votre abonnement",
+      "body": "Cette fonctionnalité n'est pas incluse dans l'offre actuelle de votre organisation.",
+      "short": "Offre supérieure",
+      "guest": "Cette fonctionnalité n'est pas disponible pour votre accès invité.",
+      "action": "Voir les offres",
+      "askOwner": "Contactez l'administrateur de votre organisation pour faire évoluer l'abonnement."
+    },
+    "quota": {
+      "title": "Quota atteint",
+      "body": "La limite de votre abonnement pour cette ressource est atteinte.",
+      "short": "Quota atteint"
+    },
+    "desktop_exclusive": {
+      "title": "Disponible dans l'application de bureau",
+      "body": "Cette fonctionnalité s'utilise dans l'application de bureau ConstructEase Pro.",
+      "short": "Application de bureau",
+      "why": "Elle demande des calculs lourds, des fichiers locaux ou le mode hors ligne, que seule l'application de bureau garantit.",
+      "os": "L'application est disponible pour Windows et Linux.",
+      "owned": "Vos données restent synchronisées : ce que vous faites sur le bureau apparaît ici.",
+      "download": "Télécharger l'application",
+      "open": "Ouvrir dans l'application"
+    },
+    "suspended": {
+      "title": "Abonnement suspendu",
+      "body": "L'abonnement de votre organisation est suspendu ou en lecture seule. Vos données sont conservées.",
+      "short": "Suspendu",
+      "action": "Régulariser l'abonnement"
+    },
+    "unavailable": {
+      "title": "Temporairement indisponible",
+      "body": "Cette fonctionnalité est momentanément désactivée par l'équipe ConstructEase.",
+      "short": "Indisponible"
+    }
+  },
+  "errors": {
+    "retry": "Réessayer",
+    "unauthenticated": { "title": "Session expirée", "body": "Reconnectez-vous pour continuer." },
+    "not_found": { "title": "Introuvable", "body": "L'élément demandé n'existe pas ou n'est plus accessible." },
+    "network": { "title": "Serveur injoignable", "body": "Vérifiez votre connexion puis réessayez." },
+    "rate_limited": { "title": "Trop de requêtes", "body": "Patientez quelques instants avant de réessayer." },
+    "precondition_required": { "title": "Version requise", "body": "Rechargez l'élément avant de le modifier." },
+    "generic": { "title": "Une erreur est survenue", "body": "Réessayez dans quelques instants." },
+    "conflict": {
+      "title": "Modification concurrente",
+      "body": "Cet élément a été modifié ailleurs (web ou application de bureau) depuis votre lecture. Rien n'a été écrasé.",
+      "version": "Version actuelle sur le serveur : {version}",
+      "reload": "Recharger la dernière version"
+    }
+  },
+  "account": {
+    "nav": {
+      "label": "Mon compte",
+      "overview": "Vue d'ensemble",
+      "profile": "Profil",
+      "security": "Sécurité",
+      "invitations": "Invitations",
+      "notifications": "Notifications",
+      "privacy": "Confidentialité",
+      "payments": "Paiements"
+    },
+    "overview": {
+      "title": "Mon compte",
+      "intro": "Votre identité est la même sur le web et dans l'application de bureau.",
+      "email": "E-mail",
+      "verified": "Vérifié",
+      "unverified": "Non vérifié",
+      "mfa": "Double authentification",
+      "mfaOn": "Activée",
+      "mfaOff": "Désactivée",
+      "language": "Langue",
+      "joined": "Inscrit le",
+      "enableMfa": "Activer la double authentification",
+      "organizations": "Mes organisations",
+      "noOrganization": "Vous n'êtes membre d'aucune organisation.",
+      "seeInvitations": "Voir mes invitations"
+    },
+    "profile": {
+      "title": "Profil",
+      "saved": "Profil enregistré.",
+      "firstName": "Prénom",
+      "lastName": "Nom",
+      "email": "Adresse e-mail",
+      "emailHint": "L'adresse e-mail sert d'identifiant et ne se modifie pas ici.",
+      "language": "Langue",
+      "timezone": "Fuseau horaire",
+      "save": "Enregistrer"
+    },
+    "security": {
+      "title": "Sécurité",
+      "intro": "Double authentification et sessions ouvertes.",
+      "mfaTitle": "Double authentification",
+      "mfaOn": "Activée ({method})",
+      "mfaOff": "Désactivée",
+      "recoveryLeft": "Codes de secours restants : {count}",
+      "recoveryTitle": "Codes de secours",
+      "recoveryBody": "Conservez ces codes en lieu sûr. Chacun ne sert qu'une fois.",
+      "setupTotp": "Utiliser une application d'authentification",
+      "setupEmail": "Recevoir les codes par e-mail",
+      "totpIntro": "Ajoutez cette clé dans votre application d'authentification, puis saisissez le code affiché.",
+      "emailIntro": "Un code a été envoyé à {email}.",
+      "code": "Code",
+      "badCode": "Code incorrect.",
+      "confirm": "Confirmer",
+      "cancel": "Annuler",
+      "disable": "Désactiver",
+      "disableTitle": "Désactiver la double authentification",
+      "disableBody": "Confirmez avec un code ou votre mot de passe.",
+      "password": "Mot de passe",
+      "sessionsTitle": "Sessions ouvertes",
+      "logoutAll": "Déconnecter toutes les sessions",
+      "sessionsCaption": "Sessions de connexion",
+      "noSessions": "Aucune session.",
+      "device": "Appareil",
+      "ip": "Adresse IP",
+      "lastSeen": "Dernière activité",
+      "actions": "Actions",
+      "revoke": "Révoquer",
+      "revoked": "Révoquée"
+    },
+    "invitations": {
+      "title": "Invitations",
+      "intro": "Invitations à rejoindre une organisation.",
+      "none": "Aucune invitation en attente.",
+      "role": "Rôle : {role}",
+      "expires": "expire le {date}",
+      "accept": "Accepter",
+      "decline": "Refuser"
+    },
+    "notifications": {
+      "title": "Préférences de notification",
+      "saved": "Préférences enregistrées.",
+      "email": "E-mails",
+      "channels": "Autres canaux",
+      "fields": {
+        "emailProjectUpdates": "Mises à jour des projets",
+        "emailTaskAssigned": "Tâches qui me sont assignées",
+        "emailReportSubmitted": "Rapports soumis",
+        "emailInvoiceUpdates": "Factures et paiements",
+        "emailMentions": "Mentions",
+        "emailDigestFrequency": "Résumé par e-mail",
+        "browserPushEnabled": "Notifications du navigateur",
+        "whatsappEnabled": "WhatsApp",
+        "smsEnabled": "SMS",
+        "phoneE164": "Numéro de téléphone"
+      },
+      "digest": { "none": "Aucun", "daily": "Quotidien", "weekly": "Hebdomadaire" },
+      "phoneHint": "Format international, par exemple +237600000000.",
+      "save": "Enregistrer"
+    },
+    "privacy": {
+      "title": "Confidentialité",
+      "intro": "Vos données personnelles, vos consentements et votre activité.",
+      "exportTitle": "Exporter mes données",
+      "exportBody": "Recevez une copie de vos données personnelles par e-mail.",
+      "exportDone": "Demande enregistrée. Vous recevrez un e-mail.",
+      "export": "Demander l'export",
+      "deletionTitle": "Suppression du compte",
+      "pending": "Demande en cours",
+      "cancelDeletion": "Annuler la demande",
+      "deletionBody": "La suppression est examinée par l'équipe ConstructEase. Les données des organisations dont vous êtes membre restent la propriété de ces organisations.",
+      "lastRequest": "Dernière demande :",
+      "requestDeletion": "Demander la suppression",
+      "confirmDeletion": "Envoyer la demande",
+      "deletionWarning": "Cette demande est définitive une fois traitée.",
+      "reason": "Motif (facultatif)",
+      "legalTitle": "Textes acceptés",
+      "legalCaption": "Acceptations des textes légaux",
+      "version": "Version",
+      "language": "Langue",
+      "surface": "Surface",
+      "date": "Date",
+      "activityTitle": "Mon activité",
+      "activityCaption": "Journal de mon activité",
+      "action": "Action",
+      "object": "Objet"
+    },
+    "payments": {
+      "title": "Paiements",
+      "intro": "Paiements que vous avez initiés.",
+      "caption": "Historique des paiements",
+      "none": "Aucun paiement.",
+      "reference": "Référence",
+      "amount": "Montant",
+      "method": "Moyen",
+      "status": "Statut",
+      "date": "Date"
+    }
+  },
+  "push": {
+    "title": "Notifications du navigateur",
+    "failed": "L'activation a échoué.",
+    "enable": "Activer sur ce navigateur",
+    "disable": "Désactiver sur ce navigateur",
+    "state": {
+      "loading": "Vérification…",
+      "unsupported": "Ce navigateur ne prend pas en charge les notifications push.",
+      "unconfigured": "Les notifications push ne sont pas encore configurées sur le serveur.",
+      "off": "Désactivées sur ce navigateur.",
+      "on": "Activées sur ce navigateur.",
+      "denied": "Bloquées dans les réglages du navigateur."
+    }
+  },
+  "workspaceIndex": {
+    "noOrganization": "Aucune organisation",
+    "body": "Vous n'êtes membre d'aucune organisation. Acceptez une invitation ou créez une organisation.",
+    "invitations": "Voir mes invitations"
+  },
+  "dashboard": {
+    "role": "Rôle",
+    "projects": "Projets accessibles",
+    "modulesOpen": "Modules disponibles",
+    "plan": "Abonnement",
+    "until": "jusqu'au {date}",
+    "myModules": "Mes modules",
+    "noModules": "Aucun module disponible pour votre rôle.",
+    "recentProjects": "Projets",
+    "lockedModules": "Modules non disponibles ici",
+    "kinds": {
+      "project_manager": { "title": "Tableau de bord du chef de projet", "focus": "Avancement, plannings, validations et risques de vos projets." },
+      "engineer": { "title": "Tableau de bord de l'ingénieur", "focus": "Plans, contrôles qualité et questions techniques." },
+      "finance": { "title": "Tableau de bord financier", "focus": "Budgets, factures, paiements et trésorerie." },
+      "documents": { "title": "Tableau de bord documentaire", "focus": "Documents, versions, validations et transmissions." },
+      "technician": { "title": "Tableau de bord du technicien", "focus": "Tâches assignées, rapports et inspections du chantier." },
+      "client": { "title": "Portail client", "focus": "Avancement de vos projets, documents partagés, validations et factures." },
+      "supplier": { "title": "Portail fournisseur", "focus": "Demandes de prix, commandes et livraisons." },
+      "subcontractor": { "title": "Portail sous-traitant", "focus": "Lots attribués, documents et situations de travaux." },
+      "org_admin": { "title": "Tableau de bord de l'organisation", "focus": "Vue d'ensemble ; l'administration se trouve dans l'espace Administration." },
+      "platform": { "title": "Tableau de bord plateforme", "focus": "Accès Super administration." }
+    }
+  },
+  "moduleOverview": {
+    "intro": "Fonctionnalités de ce module et leur disponibilité sur le web pour votre rôle et votre abonnement.",
+    "caption": "Fonctionnalités du module {module}",
+    "none": "Aucune fonctionnalité.",
+    "feature": "Fonctionnalité",
+    "status": "Disponibilité web",
+    "available": "Disponible",
+    "readOnly": "Consultation"
+  },
+  "notifications": {
+    "title": "Notifications",
+    "markAll": "Tout marquer comme lu",
+    "unreadOnly": "Non lues uniquement",
+    "none": "Aucune notification.",
+    "unread": "Non lue :",
+    "new": "Nouveau",
+    "open": "Ouvrir",
+    "markRead": "Marquer comme lue",
+    "priority": { "HIGH": "Important", "URGENT": "Urgent" }
+  },
+  "desktopRequired": {
+    "title": "Application de bureau requise"
+  },
+  "project": {
+    "notFound": "Projet introuvable ou non accessible."
+  },
+  "notFound": {
+    "title": "Page introuvable",
+    "body": "Cette page n'existe pas ou n'est plus disponible.",
+    "home": "Retour à l'accueil"
+  }
+}
