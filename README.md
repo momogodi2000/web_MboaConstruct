@@ -63,6 +63,16 @@ never a paywall; guests never see an upgrade path.
 **Concurrency.** Critical records carry `version`; writes send `If-Match` and a 409 shows
 the conflict with a reload, never last-write-wins.
 
+## Areas
+
+| Route | Who | Content |
+|---|---|---|
+| `/[locale]` (public) | everyone | site, offers, downloads, legal, sign-in, registration |
+| `/account/*` | any signed-in user | profile, security (MFA, sessions), invitations, notifications, privacy, payments |
+| `/workspace/[orgId]/*` | organization members and guests | role dashboard, modules from the feature map, projects, notifications |
+| `/admin/[orgId]/*` | AO only (web-only) | members and seats (If-Match role changes), invitations, roles, security policy, devices, subscription and invoices (hosted checkout), audit log, organization profile |
+| `/super-admin/*` | platform staff (web-only) | sections follow the sub-role (`domain/platform/capabilities.ts`, mirrors `apps/core/rbac.py`): organizations, transactions, refunds (four eyes), pro formas, coupons, payment kill switches, desktop releases, feature availability, overrides, device revocation, deletion requests, backups, health, audit |
+
 ## Generated code
 
 | Command | What |
@@ -102,6 +112,7 @@ Each sign-in gets an isolated copy of the seed world, so tests run in parallel. 
 | `ro@demo.cm` | Project manager in a read-only subscription |
 | `new@demo.cm` | No organization, one pending invitation |
 | `sa@demo.cm` | Platform owner (Super Admin) |
+| `fm@`, `rm@`, `sup@demo.cm` | Super Admin sub-roles: finance manager, release manager, support agent |
 
 `/__mock/*` control endpoints (reset, failure injection, world edits for shared-data
 scenarios with the desktop) are reachable only on the mock port, never through the BFF.

@@ -19,7 +19,7 @@ export function mockFetch(email = "cp@demo.cm", world: World = seed()) {
       if (r.method !== req.method) continue;
       const m = r.pattern.exec(url.pathname);
       if (!m) continue;
-      const ctx: Ctx = { method: req.method, path: url.pathname, query: url.searchParams, params: { ...(m.groups ?? {}) }, body, headers: {}, session };
+      const ctx: Ctx = { method: req.method, path: url.pathname, query: url.searchParams, params: { ...(m.groups ?? {}) }, body, headers: Object.fromEntries(req.headers), session };
       const reply = await r.handler(ctx);
       return new Response(reply.status === 204 || reply.body === undefined ? null : JSON.stringify(reply.body), { status: reply.status, headers: { "content-type": "application/json", ...reply.headers } });
     }

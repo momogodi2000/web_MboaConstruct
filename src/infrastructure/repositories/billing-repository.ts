@@ -52,6 +52,8 @@ export class HttpBillingRepository implements BillingRepository {
         trialEndsAt: s.trial_ends_at ?? null,
         currentPeriodStart: s.current_period_start,
         currentPeriodEnd: strOrNull(s.current_period_end),
+        scheduledPlanCode: strOrNull(s.scheduled_plan_code),
+        scheduledAt: strOrNull(s.scheduled_at),
       };
     } catch (e) {
       if (isDomainError(e) && e.kind === "not_found") return null;
@@ -131,6 +133,14 @@ export class HttpBillingRepository implements BillingRepository {
       }),
     );
     return { checkoutUrl: res.checkout_url, transactionId: res.payment_transaction_id ?? null };
+  }
+
+  async scheduleDowngrade(orgId: string, planCode: string, billingCycle: "MONTHLY" | "YEARLY"): Promise<void> {
+    await call(this.api.POST("/api/v1/organizations/{org_id}/subscription/downgrade/", { params: { path: { org_id: orgId } }, body: { plan_code: planCode, billing_cycle: billingCycle } }));
+  }
+
+  async cancelDowngrade(orgId: string): Promise<void> {
+    await call(this.api.DELETE("/api/v1/organizations/{org_id}/subscription/downgrade/", { params: { path: { org_id: orgId } } }));
   }
 
   async verifyPayment(paymentId: string): Promise<PaymentRecord> {

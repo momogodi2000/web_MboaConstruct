@@ -26,6 +26,8 @@ export function billingUseCases(repo: BillingRepository) {
       return result;
     },
     verifyPayment: (paymentId: string) => repo.verifyPayment(paymentId),
+    scheduleDowngrade: (orgId: string, planCode: string, cycle: "MONTHLY" | "YEARLY") => repo.scheduleDowngrade(orgId, planCode, cycle),
+    cancelDowngrade: (orgId: string) => repo.cancelDowngrade(orgId),
   };
 }
 

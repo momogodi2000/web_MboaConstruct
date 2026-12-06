@@ -20,6 +20,9 @@ export interface SubscriptionDetail {
   readonly trialEndsAt: string | null;
   readonly currentPeriodStart: string;
   readonly currentPeriodEnd: string | null;
+  /** Downgrade scheduled for the end of the period (empty when none). */
+  readonly scheduledPlanCode: string | null;
+  readonly scheduledAt: string | null;
 }
 
 export interface SubscriptionInvoice {
