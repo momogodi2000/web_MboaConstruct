@@ -1,8 +1,9 @@
 name: web-ci
 
 # Same gate as `npm run gate` locally: generated-code checks, lint (incl. layer boundaries and
-# i18n parity), typecheck, unit tests with coverage thresholds, production build, Playwright
-# e2e against the mock API with axe (zero serious/critical violations).
+# i18n parity), typecheck, unit tests with coverage thresholds, production build, bundle budget,
+# Playwright e2e against the mock API with axe (zero serious/critical violations) and Lighthouse
+# CI on the public pages. CI also runs `npm audit --audit-level=high` and CodeQL.
 on:
   push:
     branches: [main, develop, "feat/**"]
@@ -18,7 +19,7 @@ concurrency:
 jobs:
   gate:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     env:
       CI: "true"
       NEXT_TELEMETRY_DISABLED: "1"
@@ -29,6 +30,8 @@ jobs:
           node-version: "24.11.1"
           cache: npm
       - run: npm ci
+      - name: Dependency audit (high and critical fail the build)
+        run: npm audit --audit-level=high
       - name: Generated code is up to date
         run: |
           npm run theme:check
@@ -47,6 +50,14 @@ jobs:
         run: npx playwright install --with-deps chromium
       - name: E2E (mock API) + axe
         run: npm run e2e
+      - name: Lighthouse CI (public pages)
+        run: npm run lighthouse
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lighthouse
+          path: reports/lighthouse
+          retention-days: 30
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -61,3 +72,19 @@ jobs:
             playwright-report
             test-results
           retention-days: 7
+
+  codeql:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      security-events: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: github/codeql-action/init@v3
+        with:
+          languages: javascript-typescript
+          queries: security-extended
+      - uses: github/codeql-action/analyze@v3
+        with:
+          category: "/language:javascript-typescript"
