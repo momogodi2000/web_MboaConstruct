@@ -5,6 +5,7 @@ import { catalogUseCases } from "@/application/catalog/use-cases";
 import { collaborationUseCases } from "@/application/collaboration/use-cases";
 import { projectFinanceUseCases } from "@/application/finance/use-cases";
 import { notificationUseCases } from "@/application/notifications/use-cases";
+import { operationsUseCases } from "@/application/operations/use-cases";
 import { platformUseCases } from "@/application/platform/use-cases";
 import { workspaceUseCases } from "@/application/workspace/use-cases";
 import { type ApiClient } from "@/infrastructure/api/client";
@@ -13,6 +14,7 @@ import { HttpBillingRepository } from "@/infrastructure/repositories/billing-rep
 import { HttpCatalogRepository } from "@/infrastructure/repositories/catalog-repository";
 import { HttpCollaborationRepository } from "@/infrastructure/repositories/collaboration-repository";
 import { HttpNotificationRepository } from "@/infrastructure/repositories/notification-repository";
+import { HttpOperationsRepository } from "@/infrastructure/repositories/operations-repository";
 import { HttpOrgAdminRepository } from "@/infrastructure/repositories/org-admin-repository";
 import { HttpPlatformRepository } from "@/infrastructure/repositories/platform-repository";
 import { HttpProjectFinanceRepository } from "@/infrastructure/repositories/project-finance-repository";
@@ -33,6 +35,7 @@ export function buildContainer(api: ApiClient) {
     platform: platformUseCases(new HttpPlatformRepository(api)),
     collaboration: collaborationUseCases(new HttpCollaborationRepository(api)),
     finance: projectFinanceUseCases(new HttpProjectFinanceRepository(api)),
+    operations: operationsUseCases(new HttpOperationsRepository(api)),
   };
 }
 

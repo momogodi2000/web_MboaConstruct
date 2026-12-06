@@ -84,6 +84,15 @@ const PORTAL_PAGES = [
   { slug: "payments", features: ["M6-09"] },
 ] as const;
 
+/** Internal operational pages for the project team (Phase E). */
+const OPERATIONS_PAGES = [
+  { slug: "tasks", features: ["M3-03"] },
+  { slug: "site", features: ["M4-01", "M4-17"] },
+  { slug: "quality", features: ["M4-13"] },
+  { slug: "finance", features: ["M6-10", "M6-12"] },
+  { slug: "circuits", features: ["M5-05", "M5-06"] },
+] as const;
+
 export function WorkspaceShell({ children }: { children: ReactNode }) {
   const t = useTranslations("shell");
   const tm = useTranslations("modules");
@@ -103,11 +112,18 @@ export function WorkspaceShell({ children }: { children: ReactNode }) {
   ];
   const tp = useTranslations("portal.nav");
   const portal: NavItem[] = PORTAL_PAGES.filter((pg) => pg.features.some((f) => w.can(f))).map((pg) => ({ href: `${base}/portal/${pg.slug}`, label: tp(pg.slug) }));
+  const to = useTranslations("operations.nav");
+  const operations: NavItem[] = OPERATIONS_PAGES.filter((pg) => pg.features.some((f) => w.can(f))).map((pg) => ({ href: `${base}/operations/${pg.slug}`, label: to(pg.slug) }));
+  const sections = [
+    { title: w.ctx.activeOrganization?.name, items },
+    ...(operations.length ? [{ title: to("title"), items: operations }] : []),
+    ...(portal.length ? [{ title: tp("title"), items: portal }] : []),
+  ];
   const user = w.ctx.user;
   return (
     <AppFrame
       areaLabel={t("workspaceNav")}
-      sections={portal.length ? [{ title: w.ctx.activeOrganization?.name, items }, { title: tp("title"), items: portal }] : [{ title: w.ctx.activeOrganization?.name, items }]}
+      sections={sections}
       topLeft={
         <>
           <OrganizationSwitcher />
