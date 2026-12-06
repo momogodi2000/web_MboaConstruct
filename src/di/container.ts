@@ -8,6 +8,7 @@ import { notificationUseCases } from "@/application/notifications/use-cases";
 import { insightsUseCases } from "@/application/insights/use-cases";
 import { operationsUseCases } from "@/application/operations/use-cases";
 import { platformUseCases } from "@/application/platform/use-cases";
+import { helpCenterUseCases, supportConsoleUseCases, supportUseCases } from "@/application/support/use-cases";
 import { workspaceUseCases } from "@/application/workspace/use-cases";
 import { publicConfig } from "./config";
 import { type ApiClient } from "@/infrastructure/api/client";
@@ -21,6 +22,7 @@ import { HttpOperationsRepository } from "@/infrastructure/repositories/operatio
 import { HttpOrgAdminRepository } from "@/infrastructure/repositories/org-admin-repository";
 import { HttpPlatformRepository } from "@/infrastructure/repositories/platform-repository";
 import { HttpProjectFinanceRepository } from "@/infrastructure/repositories/project-finance-repository";
+import { HttpHelpCenterRepository, HttpSupportConsoleRepository, HttpSupportRepository } from "@/infrastructure/repositories/support-repository";
 import { HttpRegistrationGateway } from "@/infrastructure/session/registration-gateway";
 import { HttpWorkspaceRepository } from "@/infrastructure/repositories/workspace-repository";
 import { BffSessionGateway } from "@/infrastructure/session/bff-session-gateway";
@@ -40,6 +42,9 @@ export function buildContainer(api: ApiClient) {
     finance: projectFinanceUseCases(new HttpProjectFinanceRepository(api)),
     operations: operationsUseCases(new HttpOperationsRepository(api)),
     insights: insightsUseCases(new HttpInsightsRepository(api)),
+    helpCenter: helpCenterUseCases(new HttpHelpCenterRepository(api)),
+    support: supportUseCases(new HttpSupportRepository(api)),
+    supportConsole: supportConsoleUseCases(new HttpSupportConsoleRepository(api)),
   };
 }
 

@@ -2,6 +2,7 @@ import createClient, { type Middleware } from "openapi-fetch";
 import { DomainError } from "@/domain/shared/errors";
 import { unwrapResponse } from "./envelope";
 import { networkError, toDomainError } from "./errors";
+import { recordFailure } from "./failures";
 import { type paths } from "./schema.generated";
 
 export type ApiClient = ReturnType<typeof createClient<paths>>;
@@ -52,6 +53,14 @@ interface FetchResult<T> {
   response: Response;
 }
 
+const pathOf = (url: string): string => {
+  try {
+    return new URL(url).pathname.replace(/^\/api\/bff/, "");
+  } catch {
+    return "";
+  }
+};
+
 /** Awaits an openapi-fetch call and returns its data, or throws a DomainError. */
 export async function call<T>(promise: Promise<FetchResult<T>>, desktopDownloadUrl: string | null = null): Promise<T> {
   let result: FetchResult<T>;
@@ -61,7 +70,11 @@ export async function call<T>(promise: Promise<FetchResult<T>>, desktopDownloadU
     if (cause instanceof DomainError) throw cause;
     throw networkError(cause);
   }
-  if (!result.response.ok) throw toDomainError(result.response.status, result.error, desktopDownloadUrl);
+  if (!result.response.ok) {
+    const error = toDomainError(result.response.status, result.error, desktopDownloadUrl);
+    recordFailure({ status: error.status, code: error.code, path: pathOf(result.response.url) });
+    throw error;
+  }
   return result.data as T;
 }
 
