@@ -3124,7 +3124,7 @@
       "actions": "Actions",
       "review": "Examiner",
       "details": "Détails",
-      "openFor": "Ouvrir {reference}",
+      "openFor": "{action} {reference}",
       "dialogTitle": "Demande {reference}",
       "history": "Historique",
       "comment": "Commentaire",
