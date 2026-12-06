@@ -27,21 +27,28 @@ export function ServiceWorkerRegistrar({ enabled = process.env.NODE_ENV === "pro
       if (reloading.current) window.location.reload();
     };
     sw.addEventListener("controllerchange", onControllerChange);
-    sw.register("/sw.js", { scope: "/" })
-      .then((reg) => {
-        if (cancelled) return;
-        // A version may already be waiting (installed during an earlier visit).
-        if (reg.waiting && sw.controller) setWaiting(reg);
-        reg.addEventListener("updatefound", () => {
-          const next = reg.installing;
-          next?.addEventListener("statechange", () => {
-            if (next.state === "installed" && sw.controller) setWaiting(reg);
+    // After the load event: installing the worker (it fetches the offline pages and icons)
+    // must not compete with the page's own loading and hydration.
+    const register = () =>
+      sw
+        .register("/sw.js", { scope: "/" })
+        .then((reg) => {
+          if (cancelled) return;
+          // A version may already be waiting (installed during an earlier visit).
+          if (reg.waiting && sw.controller) setWaiting(reg);
+          reg.addEventListener("updatefound", () => {
+            const next = reg.installing;
+            next?.addEventListener("statechange", () => {
+              if (next.state === "installed" && sw.controller) setWaiting(reg);
+            });
           });
-        });
-      })
-      .catch(() => undefined);
+        })
+        .catch(() => undefined);
+    if (document.readyState === "complete") void register();
+    else window.addEventListener("load", register, { once: true });
     return () => {
       cancelled = true;
+      window.removeEventListener("load", register);
       sw.removeEventListener("controllerchange", onControllerChange);
     };
   }, [enabled]);

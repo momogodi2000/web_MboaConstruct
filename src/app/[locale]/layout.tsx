@@ -6,6 +6,7 @@ import { notFound } from "next/navigation";
 import { type ReactNode } from "react";
 import { publicConfig } from "@/di/config";
 import { fontVariables } from "@/presentation/design-system/fonts";
+import { PUBLIC_CLIENT_NAMESPACES, pickMessages } from "@/presentation/i18n/client-messages";
 import { routing } from "@/presentation/i18n/routing";
 import { AppProviders } from "@/presentation/providers/app-providers";
 import { THEME_COLOR } from "@/presentation/pwa/manifest";
@@ -52,7 +53,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
   return (
     <html lang={locale} data-theme="light" className={fontVariables}>
       <body>
-        <NextIntlClientProvider locale={locale} messages={messages}>
+        <NextIntlClientProvider locale={locale} messages={pickMessages(messages, PUBLIC_CLIENT_NAMESPACES)}>
           <AppProviders>{children}</AppProviders>
           <ServiceWorkerRegistrar />
         </NextIntlClientProvider>

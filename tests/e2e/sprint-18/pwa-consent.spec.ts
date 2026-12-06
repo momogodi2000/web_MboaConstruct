@@ -41,6 +41,8 @@ test.describe("Sprint 18 — installable PWA", () => {
     await signIn(page, "cp@demo.cm");
     await page.goto("/fr/account");
     await page.goto("/fr/workspace");
+    await page.waitForURL(/\/fr\/workspace\/[0-9a-f-]+$/);
+    await page.waitForLoadState("networkidle");
     await page.evaluate(() => fetch("/api/bff/api/v1/auth/me/").then((r) => r.status));
     const cached = await page.evaluate(async () => {
       const out: string[] = [];

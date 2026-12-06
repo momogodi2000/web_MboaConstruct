@@ -68,7 +68,7 @@ test.describe("Sprint 19 — public help center", () => {
     await form.getByLabel("Votre message").fill("Bonjour");
     await form.getByLabel(/J'accepte/).check();
     await form.getByRole("button", { name: "Envoyer le message" }).click();
-    await expect(form.getByRole("alert")).toContainText("Trop de demandes");
+    await expect(form.getByRole("alert")).toContainText("Trop de requêtes");
   });
 
   test("vulnerability disclosure page and security.txt", async ({ page, request }) => {
@@ -197,9 +197,9 @@ test.describe("Sprint 19 — organization administrator", () => {
     await expect(shared).not.toContainText("Problème personnel de connexion");
     await expectAccessible(page, "org support");
     await page.getByRole("button", { name: "Accorder l'accès pour CEP-SUP-2026-000031" }).click();
-    await expect(page.getByText("Accordé")).toBeVisible();
+    await expect(page.getByText("Accordé", { exact: true })).toBeVisible();
     await page.getByRole("button", { name: "Révoquer l'accès pour CEP-SUP-2026-000031" }).click();
-    await expect(page.getByText("Révoqué")).toBeVisible();
+    await expect(page.getByText("Révoqué", { exact: true })).toBeVisible();
   });
 
   test("an employee cannot open the organization support panel", async ({ page }) => {
@@ -232,10 +232,11 @@ test.describe("Sprint 19 — Super Admin support center", () => {
     await expect(page.getByText("Pouvez-vous envoyer une capture ?")).toBeVisible();
     await expectAccessible(page, "ticket workspace");
 
-    // The customer sees the public reply, never the internal note.
+    // The customer sees the agents' public replies, never the internal notes. Each mock session has
+    // its own data, so the check uses the seeded reply and note of the same ticket.
     await signIn(page, "cp@demo.cm");
     await page.goto("/fr/account/support/tickets/t-1");
-    await expect(page.getByRole("list", { name: "Échanges" })).toContainText("Pouvez-vous envoyer une capture ?");
+    await expect(page.getByRole("list", { name: "Échanges" })).toContainText("Pouvez-vous préciser la date du rapport ?");
     await expect(page.locator("body")).not.toContainText("Client rappelé");
     await expect(page.locator("body")).not.toContainText("Reproduit sur la version 1.4.2.");
   });

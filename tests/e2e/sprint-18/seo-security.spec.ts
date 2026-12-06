@@ -94,12 +94,15 @@ test.describe("Sprint 18 — new public pages", () => {
   test("pricing country selector shows only catalog prices (XOF not published → stated, not converted)", async ({ page }) => {
     await page.goto("/fr/pricing");
     const pro = page.locator('[data-plan="PLAN_PROFESSIONNEL"]');
-    await expect(pro).toContainText(/75\s000/);
+    // innerText: only the displayed price variant counts.
+    await expect(pro).toContainText(/75\s000/, { useInnerText: true });
+    await expect(pro).not.toContainText("Prix non publié", { useInnerText: true });
     await page.getByLabel("Pays de facturation").selectOption("SN");
-    await expect(pro).toContainText("Prix non publié dans cette devise");
+    await expect(pro).toContainText("Prix non publié dans cette devise", { useInnerText: true });
+    await expect(pro).not.toContainText(/75\s000/, { useInnerText: true });
     await expect(page.getByText(/Prix affichés en XOF/)).toBeVisible();
     await page.getByLabel("Pays de facturation").selectOption("GA");
-    await expect(pro).toContainText(/75\s000/);
+    await expect(pro).toContainText(/75\s000/, { useInnerText: true });
     await page.getByText("Existe-t-il une offre gratuite ?").click();
     await expect(page.getByText("Oui : l'offre Découverte ne coûte rien.", { exact: false })).toBeVisible();
     await expectAccessible(page, "pricing with FAQ");
@@ -124,7 +127,7 @@ test.describe("Sprint 18 — new public pages", () => {
     await expect(page.getByRole("heading", { name: "Install the desktop application" })).toBeVisible();
     await expectAccessible(page, "documentation");
     await page.goto("/fr/support");
-    await expect(page.getByRole("link", { name: /support@/ })).toBeVisible();
+    await expect(page.getByRole("main").getByRole("link", { name: /support@/ })).toBeVisible();
     await expect(page.getByText(/ne vous demandera jamais votre mot de passe/)).toBeVisible();
     await expectAccessible(page, "support");
     await page.goto("/fr/changelog");
