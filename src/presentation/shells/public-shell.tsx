@@ -31,7 +31,7 @@ export async function PublicShell({ children, legal, signedIn = false, measureme
               <li><Link href="/pricing">{t("nav.pricing")}</Link></li>
               <li><Link href="/downloads">{t("nav.downloads")}</Link></li>
               <li><Link href="/documentation">{t("nav.documentation")}</Link></li>
-              <li><Link href="/support">{t("nav.support")}</Link></li>
+              <li><Link href="/help">{t("nav.support")}</Link></li>
             </ul>
           </nav>
           <div className="ce-row">
@@ -73,6 +73,8 @@ export async function PublicShell({ children, legal, signedIn = false, measureme
               <li><Link href="/changelog">{t("nav.changelog")}</Link></li>
               <li><Link href="/trust">{t("nav.trust")}</Link></li>
               <li><Link href="/status">{t("nav.status")}</Link></li>
+              <li><Link href="/help/contact">{t("nav.contact")}</Link></li>
+              <li><Link href="/security">{t("nav.security")}</Link></li>
               <li><Link href="/legal">{t("nav.legal")}</Link></li>
               {measurementId && (
                 <li>
