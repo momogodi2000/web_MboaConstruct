@@ -57,10 +57,14 @@ export function DenialNotice({
               <p>{t("desktop_exclusive.os")}</p>
               <p className="ce-muted">{t("desktop_exclusive.owned")}</p>
               <div className="ce-row">
-                {download && (
+                {download ? (
                   <a className="ce-button" href={download}>
                     {t("desktop_exclusive.download")}
                   </a>
+                ) : (
+                  <Link className="ce-button" href="/downloads">
+                    {t("desktop_exclusive.download")}
+                  </Link>
                 )}
                 {scheme && featureId && (
                   <a className="ce-button ce-button--secondary" href={`${scheme}://open?feature=${encodeURIComponent(featureId)}${orgId ? `&organization=${encodeURIComponent(orgId)}` : ""}`}>

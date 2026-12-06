@@ -186,13 +186,13 @@ svg {
   flex-wrap: wrap;
 }
 
-.ce-public-header a {
+.ce-public-header a:not(.ce-button) {
   color: #ffffff;
   text-decoration: none;
 }
 
-.ce-public-header a:hover,
-.ce-public-header a[aria-current="page"] {
+.ce-public-header a:not(.ce-button):hover,
+.ce-public-header a[aria-current="page"]:not(.ce-button) {
   text-decoration: underline;
 }
 
@@ -253,7 +253,7 @@ svg {
   font-size: var(--ce-type-body-size);
 }
 
-.ce-footer a {
+.ce-footer a:not(.ce-button) {
   color: #8ec5ff;
 }
 
@@ -313,9 +313,10 @@ svg {
 }
 
 .ce-badge--warning {
-  color: var(--ce-warning);
-  border-color: currentColor;
-  background: var(--ce-surface);
+  /* Gold is a fill, never small text on white (BRAND_CHARTER): navy on gold. */
+  color: var(--ce-on-accent);
+  border-color: var(--ce-accent);
+  background: var(--ce-accent);
 }
 
 .ce-badge--danger {
@@ -631,7 +632,7 @@ svg {
   overflow-y: auto;
 }
 
-.ce-sidebar a {
+.ce-sidebar a:not(.ce-button) {
   color: #eef2ff;
   text-decoration: none;
 }

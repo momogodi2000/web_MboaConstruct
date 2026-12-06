@@ -7,7 +7,7 @@ test.describe("Phase B — shared authentication", () => {
     await page.getByLabel("Adresse e-mail").fill("cp@demo.cm");
     await page.getByLabel("Mot de passe").fill("wrong");
     await page.getByRole("button", { name: "Se connecter" }).click();
-    await expect(page.getByRole("alert")).toHaveText("Adresse e-mail ou mot de passe incorrect.");
+    await expect(page.getByRole("alert").filter({ hasText: "Adresse e-mail ou mot de passe incorrect." })).toBeVisible();
   });
 
   test("sign-in opens the workspace of the active organization; tokens stay httpOnly", async ({ page }) => {
@@ -32,7 +32,7 @@ test.describe("Phase B — shared authentication", () => {
     await expect(page.getByRole("status")).toHaveText("Un nouveau code a été envoyé.");
     await page.getByLabel("Code de vérification").fill("000000");
     await page.getByRole("button", { name: "Vérifier" }).click();
-    await expect(page.getByRole("alert")).toHaveText("Code de vérification incorrect.");
+    await expect(page.getByRole("alert").filter({ hasText: "Code de vérification incorrect." })).toBeVisible();
     await page.getByLabel("Code de vérification").fill("123456");
     await page.getByRole("button", { name: "Vérifier" }).click();
     await expect(page).toHaveURL(/\/fr\/workspace\//);

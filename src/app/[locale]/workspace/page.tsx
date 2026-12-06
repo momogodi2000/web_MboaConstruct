@@ -2,7 +2,7 @@ import { getTranslations } from "next-intl/server";
 import { getLocale } from "next-intl/server";
 import { displayName } from "@/domain/identity/types";
 import { AccountShell } from "@/presentation/account/account-shell";
-import { EmptyState } from "@/presentation/design-system/components";
+import { EmptyState, PageHeader } from "@/presentation/design-system/components";
 import { Link, redirect } from "@/presentation/i18n/navigation";
 import { loadOrSignIn } from "../_lib/server";
 
@@ -17,8 +17,8 @@ export default async function WorkspaceIndex() {
   const t = await getTranslations("workspaceIndex");
   return (
     <AccountShell name={displayName(ctx.user)} email={ctx.user.email} isPlatformAdmin={ctx.user.isPlatformAdmin}>
-      <EmptyState title={t("noOrganization")}>
-        <p>{t("body")}</p>
+      <PageHeader title={t("noOrganization")} />
+      <EmptyState title={t("body")}>
         <Link href="/account/invitations">{t("invitations")}</Link>
       </EmptyState>
     </AccountShell>

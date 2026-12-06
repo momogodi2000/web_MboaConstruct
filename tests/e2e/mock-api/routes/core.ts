@@ -274,7 +274,10 @@ export const coreRoutes: Route[] = [
   }),
   route("POST", "/api/v1/notifications/read-all/", (c) => {
     let count = 0;
-    for (const n of mine(need(c.session), c.session!.world.notifications)) if (!n.is_read) ((n.is_read = true), (count += 1));
+    for (const n of mine(need(c.session), c.session!.world.notifications)) if (!n.is_read) {
+      n.is_read = true;
+      count += 1;
+    }
     return ok({ marked_count: count });
   }),
   route("GET", "/api/v1/notifications/web-push/", () => ok({ enabled: false, public_key: null, subscribed: false })),
